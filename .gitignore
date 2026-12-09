@@ -46,3 +46,7 @@ api/.env
 !api/.env.example
 api/__pycache__/
 api/**/__pycache__/
+
+# Source logo files; the site serves the processed copies in
+# web/public/clients/ instead.
+/logo-mikan-company/

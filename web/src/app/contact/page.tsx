@@ -59,21 +59,25 @@ export default function ContactPage() {
               <div className="mt-5 space-y-3">
                 {site.phones.map((p) => (
                   <a
-                    key={p.number}
-                    href={`tel:${p.number.replace(/[\s()]/g, "")}`}
+                    key={p.country + p.number}
+                    href={p.number
+                      ? `tel:${p.number.replace(/[\s()]/g, "")}`
+                      : `mailto:${site.email}`}
                     className="flex items-baseline gap-3 transition-colors hover:text-brand-green"
                   >
                     <span className="w-24 shrink-0 text-sm font-bold uppercase tracking-wide text-brand-green">
                       {p.country}
                     </span>
-                    <span className="text-lg font-semibold tabular-nums text-foreground">
-                      {p.number}
+                    <span className={p.number
+                      ? "text-lg font-semibold tabular-nums text-foreground"
+                      : "text-base font-semibold text-foreground"}>
+                      {p.number || site.email}
                     </span>
                   </a>
                 ))}
               </div>
               <p className="mt-auto pt-6 text-base text-foreground/70">
-                Direct lines to all three offices.
+                Direct lines to our offices.
               </p>
             </div>
 
@@ -93,7 +97,7 @@ export default function ContactPage() {
                   09:00 – 18:00 IST
                 </p>
                 <p className="text-base font-medium text-foreground/80">
-                  Overlapping SGT and CET business hours
+                  Overlapping SGT, CET and GST business hours
                 </p>
               </div>
               <p className="mt-auto pt-6 text-base text-foreground/70">
@@ -137,7 +141,7 @@ export default function ContactPage() {
               </span>
             </div>
             <h2 className="mt-5 font-display text-3xl font-700 uppercase leading-[1.05] text-foreground">
-              Three locations
+              Four locations
             </h2>
 
             <div className="mt-8 space-y-5">
@@ -155,22 +159,38 @@ export default function ContactPage() {
                     <MapPin className="size-5 shrink-0 text-brand-green" />
                   </div>
 
-                  <address className="mt-5 text-base not-italic font-medium leading-relaxed text-foreground/85">
-                    {o.lines.map((l) => <span key={l} className="block">{l}</span>)}
-                  </address>
+                  {o.lines.length > 0 && (
+                    <address className="mt-5 text-base not-italic font-medium leading-relaxed text-foreground/85">
+                      {o.lines.map((l) => <span key={l} className="block">{l}</span>)}
+                    </address>
+                  )}
 
-                  <a
-                    href={`tel:${o.phone.replace(/[\s()]/g, "")}`}
-                    className="mt-5 flex items-center gap-3 border-t border-border pt-5 text-lg font-semibold text-foreground transition-colors hover:text-brand-green"
-                  >
-                    <Phone className="size-4 shrink-0 text-brand-green" />
-                    <span className="tabular-nums">{o.phone}</span>
-                  </a>
+                  {o.phone ? (
+                    <a
+                      href={`tel:${o.phone.replace(/[\s()]/g, "")}`}
+                      className="mt-5 flex items-center gap-3 border-t border-border pt-5 text-lg font-semibold text-foreground transition-colors hover:text-brand-green"
+                    >
+                      <Phone className="size-4 shrink-0 text-brand-green" />
+                      <span className="tabular-nums">{o.phone}</span>
+                    </a>
+                  ) : (
+                    // A new office with no published line yet: send the
+                    // enquiry somewhere real rather than show nothing.
+                    <a
+                      href={`mailto:${site.email}`}
+                      className="mt-5 flex items-center gap-3 border-t border-border pt-5 text-base font-semibold text-foreground transition-colors hover:text-brand-green"
+                    >
+                      <Mail className="size-4 shrink-0 text-brand-green" />
+                      <span>Contact via {site.email}</span>
+                    </a>
+                  )}
 
-                  <p className="mt-3 flex items-center gap-2 text-sm font-medium text-foreground/60">
-                    <Building2 className="size-3.5" />
-                    {o.uen}
-                  </p>
+                  {o.uen && (
+                    <p className="mt-3 flex items-center gap-2 text-sm font-medium text-foreground/60">
+                      <Building2 className="size-3.5" />
+                      {o.uen}
+                    </p>
+                  )}
                 </div>
               ))}
             </div>

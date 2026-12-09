@@ -9,7 +9,7 @@ import { Textarea } from "@/components/ui/textarea";
 import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
 } from "@/components/ui/select";
-import { enquiryTypes, site } from "@/lib/site";
+import { enquiryTypes, serviceOptions, site } from "@/lib/site";
 
 type Status = "idle" | "sending" | "sent";
 type Errors = Partial<Record<"name" | "email" | "message", string>>;
@@ -43,6 +43,7 @@ export function ContactForm() {
       `Email: ${email}`,
       `Phone: ${fd.get("phone") || "—"}`,
       `Enquiry: ${fd.get("enquiry") || "—"}`,
+      `Service: ${fd.get("service") || "—"}`,
       "",
       message,
     ].join("\n");
@@ -84,34 +85,49 @@ export function ContactForm() {
       <div className="grid gap-6 sm:grid-cols-2">
         <Field id="name" label="Full name" required error={errors.name}>
           <Input id="name" name="name" placeholder="Jane Doe"
-            className="h-14 rounded-none border-border bg-background text-base font-medium" />
+            className="h-14 rounded-none border-foreground/70 bg-background text-base font-medium" />
         </Field>
         <Field id="company" label="Company">
           <Input id="company" name="company" placeholder="Company name"
-            className="h-14 rounded-none border-border bg-background text-base font-medium" />
+            className="h-14 rounded-none border-foreground/70 bg-background text-base font-medium" />
         </Field>
         <Field id="email" label="Email" required error={errors.email}>
           <Input id="email" name="email" type="email" placeholder="jane@company.com"
-            className="h-14 rounded-none border-border bg-background text-base font-medium" />
+            className="h-14 rounded-none border-foreground/70 bg-background text-base font-medium" />
         </Field>
         <Field id="phone" label="Phone">
           <Input id="phone" name="phone" type="tel" placeholder="+65 0000 0000"
-            className="h-14 rounded-none border-border bg-background text-base font-medium" />
+            className="h-14 rounded-none border-foreground/70 bg-background text-base font-medium" />
         </Field>
       </div>
 
-      <Field id="enquiry" label="What can we help with?">
-        <Select name="enquiry" defaultValue={enquiryTypes[0]}>
-          <SelectTrigger id="enquiry" className="h-14 rounded-none border-border bg-background text-base font-medium">
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent className="rounded-none">
-            {enquiryTypes.map((t) => (
-              <SelectItem key={t} value={t} className="rounded-none">{t}</SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
-      </Field>
+      <div className="grid gap-6 sm:grid-cols-2">
+        <Field id="enquiry" label="What can we help with?">
+          <Select name="enquiry" defaultValue={enquiryTypes[0]}>
+            <SelectTrigger id="enquiry" className="h-14 rounded-none border-foreground/70 bg-background text-base font-medium">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent className="rounded-none">
+              {enquiryTypes.map((t) => (
+                <SelectItem key={t} value={t} className="rounded-none">{t}</SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </Field>
+
+        <Field id="service" label="Service required">
+          <Select name="service" defaultValue={serviceOptions[0]}>
+            <SelectTrigger id="service" className="h-14 rounded-none border-foreground/70 bg-background text-base font-medium">
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent className="rounded-none">
+              {serviceOptions.map((t) => (
+                <SelectItem key={t} value={t} className="rounded-none">{t}</SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </Field>
+      </div>
 
       <Field id="message" label="Project details" required error={errors.message}>
         <Textarea
@@ -119,7 +135,7 @@ export function ContactForm() {
           name="message"
           rows={6}
           placeholder="Scope, tonnage or drawing count, governing standard, and your target programme."
-          className="resize-none rounded-none border-border bg-background text-base font-medium"
+          className="resize-none rounded-none border-foreground/70 bg-background text-base font-medium"
         />
       </Field>
 

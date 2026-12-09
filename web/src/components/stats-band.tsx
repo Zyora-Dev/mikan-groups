@@ -115,7 +115,7 @@ export function StatsBand() {
           </div>
 
           <p className="border-l-2 border-brand-green pl-6 text-base leading-[1.7] text-white lg:self-center lg:text-lg">
-            One team across three countries, working to the standards your
+            One team across four countries, working to the standards your
             project is governed by.
           </p>
         </div>

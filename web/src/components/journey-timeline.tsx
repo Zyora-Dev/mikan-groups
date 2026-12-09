@@ -39,7 +39,7 @@ export function JourneyTimeline() {
           </span>
         </div>
         <h2 className="mt-6 text-balance font-display text-3xl font-700 uppercase leading-[1.05] text-foreground md:text-4xl">
-          Five years,<br />three countries
+          Five years,<br />four countries
         </h2>
         <p className="mt-6 text-lg leading-[1.7] text-foreground/80">
           From a steel detailing office in Tamil Nadu to a multidiscipline

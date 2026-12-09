@@ -40,7 +40,7 @@ export default function AboutPage() {
             <p className="mx-auto mt-7 max-w-2xl text-lg font-medium leading-[1.7] text-foreground/80">
               We produce the drawings, models and calculations that fabrication
               shops and site teams build from — across seven engineering
-              disciplines and three countries.
+              disciplines and four countries.
             </p>
           </div>
           </Reveal>
@@ -256,7 +256,7 @@ export default function AboutPage() {
       <section className="container py-20 md:py-28">
         <div className="mx-auto max-w-2xl text-center">
           <h2 className="text-balance font-display text-3xl font-700 uppercase leading-[1.05] text-foreground md:text-4xl">
-            One team, three locations
+            One team, four locations
           </h2>
         </div>
 

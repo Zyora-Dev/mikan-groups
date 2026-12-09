@@ -5,7 +5,7 @@ import { CareersClient } from "@/components/careers-client";
 import { CountUp } from "@/components/count-up";
 import { PageHero } from "@/components/page-hero";
 import { Reveal } from "@/components/reveal";
-import { benefits, jobs, services } from "@/lib/site";
+import { benefits, jobs, site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Careers",
@@ -22,26 +22,36 @@ export default function CareersPage() {
         breadcrumb="Careers"
         eyebrow="Join us"
         title={<>Build your career<br />in engineering</>}
-        intro="We're hiring detailers, modellers and engineers at our delivery centre in Tamil Nadu — working on international projects from day one."
+        intro="We're always looking for talented people who combine the power of imagination with engineering expertise to turn ideas into practical solutions."
         image="/media/about-main.jpg"
       />
 
-      {/* ---------- Stats ---------- */}
+      {/* ---------- How to apply ---------- */}
       <section className="border-b border-border bg-secondary/30">
-        <div className="container grid gap-px bg-border py-px sm:grid-cols-2 lg:grid-cols-4">
-          {[
-            { n: jobs.length, sfx: "", l: "Open roles" },
-            { n: 30, sfx: "+", l: "Engineers on the team" },
-            { n: services.length, sfx: "", l: "Disciplines to grow into" },
-            { n: 3, sfx: "", l: "Countries we deliver to" },
-          ].map((s) => (
-            <div key={s.l} className="group bg-background p-8 transition-colors duration-300 hover:bg-secondary/60">
-              <span className="block h-0.5 w-10 origin-left bg-brand-green transition-transform duration-500 group-hover:scale-x-[2.4]" />
-              <CountUp to={s.n} suffix={s.sfx}
-                className="mt-6 font-display text-5xl font-700 tabular-nums text-brand-green" />
-              <p className="mt-3 text-base font-bold text-foreground">{s.l}</p>
+        <div className="container grid items-center gap-10 py-14 md:py-16 lg:grid-cols-[auto_1fr] lg:gap-16">
+          <div className="flex items-center gap-6">
+            <div>
+              <span className="block h-0.5 w-10 bg-brand-green" />
+              <CountUp to={jobs.length}
+                className="mt-5 block font-display text-6xl font-700 tabular-nums text-brand-green" />
+              <p className="mt-2 text-base font-bold text-foreground">Open roles</p>
             </div>
-          ))}
+          </div>
+
+          <div className="max-w-2xl space-y-4">
+            <p className="text-lg font-medium leading-relaxed text-foreground">
+              Explore our current vacancies below, or send your CV to{" "}
+              <a href={`mailto:${site.hrEmail}`}
+                className="font-bold text-brand-green underline-offset-4 hover:underline">
+                {site.hrEmail}
+              </a>.
+            </p>
+            <p className="text-base font-medium leading-relaxed text-foreground/75">
+              Can&apos;t find a suitable role? We welcome applications from
+              skilled and motivated candidates, even when a matching position
+              isn&apos;t currently advertised.
+            </p>
+          </div>
         </div>
       </section>
 

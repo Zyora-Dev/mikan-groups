@@ -24,7 +24,7 @@ export function SiteHeader() {
         <div className="container flex h-12 items-center justify-between gap-6">
           <div className="flex items-center gap-6">
             <Phone className="size-4 shrink-0 text-brand-green" />
-            {site.phones.map((p) => (
+            {site.phones.filter((p) => p.number).map((p) => (
               <a
                 key={p.number}
                 href={`tel:${p.number.replace(/[\s()]/g, "")}`}

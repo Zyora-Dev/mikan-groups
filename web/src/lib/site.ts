@@ -6,18 +6,18 @@ export const site = {
     "Structural steel detailing, BIM coordination and electrical & instrumentation design for contractors, fabricators and owners worldwide.",
   offices: [
     {
+      country: "Ireland",
+      role: "European office",
+      lines: ["32 Boughlone Way, Bellingham", "Portlaoise, Co. Laois", "R32 H7DT, Ireland"],
+      phone: "+353 896047510",
+      uen: "Mikan Engineering Limited · CRO 774920",
+    },
+    {
       country: "Singapore",
       role: "Client & commercial office",
       lines: ["35 Selegie Road, #09-02", "Parklane Shopping Mall", "Singapore 188307"],
       phone: "+65 90625963",
       uen: "UEN 202230417W",
-    },
-    {
-      country: "Ireland",
-      role: "European office",
-      lines: ["32 Boughlone Way, Bellingham", "Portlaoise, Co. Laois", "R32 H7DT, Ireland"],
-      phone: "+353 896047510",
-      uen: "Mikan Engineering Limited",
     },
     {
       country: "India",
@@ -26,15 +26,27 @@ export const site = {
       phone: "+91 8344390703",
       uen: "CIN U31909TN2020PTC139123",
     },
+    {
+      country: "United Arab Emirates",
+      role: "Middle East branch office",
+      lines: [],
+      phone: "",
+      uen: "",
+    },
   ],
   email: "info@mikan-groups.com",
   salesEmail: "sales@mikan-groups.com",
+  hrEmail: "hrd@mikan-groups.com",
   phone: "+91 0465 2207603",
+  // Order set by the client: Ireland, Singapore, India, then UAE.
   phones: [
+    { country: "Ireland", number: "+353 896047510" },
+    { country: "Singapore", number: "+65 90625963" },
     { country: "India", number: "+91 0465 2207603" },
     { country: "India", number: "+91 8344390703" },
-    { country: "Singapore", number: "+65 90625963" },
-    { country: "Ireland", number: "+353 896047510" },
+    // No published line for the UAE branch yet, so the enquiry address
+    // stands in rather than a number that does not exist.
+    { country: "UAE", number: "", email: true },
   ],
 } as const;
 
@@ -50,12 +62,25 @@ export const nav = [
 /** Reasons a visitor gets in touch — drives the contact form. */
 export const enquiryTypes = [
   "Request a quote",
-  "Structural steel detailing",
-  "BIM & MEP coordination",
-  "Electrical & instrumentation",
-  "Offshore / process plant",
+  "Technical question",
   "Careers",
   "General enquiry",
+] as const;
+
+/** The service an enquiry is about. Mirrors `services`, so the list the
+ *  client picks from is the same work the site advertises. */
+export const serviceOptions = [
+  "Engineering Consultation",
+  "BIM Service",
+  "Structural Engineering",
+  "Manufacturing & Supply",
+  "Offshore Services",
+  "Process Plant",
+  "Renewable Energy",
+  "CFD Analysis",
+  "FEA",
+  "Multiple services / integrated engineering",
+  "Other",
 ] as const;
 
 export const services = [
@@ -185,13 +210,49 @@ export const services = [
     standards: ["IEC 61400", "IEC 62548", "IS 875", "ISO 14001"],
     accent: "bg-brand-cyan",
   },
+  {
+    id: "cfd-analysis",
+    stages: [
+      { title: "Scope & assumptions", body: "Geometry, boundary conditions and the question the study must answer are agreed and recorded before meshing." },
+      { title: "Mesh & validation", body: "Mesh built and refined until the result stops moving, with the convergence study issued alongside." },
+      { title: "Simulation", body: "Cases run across the operating envelope, not only the design point, so margins are visible." },
+      { title: "Report & review", body: "Findings issued with contours, plots and a plain-language reading of what they mean for the design." },
+    ],
+    index: "08",
+    title: "CFD Analysis",
+    image: "/media/s-process.jpg",
+    summary:
+      "Computational fluid dynamics for flow, mixing, thermal and dispersion problems — run when the hand calculation stops being defensible.",
+    deliverables: ["Flow & pressure-drop studies", "Thermal & HVAC simulation", "Gas dispersion modelling", "Mixing & residence-time analysis", "Mesh & convergence report", "Annotated results package"],
+    software: ["ANSYS Fluent", "OpenFOAM", "SimScale", "SolidWorks Flow"],
+    standards: ["ASME V&V 20", "API 521", "NAFEMS QA"],
+    accent: "bg-brand-blue",
+  },
+  {
+    id: "fea",
+    stages: [
+      { title: "Model & loads", body: "Geometry idealised, materials and load cases set against the governing code before analysis begins." },
+      { title: "Mesh convergence", body: "Element size refined until stresses stabilise, so the result is the structure's and not the mesh's." },
+      { title: "Analysis", body: "Static, fatigue, buckling or dynamic cases run as the problem requires, linear or non-linear." },
+      { title: "Calculation report", body: "Issued with assumptions, results and code checks laid out for a third party to review." },
+    ],
+    index: "09",
+    title: "FEA",
+    image: "/media/s-structural.jpg",
+    summary:
+      "Finite element analysis for stress, fatigue, buckling and seismic response where code formulae do not cover the geometry.",
+    deliverables: ["Linear & non-linear stress analysis", "Fatigue & life assessment", "Buckling & stability checks", "Seismic & dynamic response", "Nozzle & local load checks", "Calculation report for review"],
+    software: ["ANSYS Mechanical", "Abaqus", "STAAD.Pro", "SolidWorks Simulation"],
+    standards: ["ASME VIII Div 2", "EN 13445", "API 579", "NAFEMS QA"],
+    accent: "bg-brand-orange",
+  },
 ] as const;
 
 export const stats = [
   { value: 30, suffix: "+", label: "Staff", note: "Engineers, detailers and coordinators" },
   { value: 200, suffix: "+", label: "Projects", note: "Delivered across seven disciplines" },
   { value: 50, suffix: "+", label: "Clients", note: "Contractors, fabricators and owners" },
-  { value: 3, suffix: "", label: "Countries", note: "India, Singapore and Ireland" },
+  { value: 4, suffix: "", label: "Countries", note: "India, Singapore, Ireland and the UAE" },
 ] as const;
 
 export const process = [
@@ -449,15 +510,26 @@ export const projects = [
  * PLACEHOLDER CLIENT MARKS — no real client names or logos.
  * Replace `name` with real clients once cleared, and swap for SVG logos.
  */
+/** Real client logos, supplied by Mikan. `wide` marks a landscape
+ *  lockup so the marquee can give it more room than a square mark. */
 export const clientMarks = [
-  { name: "Main Contractor", sector: "Singapore" },
-  { name: "Steel Fabricator", sector: "Australia" },
-  { name: "EPC Contractor", sector: "Middle East" },
-  { name: "Developer", sector: "Ireland" },
-  { name: "Process Operator", sector: "India" },
-  { name: "Offshore Operator", sector: "South East Asia" },
-  { name: "Engineering Consultancy", sector: "United Kingdom" },
-  { name: "Infrastructure Authority", sector: "India" },
+  { name: "Ingersoll Rand",  file: "/clients/ingersoll-rand.png",  wide: true, solid: false },
+  { name: "Veolia",          file: "/clients/veolia.png", wide: false, solid: false },
+  { name: "Gradiant",        file: "/clients/gradiant.png", wide: false, solid: false },
+  { name: "Glanua",          file: "/clients/glanua.png",          wide: true, solid: false },
+  { name: "Hertel · Altrad", file: "/clients/hertel-altrad.png",   wide: true, solid: false },
+  { name: "Rotary",          file: "/clients/rotary.png", wide: false, solid: true },
+  { name: "Hiap Seng Engineering", file: "/clients/hiap-seng.png", wide: false, solid: false },
+  { name: "Hiap Seng FZC",   file: "/clients/hiap-seng-fzc.png", wide: false, solid: false },
+  { name: "Hai Leck",        file: "/clients/hai-leck.png", wide: false, solid: false },
+  { name: "Falcor",          file: "/clients/falcor.png", wide: false, solid: true },
+  { name: "Promech Engineering", file: "/clients/promech.png",     wide: true, solid: false },
+  { name: "Addcel Engineering",  file: "/clients/addcel.png",      wide: true, solid: false },
+  { name: "Unidive Subsea",  file: "/clients/unidive.png",         wide: true, solid: false },
+  { name: "Callan Precision Engineering", file: "/clients/callan.png", wide: true, solid: false },
+  { name: "Peerless",        file: "/clients/peerless.png",        wide: true, solid: false },
+  { name: "AWIN",            file: "/clients/awin.png", wide: false, solid: false },
+  { name: "Egyptian Refining Company", file: "/clients/erc.svg", wide: true, solid: false },
 ] as const;
 
 /** About-page milestones — verified from public filings. */
@@ -472,7 +544,7 @@ export const milestones = [
 /** Why clients choose Mikan — differentiators, not slogans. */
 export const differentiators = [
   { icon: "ShieldCheck", title: "Independent checking", body: "A second engineer verifies every drawing against the source model and governing standard before issue." },
-  { icon: "Globe2", title: "Three time zones", body: "IST delivery overlapping SGT and CET business hours, so your queries are answered the same working day." },
+  { icon: "Globe2", title: "Four time zones", body: "IST delivery overlapping SGT, CET and GST business hours, so your queries are answered the same working day." },
   { icon: "Ruler", title: "Your standards", body: "AS/NZS, AISC, BS, EN, API and IS — we work to the code your project is governed by, and to your detailing conventions." },
   { icon: "Layers", title: "Seven disciplines", body: "Consultation, BIM, structural, fabrication, offshore, process and renewables under one delivery team, not seven subcontractors." },
 ] as const;
@@ -576,7 +648,7 @@ export const benefits = [
   { icon: "GraduationCap", title: "Learn on live projects", body: "You work on real international projects from the start, with a senior engineer checking and explaining every drawing you issue." },
   { icon: "Globe2", title: "International standards", body: "Exposure to AS/NZS, AISC, BS, EN, API and IEC codes across seven disciplines — experience that travels." },
   { icon: "Users", title: "Small teams, direct access", body: "No layers between you and the lead engineer. Questions get answered the same day." },
-  { icon: "TrendingUp", title: "Clear progression", body: "Detailer to checker to lead. We promote from within as the practice grows across three countries." },
+  { icon: "TrendingUp", title: "Clear progression", body: "Detailer to checker to lead. We promote from within as the practice grows across four countries." },
 ] as const;
 
 /** Quote wizard steps — one question per screen. */
@@ -593,6 +665,8 @@ export const quoteSteps = [
       { value: "Process plant & piping", label: "Process Plant", meta: "Isometrics, stress analysis" },
       { value: "Offshore engineering", label: "Offshore", meta: "Topsides, CFD, certification" },
       { value: "Engineering consultation", label: "Consultation", meta: "Feasibility, design review" },
+      { value: "CFD analysis", label: "CFD", meta: "Flow, thermal, dispersion" },
+      { value: "FEA", label: "FEA", meta: "Stress, fatigue, buckling" },
     ],
   },
   {
@@ -648,6 +722,66 @@ export const quoteSteps = [
       { value: "Within 1 month", label: "1 month", meta: "Planning ahead" },
       { value: "1–3 months", label: "1–3 months", meta: "Early stage" },
       { value: "Just exploring", label: "Exploring", meta: "Budgeting only" },
+    ],
+  },
+] as const;
+
+/** The 18 sectors Mikan works in, as supplied by the client.
+ *  Grouped so the page reads as four areas of work rather than a
+ *  flat list; the order within each group follows the client's list. */
+export const sectorGroups = [
+  {
+    title: "Process & Energy",
+    blurb:
+      "Plants where process safety, pipe stress and code compliance govern "
+      + "every line on the drawing.",
+    image: "/media/s-process.jpg",
+    sectors: [
+      "Oil & Gas",
+      "Refineries",
+      "Chemicals & Petrochemicals",
+      "Pharmaceuticals",
+      "Tank Farms",
+      "Storage Terminals",
+    ],
+  },
+  {
+    title: "Power & Renewables",
+    blurb:
+      "Generation and transmission assets, from conventional plant to wind, "
+      + "solar and energy-from-waste.",
+    image: "/media/s-renewable.jpg",
+    sectors: [
+      "Renewable Energy",
+      "Power Generation & Utilities",
+      "Water Treatment Plants",
+      "Waste Treatment Plants",
+    ],
+  },
+  {
+    title: "Industrial & Marine",
+    blurb:
+      "Heavy structures and equipment support in demanding environments, "
+      + "onshore and offshore.",
+    image: "/media/s-offshore.jpg",
+    sectors: [
+      "Offshore & Marine",
+      "Heavy Industries & Manufacturing",
+      "Mining, Minerals & Cement",
+      "Food & Beverage",
+    ],
+  },
+  {
+    title: "Buildings & Technology",
+    blurb:
+      "Structures where programme and coordination matter as much as the "
+      + "steel itself.",
+    image: "/media/datacentre.jpg",
+    sectors: [
+      "Data Centres",
+      "Semiconductors & Electronics",
+      "Commercial Buildings",
+      "Warehousing & Logistics",
     ],
   },
 ] as const;
