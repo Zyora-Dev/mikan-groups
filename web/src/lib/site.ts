@@ -70,16 +70,14 @@ export const enquiryTypes = [
 /** The service an enquiry is about. Mirrors `services`, so the list the
  *  client picks from is the same work the site advertises. */
 export const serviceOptions = [
-  "Engineering Consultation",
-  "BIM Service",
-  "Structural Engineering",
-  "Manufacturing & Supply",
-  "Offshore Services",
-  "Process Plant",
-  "Renewable Energy",
-  "CFD Analysis",
-  "FEA",
-  "Multiple services / integrated engineering",
+  "Piping Design & Engineering",
+  "Pipe Stress Analysis",
+  "Hydraulic Calculations",
+  "Process & Surge Analysis",
+  "Structural Design & Engineering",
+  "Finite Element Analysis (FEA)",
+  "Computational Fluid Dynamics (CFD)",
+  "Multiple Services / Integrated Engineering",
   "Other",
 ] as const;
 
@@ -655,18 +653,19 @@ export const benefits = [
 export const quoteSteps = [
   {
     id: "discipline",
-    question: "What do you need engineered?",
-    hint: "Pick the closest discipline — we'll refine it together.",
+    question: "Service required",
+    hint: "Pick the service closest to your scope — we'll refine it together.",
     multi: false,
     options: [
-      { value: "Structural steel detailing", label: "Steel Detailing", meta: "Shop & erection drawings" },
-      { value: "BIM & MEP coordination", label: "BIM / MEP", meta: "Federated models, clash-free" },
-      { value: "Electrical & instrumentation", label: "Electrical & I", meta: "SLDs, cable schedules, loops" },
-      { value: "Process plant & piping", label: "Process Plant", meta: "Isometrics, stress analysis" },
-      { value: "Offshore engineering", label: "Offshore", meta: "Topsides, CFD, certification" },
-      { value: "Engineering consultation", label: "Consultation", meta: "Feasibility, design review" },
-      { value: "CFD analysis", label: "CFD", meta: "Flow, thermal, dispersion" },
-      { value: "FEA", label: "FEA", meta: "Stress, fatigue, buckling" },
+      { value: "Piping Design & Engineering", label: "Piping Design & Engineering", meta: "Layouts, isometrics, GA drawings" },
+      { value: "Pipe Stress Analysis", label: "Pipe Stress Analysis", meta: "CAESAR II, code compliance" },
+      { value: "Hydraulic Calculations", label: "Hydraulic Calculations", meta: "Line sizing, pressure drop" },
+      { value: "Process & Surge Analysis", label: "Process & Surge Analysis", meta: "Transients, water hammer" },
+      { value: "Structural Design & Engineering", label: "Structural Design & Engineering", meta: "Steel, concrete, detailing" },
+      { value: "Finite Element Analysis (FEA)", label: "Finite Element Analysis (FEA)", meta: "Stress, fatigue, buckling" },
+      { value: "Computational Fluid Dynamics (CFD)", label: "Computational Fluid Dynamics (CFD)", meta: "Flow, thermal, dispersion" },
+      { value: "Multiple Services / Integrated Engineering", label: "Multiple Services / Integrated Engineering", meta: "Combined scope" },
+      { value: "Other", label: "Other", meta: "Tell us in the brief" },
     ],
   },
   {
