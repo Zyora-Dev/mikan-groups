@@ -35,7 +35,9 @@ export function ServiceJump() {
         stuck ? "border-border bg-background/95 backdrop-blur-md" : "border-transparent bg-transparent"
       )}
     >
-      <div className="container flex gap-2 overflow-x-auto py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      {/* Desktop: all nine visible as two rows (5 + 4). Phones keep one
+          swipeable row so the sticky bar doesn't cover the page. */}
+      <div className="container flex gap-2 overflow-x-auto py-4 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden lg:grid lg:auto-rows-fr lg:grid-cols-5 lg:overflow-visible">
         {services.map((s) => (
           <button
             key={s.id}
@@ -45,7 +47,7 @@ export function ServiceJump() {
             }
             aria-current={active === s.id}
             className={cn(
-              "flex shrink-0 items-center gap-2.5 border px-4 py-2.5 text-sm font-bold uppercase tracking-wide transition-colors",
+              "flex shrink-0 items-center gap-2.5 border px-4 py-2.5 text-sm font-bold uppercase tracking-wide transition-colors lg:min-w-0 lg:text-left",
               active === s.id
                 ? "border-foreground bg-foreground text-background"
                 : "border-border bg-background text-foreground/70 hover:border-foreground/40 hover:text-foreground"
