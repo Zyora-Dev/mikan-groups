@@ -22,36 +22,37 @@ export default function CareersPage() {
         breadcrumb="Careers"
         eyebrow="Join us"
         title={<>Build your career<br />in engineering</>}
-        intro="We're always looking for talented people who combine the power of imagination with engineering expertise to turn ideas into practical solutions."
-        image="/media/about-main.jpg"
-      />
-
-      {/* ---------- How to apply ---------- */}
-      <section className="border-b border-border bg-secondary/30">
-        <div className="container grid items-center gap-10 py-14 md:py-16 lg:grid-cols-[auto_1fr] lg:gap-16">
-          <div className="flex items-center gap-6">
-            <div>
-              <span className="block h-0.5 w-10 bg-brand-green" />
-              <CountUp to={jobs.length}
-                className="mt-5 block font-display text-6xl font-700 tabular-nums text-brand-green" />
-              <p className="mt-2 text-base font-bold text-foreground">Open roles</p>
-            </div>
-          </div>
-
-          <div className="max-w-2xl space-y-4">
-            <p className="text-lg font-medium leading-relaxed text-foreground">
-              Explore our current vacancies below, or send your CV to{" "}
+        intro={
+          <>
+            <p>
+              We&rsquo;re always looking for talented people who combine{" "}
+              <strong className="font-bold">the power of imagination with engineering expertise</strong>{" "}
+              to turn ideas into practical solutions.
+            </p>
+            <p>
+              Explore our current vacancies below or send your CV to{" "}
               <a href={`mailto:${site.hrEmail}`}
-                className="font-bold text-brand-green underline-offset-4 hover:underline">
+                className="whitespace-nowrap font-bold text-brand-green underline underline-offset-4">
                 {site.hrEmail}
               </a>.
             </p>
-            <p className="text-base font-medium leading-relaxed text-foreground/75">
-              Can&apos;t find a suitable role? We welcome applications from
-              skilled and motivated candidates, even when a matching position
-              isn&apos;t currently advertised.
+            <p>
+              Can&rsquo;t find a suitable role? We welcome applications from skilled
+              and motivated candidates, even when a matching position isn&rsquo;t
+              currently advertised.
             </p>
-          </div>
+          </>
+        }
+        image="/media/about-main.jpg"
+      />
+
+      {/* ---------- Open roles ---------- */}
+      <section className="border-b border-border bg-secondary/30">
+        <div className="container py-10 md:py-12">
+          <span className="block h-0.5 w-10 bg-brand-green" />
+          <CountUp to={jobs.length}
+            className="mt-5 block font-display text-6xl font-700 tabular-nums text-brand-green" />
+          <p className="mt-2 text-base font-bold text-foreground">Open roles</p>
         </div>
       </section>
 

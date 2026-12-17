@@ -7,7 +7,7 @@ export function PageHero({
 }: {
   eyebrow: string;
   title: React.ReactNode;
-  intro?: string;
+  intro?: React.ReactNode;
   image: string;
   breadcrumb: string;
 }) {
@@ -46,9 +46,11 @@ export function PageHero({
           {title}
         </h1>
 
-        {intro && (
+        {intro && (typeof intro === "string" ? (
           <p className="mt-6 max-w-2xl text-lg font-medium leading-[1.7] text-white">{intro}</p>
-        )}
+        ) : (
+          <div className="mt-6 max-w-2xl space-y-4 text-lg font-medium leading-[1.7] text-white">{intro}</div>
+        ))}
       </div>
     </section>
   );
