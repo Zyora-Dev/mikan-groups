@@ -93,3 +93,12 @@
     scroll-behavior: auto !important;
   }
 }
+
+/* World map: a light running along each line, and a ring around each office. */
+@keyframes map-flow { from { stroke-dashoffset: 105; } to { stroke-dashoffset: 5; } }
+@keyframes map-pulse { from { transform: scale(1); opacity: 0.6; } to { transform: scale(3.2); opacity: 0; } }
+.map-flow { animation: map-flow 4.5s linear infinite; }
+.map-pulse { animation: map-pulse 2.6s ease-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .map-flow, .map-pulse { animation: none; opacity: 0; }
+}
