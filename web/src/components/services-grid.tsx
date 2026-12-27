@@ -3,172 +3,44 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
-import {
-  ArrowLeft, ArrowRight, ArrowUpRight, Check, Cpu, FileCheck2,
-} from "lucide-react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
 import {
   Carousel, CarouselContent, CarouselItem, type CarouselApi,
 } from "@/components/ui/carousel";
-import {
-  Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger,
-} from "@/components/ui/dialog";
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Separator } from "@/components/ui/separator";
-import { services } from "@/lib/site";
+import { services } from "@/lib/services";
 import { cn } from "@/lib/utils";
 
 type Service = (typeof services)[number];
 
-/* ---------------- Detail dialog ---------------- */
-function ServiceDialog({ s, children }: { s: Service; children: React.ReactNode }) {
-  return (
-    <Dialog>
-      <DialogTrigger asChild>{children}</DialogTrigger>
-      <DialogContent className="max-h-[88vh] gap-0 overflow-y-auto rounded-none p-0 sm:max-w-3xl">
-        <div className="relative aspect-[21/9] w-full shrink-0">
-          <Image src={s.image} alt="" fill sizes="768px" className="object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-t from-neutral-950 via-neutral-950/40 to-transparent" />
-          <span className={cn("absolute inset-x-0 bottom-0 h-1", s.accent)} />
-          <div className="absolute inset-x-0 bottom-0 p-7">
-            <span className="font-mono text-sm font-semibold text-white/85">{s.index}</span>
-            <DialogTitle className="mt-2 font-display text-3xl font-700 uppercase leading-tight text-white">
-              {s.title}
-            </DialogTitle>
-          </div>
-        </div>
-
-        <div className="p-7 md:p-9">
-          <DialogHeader className="space-y-0 text-left">
-            <DialogDescription className="text-base leading-[1.7] text-foreground/85">
-              {s.summary}
-            </DialogDescription>
-          </DialogHeader>
-
-          <div className="mt-8 grid gap-8 sm:grid-cols-2">
-            <div>
-              <div className="flex items-center gap-2.5">
-                <FileCheck2 className="size-4 text-brand-green" />
-                <h4 className="text-sm font-bold uppercase tracking-wide text-foreground/60">
-                  Deliverables
-                </h4>
-              </div>
-              <ul className="mt-4 grid gap-2.5">
-                {s.deliverables.map((d) => (
-                  <li key={d} className="flex items-start gap-3 text-sm">
-                    <Check className="mt-0.5 size-3.5 shrink-0 text-brand-green" strokeWidth={3} />
-                    <span className="text-foreground/90">{d}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-
-            <div className="space-y-8">
-              <div>
-                <div className="flex items-center gap-2.5">
-                  <Cpu className="size-4 text-brand-green" />
-                  <h4 className="text-sm font-bold uppercase tracking-wide text-foreground/60">
-                    Software
-                  </h4>
-                </div>
-                <div className="mt-4 flex flex-wrap gap-1.5">
-                  {s.software.map((x) => (
-                    <Badge key={x} variant="secondary" className="rounded-none font-mono text-xs font-semibold font-normal">
-                      {x}
-                    </Badge>
-                  ))}
-                </div>
-              </div>
-
-              <div>
-                <h4 className="text-sm font-bold uppercase tracking-wide text-foreground/60">
-                  Standards
-                </h4>
-                <div className="mt-4 flex flex-wrap gap-1.5">
-                  {s.standards.map((x) => (
-                    <span key={x} className="border border-border px-2 py-1 font-mono text-xs font-semibold text-foreground/80">
-                      {x}
-                    </span>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <Separator className="my-8" />
-
-          <Button asChild className="group h-12 rounded-none bg-brand-green px-7 font-semibold text-white hover:bg-brand-green/90">
-            <Link href="/contact">
-              Enquire about this service
-              <ArrowRight className="ml-2.5 size-4 transition-transform group-hover:translate-x-1" />
-            </Link>
-          </Button>
-        </div>
-      </DialogContent>
-    </Dialog>
-  );
-}
-
 /* ---------------- Card ---------------- */
 function ServiceCard({ s }: { s: Service }) {
   return (
-    <ServiceDialog s={s}>
-      <article
-        id={s.id}
-        tabIndex={0}
-        role="button"
-        className="group relative flex h-full scroll-mt-44 cursor-pointer flex-col overflow-hidden border border-border bg-card text-left outline-none transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl hover:shadow-foreground/15 focus-visible:ring-2 focus-visible:ring-brand-green focus-visible:ring-offset-2"
-      >
-        <div className="relative aspect-[4/3] shrink-0 overflow-hidden">
-          <Image
-            src={s.image}
-            alt={s.title}
-            fill
-            sizes="(max-width: 768px) 85vw, (max-width: 1280px) 45vw, 30vw"
-            className="object-cover transition-transform duration-[900ms] ease-out group-hover:scale-110"
-          />
-          {/* base scrim, deepens on hover */}
-          <div className="absolute inset-0 bg-gradient-to-t from-neutral-950 via-neutral-950/35 to-transparent transition-opacity duration-500" />
-          <div className="absolute inset-0 bg-neutral-950/0 transition-colors duration-500 group-hover:bg-neutral-950/45" />
-
-          <span className="absolute left-5 top-5 flex size-10 items-center justify-center border border-white/25 bg-neutral-950/50 font-mono text-xs text-white backdrop-blur-sm transition-colors duration-500 group-hover:border-brand-green group-hover:bg-brand-green group-hover:text-white">
-            {s.index}
-          </span>
-
-          {/* content pinned low, slides up on hover */}
-          <div className="absolute inset-x-0 bottom-0 p-6">
-            <h3 className="font-display text-xl font-600 uppercase leading-tight text-white transition-transform duration-500 group-hover:-translate-y-1">
-              {s.title}
-            </h3>
-
-            <div className="grid grid-rows-[0fr] transition-[grid-template-rows] duration-500 ease-out group-hover:grid-rows-[1fr]">
-              <div className="overflow-hidden">
-                <p className="pt-3 text-sm leading-relaxed text-white/80">{s.summary}</p>
-                <span className="mt-4 inline-flex items-center gap-2 text-sm font-bold uppercase tracking-wide text-brand-green">
-                  View details <ArrowUpRight className="size-3.5" />
-                </span>
-              </div>
-            </div>
-          </div>
-
-          <span className={cn("absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 transition-transform duration-500 group-hover:scale-x-100", s.accent)} />
-        </div>
-
-        {/* standards footer */}
-        <div className="flex flex-wrap items-center gap-1.5 border-t border-border p-5">
-          {s.standards.slice(0, 3).map((x) => (
-            <span key={x} className="border border-border px-2 py-1 font-mono text-xs font-semibold text-foreground/70">
-              {x}
-            </span>
-          ))}
-          {s.standards.length > 3 && (
-            <span className="font-mono text-xs font-semibold text-foreground/70">
-              +{s.standards.length - 3}
-            </span>
-          )}
-        </div>
-      </article>
-    </ServiceDialog>
+    <Link
+      href={`/services#${s.id}`}
+      className="group relative block aspect-[4/5] overflow-hidden bg-neutral-950 outline-none focus-visible:ring-2 focus-visible:ring-brand-green focus-visible:ring-offset-2 sm:aspect-[5/6]"
+    >
+      <Image
+        src={s.image}
+        alt=""
+        fill
+        sizes="(max-width: 768px) 85vw, (max-width: 1280px) 45vw, 30vw"
+        className={`object-cover ${s.focus} transition-transform duration-[900ms] ease-out group-hover:scale-105`}
+      />
+      <span className="absolute inset-0 bg-gradient-to-t from-neutral-950 from-10% via-neutral-950/60 via-45% to-transparent to-85%" />
+      <span className="absolute left-0 top-0 flex size-14 items-center justify-center bg-brand-green text-lg font-bold tabular-nums text-white">
+        {s.index}
+      </span>
+      <span className="absolute inset-x-0 bottom-0 block p-6 text-white md:p-7">
+        <span className="block font-display text-2xl font-700 uppercase leading-tight">{s.title}</span>
+        <span className="mt-3 block text-[15px] font-medium leading-[1.6]">{s.intro}</span>
+        <span className="mt-5 inline-flex items-center gap-2 text-[15px] font-bold">
+          View service
+          <ArrowRight className="size-4 text-brand-green transition-transform duration-300 group-hover:translate-x-1" />
+        </span>
+      </span>
+      <span className="absolute inset-x-0 bottom-0 h-1 origin-left scale-x-0 bg-brand-green transition-transform duration-500 group-hover:scale-x-100" />
+    </Link>
   );
 }
 
@@ -250,14 +122,14 @@ export function ServicesGrid() {
               </span>
             </div>
             <h2 className="mt-5 text-balance font-display text-4xl font-700 uppercase leading-[1.02] md:text-5xl">
-              Seven disciplines,<br />one delivery team
+              Engineering, BIM<br />&amp; procurement
             </h2>
           </div>
 
           <p className="border-l-2 border-brand-green pl-6 text-base leading-[1.7] text-foreground lg:self-center lg:text-lg">
-            From feasibility through detailing to commissioned plant — each
-            discipline works to the standard your project is governed by.
-            Select any service to see the full scope.
+            Mikan helps EPC contractors, plant owners and fabricators coordinate
+            equipment, piping and steelwork in 3D before drawings reach the
+            workshop.
           </p>
         </div>
       </div>

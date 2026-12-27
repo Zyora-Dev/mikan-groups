@@ -3,7 +3,8 @@ import Image from "next/image";
 import { ArrowRight, ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { QuoteDialog } from "@/components/quote-dialog";
-import { certifications, nav, services, site } from "@/lib/site";
+import { services } from "@/lib/services";
+import { certifications, nav, site } from "@/lib/site";
 
 export function SiteFooter() {
   return (
@@ -114,7 +115,7 @@ export function SiteFooter() {
               {services.map((s) => (
                 <li key={s.id}>
                   <Link
-                    href={`/#${s.id}`}
+                    href={`/services#${s.id}`}
                     className="group inline-flex items-center gap-1.5 text-sm text-background/80 transition-colors hover:text-background"
                   >
                     {s.title}
