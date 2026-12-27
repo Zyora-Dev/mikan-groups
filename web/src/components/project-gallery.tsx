@@ -17,12 +17,8 @@ export function ProjectGallery({ images, title, caption }: {
   const [open, setOpen] = useState(false);
   const many = images.length > 1;
   const img = images[on];
-  const text = img?.caption ?? caption;
+  const text = img.caption ?? caption;
   const step = (n: number) => setOn((i) => (i + n + images.length) % images.length);
-
-  if (!img) {
-    return <div className="relative aspect-[4/3] border border-border md:aspect-[16/11]"><ProjectPicture alt="" sizes="1px" /></div>;
-  }
 
   return (
     <div>

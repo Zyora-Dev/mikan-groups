@@ -2332,7 +2332,15 @@ export const projects: Project[] = [
         "Stiffener ring calculations"
       ]
     },
-    images: [],
+    caption: "Reference drawings of vessel shells, heads and stiffening rings",
+    images: [
+      {
+        src: "/projects/75-composite-vessel-reference-01.webp",
+        w: 1800,
+        h: 969,
+        card: "/projects/75-composite-vessel-reference-01-card.webp"
+      }
+    ],
     seeAlso: {
       category: "composite-structures",
       slug: "composite-tank-nozzle",
@@ -2354,7 +2362,15 @@ export const projects: Project[] = [
         "Local reinforcement detail"
       ]
     },
-    images: [],
+    caption: "Reference section through a lined nozzle and tank wall",
+    images: [
+      {
+        src: "/projects/76-composite-nozzle-reference-01.webp",
+        w: 1800,
+        h: 1284,
+        card: "/projects/76-composite-nozzle-reference-01-card.webp"
+      }
+    ],
     seeAlso: {
       category: "composite-structures",
       slug: "composite-duct-junction",
