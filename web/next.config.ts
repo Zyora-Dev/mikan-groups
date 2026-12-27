@@ -3,7 +3,8 @@ import type { NextConfig } from "next";
 const nextConfig: NextConfig = {
   // Render's free/starter instances have limited memory; keep image work modest.
   images: {
-    formats: ["image/avif", "image/webp"],
+    // WebP only: AVIF is far slower to convert and stalled on the small server.
+    formats: ["image/webp"],
     minimumCacheTTL: 60 * 60 * 24 * 30,
   },
   poweredByHeader: false,
