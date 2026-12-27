@@ -42,6 +42,10 @@ export default function ContactPage() {
                   className="block text-lg font-semibold text-foreground transition-colors hover:text-brand-green">
                   {site.salesEmail}
                 </a>
+                <a href={`mailto:${site.directEmail}`}
+                  className="block text-lg font-semibold text-foreground transition-colors hover:text-brand-green">
+                  {site.directEmail}
+                </a>
               </div>
               <p className="mt-auto pt-6 text-base text-foreground/70">
                 General enquiries and quotations.
@@ -94,7 +98,7 @@ export default function ContactPage() {
                   Monday – Saturday
                 </p>
                 <p className="text-lg font-semibold tabular-nums text-foreground">
-                  09:00 – 18:00 IST
+                  08:00 – 20:00 IST
                 </p>
                 <p className="text-base font-medium text-foreground/80">
                   Overlapping SGT, CET and GST business hours

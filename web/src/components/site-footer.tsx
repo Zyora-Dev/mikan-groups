@@ -145,7 +145,7 @@ export function SiteFooter() {
                 <Mail className="size-4 shrink-0 text-brand-green" />
                 {site.salesEmail}
               </a>
-              {site.phones.map((p) => (
+              {site.phones.filter((p) => p.number).map((p) => (
                 <a
                   key={p.number}
                   href={`tel:${p.number.replace(/[\s()]/g, "")}`}
@@ -163,7 +163,7 @@ export function SiteFooter() {
         </div>
 
         {/* ============ Offices ============ */}
-        <div className="mt-16 grid gap-px border-t border-background/10 bg-background/10 pt-px sm:grid-cols-3">
+        <div className="mt-16 grid gap-px border-t border-background/10 bg-background/10 pt-px sm:grid-cols-2 lg:grid-cols-4">
           {site.offices.map((o) => (
             <div key={o.country} className="group bg-foreground p-7 transition-colors hover:bg-background/[0.04]">
               <div className="flex items-center gap-2.5">
@@ -178,9 +178,11 @@ export function SiteFooter() {
                   <span key={l} className="block">{l}</span>
                 ))}
               </address>
-              <p className="mt-4 border-t border-background/10 pt-3 font-mono text-xs font-semibold text-background/50">
-                {o.uen}
-              </p>
+              {o.uen && (
+                <p className="mt-4 border-t border-background/10 pt-3 font-mono text-xs font-semibold text-background/50">
+                  {o.uen}
+                </p>
+              )}
             </div>
           ))}
         </div>

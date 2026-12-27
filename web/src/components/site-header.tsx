@@ -3,7 +3,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { useState } from "react";
-import { Building2, Factory, HardHat, Layers, Mail, Menu, Phone, Users, type LucideIcon } from "lucide-react";
+import { Award, Building2, Factory, HardHat, Layers, Mail, Menu, Phone, Users, type LucideIcon } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { MainNav } from "@/components/main-nav";
@@ -11,7 +11,7 @@ import { QuoteDialog } from "@/components/quote-dialog";
 import { nav, site } from "@/lib/site";
 
 const NAV_ICONS: Record<string, LucideIcon> = {
-  Users, Layers, Building2, Factory, HardHat, Mail,
+  Users, Layers, Building2, Factory, HardHat, Mail, Award,
 };
 
 export function SiteHeader() {
@@ -51,7 +51,7 @@ export function SiteHeader() {
         className="border-b border-border bg-background"
       >
         <div className="container flex h-24 items-center justify-between gap-6">
-          <Link href="/" className="flex items-center" aria-label={`${site.name} home`}>
+          <Link href="/" className="flex shrink-0 items-center" aria-label={`${site.name} home`}>
             <Image
               src="/mikan-logo.png"
               alt=""
@@ -87,7 +87,7 @@ export function SiteHeader() {
                   variant="ghost"
                   size="icon"
                   aria-label="Open menu"
-                  className="size-11 rounded-none lg:hidden"
+                  className="size-11 rounded-none xl:hidden"
                 >
                   <Menu className="size-5" />
                 </Button>

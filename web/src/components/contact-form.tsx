@@ -6,10 +6,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import {
-  Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
-} from "@/components/ui/select";
-import { enquiryTypes, serviceOptions, site } from "@/lib/site";
+import { site } from "@/lib/site";
 
 type Status = "idle" | "sending" | "sent";
 type Errors = Partial<Record<"name" | "email" | "message", string>>;
@@ -83,49 +80,32 @@ export function ContactForm() {
   return (
     <form onSubmit={onSubmit} noValidate className="space-y-6">
       <div className="grid gap-6 sm:grid-cols-2">
-        <Field id="name" label="Full name" required error={errors.name}>
-          <Input id="name" name="name" placeholder="Jane Doe"
+        <Field id="name" label="Name" required error={errors.name}>
+          <Input id="name" name="name"
             className="h-14 rounded-none border-foreground/70 bg-background text-base font-medium" />
         </Field>
         <Field id="company" label="Company">
-          <Input id="company" name="company" placeholder="Company name"
+          <Input id="company" name="company"
             className="h-14 rounded-none border-foreground/70 bg-background text-base font-medium" />
         </Field>
         <Field id="email" label="Email" required error={errors.email}>
-          <Input id="email" name="email" type="email" placeholder="jane@company.com"
+          <Input id="email" name="email" type="email"
             className="h-14 rounded-none border-foreground/70 bg-background text-base font-medium" />
         </Field>
         <Field id="phone" label="Phone">
-          <Input id="phone" name="phone" type="tel" placeholder="+65 0000 0000"
+          <Input id="phone" name="phone" type="tel"
             className="h-14 rounded-none border-foreground/70 bg-background text-base font-medium" />
         </Field>
       </div>
 
       <div className="grid gap-6 sm:grid-cols-2">
         <Field id="enquiry" label="What can we help with?">
-          <Select name="enquiry" defaultValue={enquiryTypes[0]}>
-            <SelectTrigger id="enquiry" className="h-14 rounded-none border-foreground/70 bg-background text-base font-medium">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent className="rounded-none">
-              {enquiryTypes.map((t) => (
-                <SelectItem key={t} value={t} className="rounded-none">{t}</SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+          <Input id="enquiry" name="enquiry"
+            className="h-14 rounded-none border-foreground/70 bg-background text-base font-medium" />
         </Field>
-
         <Field id="service" label="Service required">
-          <Select name="service" defaultValue={serviceOptions[0]}>
-            <SelectTrigger id="service" className="h-14 rounded-none border-foreground/70 bg-background text-base font-medium">
-              <SelectValue />
-            </SelectTrigger>
-            <SelectContent className="rounded-none">
-              {serviceOptions.map((t) => (
-                <SelectItem key={t} value={t} className="rounded-none">{t}</SelectItem>
-              ))}
-            </SelectContent>
-          </Select>
+          <Input id="service" name="service"
+            className="h-14 rounded-none border-foreground/70 bg-background text-base font-medium" />
         </Field>
       </div>
 
@@ -134,7 +114,6 @@ export function ContactForm() {
           id="message"
           name="message"
           rows={6}
-          placeholder="Scope, tonnage or drawing count, governing standard, and your target programme."
           className="resize-none rounded-none border-foreground/70 bg-background text-base font-medium"
         />
       </Field>

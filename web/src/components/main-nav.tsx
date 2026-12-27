@@ -3,20 +3,20 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  Building2, Factory, HardHat, Layers, Mail, Users, type LucideIcon,
+  Award, Building2, Factory, HardHat, Layers, Mail, Users, type LucideIcon,
 } from "lucide-react";
 import { nav } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const ICONS: Record<string, LucideIcon> = {
-  Users, Layers, Building2, Factory, HardHat, Mail,
+  Users, Layers, Building2, Factory, HardHat, Mail, Award,
 };
 
 export function MainNav() {
   const pathname = usePathname();
 
   return (
-    <nav className="hidden items-center gap-1 lg:flex" aria-label="Main">
+    <nav className="hidden items-center gap-1 xl:flex" aria-label="Main">
       {nav.map((item) => {
         const Icon = ICONS[item.icon] ?? Layers;
         const active = pathname === item.href;

@@ -36,6 +36,7 @@ export const site = {
   ],
   email: "info@mikan-groups.com",
   salesEmail: "sales@mikan-groups.com",
+  directEmail: "eugine@mikan-groups.com",
   hrEmail: "hrd@mikan-groups.com",
   phone: "+91 0465 2207603",
   // Order set by the client: Ireland, Singapore, India, then UAE.
@@ -57,28 +58,7 @@ export const nav = [
   { label: "Sectors", href: "/sectors", icon: "Factory" },
   { label: "Careers", href: "/careers", icon: "HardHat" },
   { label: "Contact", href: "/contact", icon: "Mail" },
-] as const;
-
-/** Reasons a visitor gets in touch — drives the contact form. */
-export const enquiryTypes = [
-  "Request a quote",
-  "Technical question",
-  "Careers",
-  "General enquiry",
-] as const;
-
-/** The service an enquiry is about. Mirrors `services`, so the list the
- *  client picks from is the same work the site advertises. */
-export const serviceOptions = [
-  "Piping Design & Engineering",
-  "Pipe Stress Analysis",
-  "Hydraulic Calculations",
-  "Process & Surge Analysis",
-  "Structural Design & Engineering",
-  "Finite Element Analysis (FEA)",
-  "Computational Fluid Dynamics (CFD)",
-  "Multiple Services / Integrated Engineering",
-  "Other",
+  { label: "Certificates", href: "/certificates", icon: "Award" },
 ] as const;
 
 export const services = [
@@ -273,6 +253,62 @@ export const certifications = [
   { code: "ISO 9001", name: "Quality Management", image: "/mikan/certificates/iso9001.jpeg" },
   { code: "ISO 14001", name: "Environmental Management", image: "/mikan/certificates/iso14001.jpeg" },
   { code: "ISO 45001", name: "Occupational Health & Safety", image: "/mikan/certificates/iso45001.png" },
+] as const;
+
+/** The certificates themselves, for /certificates. Every field is
+ *  transcribed from the document shown, so update both together. */
+export const certificates = [
+  {
+    id: "iso-9001-14001",
+    title: "ISO 9001:2015 & ISO 14001:2015",
+    subject: "Quality and environmental management",
+    summary:
+      "Our quality and environmental management systems, audited by Bureau Veritas for engineering consulting services and the supply of fabricated equipment.",
+    image: "/certificates/iso-9001-14001.jpg",
+    width: 827, height: 1168,
+    facts: [
+      { label: "Issued by", value: "Bureau Veritas Certification" },
+      { label: "Held by", value: "Mikan Engineering and Construction Private Limited, India" },
+      { label: "Certificate no.", value: "IND.24.1726/IM/U" },
+      { label: "Issued", value: "17 June 2024" },
+      { label: "Valid until", value: "16 June 2027" },
+    ],
+    verify: { label: "Check it on UKAS CertCheck", href: "https://certcheck.ukas.com/" },
+  },
+  {
+    id: "bizsafe-level-3",
+    title: "bizSAFE Level 3",
+    subject: "Workplace safety and health, Singapore",
+    summary:
+      "Awarded to our Singapore company by the Workplace Safety and Health Council.",
+    image: "/certificates/bizsafe-level-3.png",
+    width: 1413, height: 2000,
+    facts: [
+      { label: "Issued by", value: "Workplace Safety and Health Council" },
+      { label: "Held by", value: "Mikan Engineering & Construction Pte. Ltd., Singapore" },
+      { label: "Certificate no.", value: "E46327" },
+      { label: "Issued", value: "1 November 2024" },
+      { label: "Valid until", value: "31 October 2027" },
+    ],
+    verify: null,
+  },
+  {
+    id: "wash-assessment",
+    title: "WASH assessment",
+    subject: "Workplace Assessment for Safety and Hygiene",
+    summary:
+      "A Quality Council of India scheme, assessed at our India workplace by Intertek.",
+    image: "/certificates/wash-assessment.jpg",
+    width: 825, height: 1050,
+    facts: [
+      { label: "Assessed by", value: "Intertek India Pvt. Ltd." },
+      { label: "Held by", value: "Mikan Engineering and Construction Private Ltd, India" },
+      { label: "Agency ID / S. no.", value: "WASHQCI/AA003/102" },
+      { label: "Assessed", value: "25 May 2021" },
+      { label: "Issued", value: "28 May 2021" },
+    ],
+    verify: null,
+  },
 ] as const;
 
 export const heroSlides = [
