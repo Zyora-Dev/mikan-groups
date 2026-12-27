@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Barlow_Condensed, JetBrains_Mono } from "next/font/google";
 import { SiteChrome } from "@/components/site-chrome";
+import { menus } from "@/lib/menus";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -43,7 +44,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         >
           Skip to content
         </a>
-        <SiteChrome>{children}</SiteChrome>
+        <SiteChrome menus={menus}>{children}</SiteChrome>
       </body>
     </html>
   );
