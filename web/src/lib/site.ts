@@ -63,9 +63,9 @@ export const nav = [
 
 export const stats = [
   { value: 30, suffix: "+", label: "Staff", note: "Engineers, detailers and coordinators" },
-  { value: 200, suffix: "+", label: "Projects", note: "Delivered across seven disciplines" },
-  { value: 50, suffix: "+", label: "Clients", note: "Contractors, fabricators and owners" },
-  { value: 4, suffix: "", label: "Countries", note: "India, Singapore, Ireland and the UAE" },
+  { value: 300, suffix: "+", label: "Projects", note: "Delivered across seven disciplines" },
+  { value: 100, suffix: "+", label: "Clients", note: "Contractors, fabricators and owners" },
+  { value: 10, suffix: "+", label: "Countries served", note: "From offices in Ireland, Singapore, India and the UAE" },
 ] as const;
 
 export const process = [
