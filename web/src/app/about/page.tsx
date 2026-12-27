@@ -20,21 +20,21 @@ const VALUE_ICONS: Record<string, LucideIcon> = {
   Crosshair, ShieldCheck, Scale, Lightbulb, Clock, Users,
 };
 
-/** The stages of a job, each with a picture. Cut from the client's own
- *  collage so the captions stay readable on a phone. */
+/** The stages of a job, each with a picture: the same nine subjects as
+ *  the client's own collage, remade at full resolution. */
 type Stage = { label: string; image: string; w: number; h: number; Icon: LucideIcon };
 const BEFORE: Stage[] = [
-  { label: "Client Meetings", image: "client-meetings", w: 332, h: 127, Icon: Users },
-  { label: "Concept Design & FEED", image: "concept-feed", w: 332, h: 129, Icon: Workflow },
-  { label: "3D Modelling & BIM", image: "modelling-bim", w: 332, h: 149, Icon: Box },
-  { label: "Structural Detailing", image: "structural-detailing", w: 332, h: 137, Icon: Construction },
+  { label: "Client Meetings", image: "client-meetings", w: 1200, h: 675, Icon: Users },
+  { label: "Concept Design & FEED", image: "concept-feed", w: 1200, h: 675, Icon: Workflow },
+  { label: "3D Modelling & BIM", image: "modelling-bim", w: 1200, h: 675, Icon: Box },
+  { label: "Structural Detailing", image: "structural-detailing", w: 1200, h: 675, Icon: Construction },
 ];
 const AFTER: Stage[] = [
-  { label: "Clash Detection", image: "clash-detection", w: 356, h: 127, Icon: Crosshair },
-  { label: "Structural Calculations", image: "structural-calculations", w: 356, h: 121, Icon: Calculator },
-  { label: "Pipe Stress Analysis", image: "pipe-stress", w: 360, h: 98, Icon: Spline },
-  { label: "FEA & CFD Analysis", image: "fea-cfd", w: 356, h: 102, Icon: Waves },
-  { label: "Fabrication Drawings", image: "fabrication-drawings", w: 356, h: 145, Icon: FileText },
+  { label: "Clash Detection", image: "clash-detection", w: 1200, h: 465, Icon: Crosshair },
+  { label: "Structural Calculations", image: "structural-calculations", w: 1200, h: 465, Icon: Calculator },
+  { label: "Pipe Stress Analysis", image: "pipe-stress", w: 1200, h: 465, Icon: Spline },
+  { label: "FEA & CFD Analysis", image: "fea-cfd", w: 1200, h: 465, Icon: Waves },
+  { label: "Fabrication Drawings", image: "fabrication-drawings", w: 1200, h: 465, Icon: FileText },
 ];
 
 export default function AboutPage() {
@@ -115,7 +115,7 @@ export default function AboutPage() {
                   and modelling solutions for industrial facilities.
                 </p>
                 <div className="relative mt-8 aspect-square overflow-hidden lg:aspect-auto lg:flex-1">
-                  <Image src="/about/one-team.jpg" alt="Two Mikan engineers reviewing a 3D plant model and its drawing"
+                  <Image src="/about/one-team.jpg" alt="Two engineers at their screens, reviewing a 3D plant model and its fabrication drawing"
                     fill sizes="(max-width:1024px) 100vw, 50vw" className="object-cover" />
                 </div>
               </div>
