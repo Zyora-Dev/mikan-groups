@@ -40,7 +40,7 @@ export default function ProjectsPage() {
         image="/media/site-work.jpg"
       />
 
-      <ProjectsNav items={categoryMenu} />
+      <ProjectsNav items={categoryMenu} expanded />
 
       {/* ================= Introduction ================= */}
       <section className="border-b border-border">
