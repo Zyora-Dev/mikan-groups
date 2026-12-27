@@ -46,15 +46,15 @@ export default function AboutPage() {
                 About Mikan
               </span>
             </div>
-            <h1 className="mt-6 font-display text-5xl font-700 uppercase leading-[0.98] text-foreground md:text-7xl xl:text-8xl">
+            <h1 className="mt-6 font-display text-4xl font-700 uppercase leading-[1] text-foreground md:text-6xl">
               Precision in design.<br />
               <span className="text-brand-green">Excellence in delivery.</span>
             </h1>
             <div className="mt-10 grid gap-5 border-t border-border pt-9 lg:grid-cols-2 lg:gap-16">
-              <h2 className="text-balance text-2xl font-bold leading-snug text-foreground md:text-3xl">
+              <h2 className="text-balance text-xl font-bold leading-snug text-foreground md:text-2xl">
                 One Team for Engineering, BIM and Procurement
               </h2>
-              <p className="text-lg font-medium leading-[1.75] text-foreground">
+              <p className="text-base font-medium leading-[1.75] text-foreground">
                 With Mikan, you have one point of contact from concept design to
                 handover and beyond. Our in-house team works with your
                 consultants and contractors to coordinate seven engineering
@@ -86,7 +86,7 @@ export default function AboutPage() {
 
       <section className="container py-20 md:py-28">
         <Reveal>
-          <p className="mx-auto max-w-5xl text-pretty text-center text-xl font-semibold leading-[1.65] text-foreground md:text-[1.75rem] md:leading-[1.55]">
+          <p className="mx-auto max-w-4xl text-pretty text-center text-lg font-semibold leading-[1.65] text-foreground md:text-xl md:leading-[1.65]">
             We provide engineering design, advanced analysis and outsourced
             detailing from concept through commissioning. Our teams prepare
             coordinated 3D models, calculations and drawings for fabrication and
@@ -102,11 +102,11 @@ export default function AboutPage() {
           <Reveal>
             <div className="grid gap-5 lg:grid-cols-[1fr_2fr_1fr] xl:gap-6">
               <div className="order-1 flex flex-col lg:order-2">
-                <h2 className="text-balance text-center font-display text-4xl font-700 uppercase leading-[1.05] text-foreground md:text-5xl">
+                <h2 className="text-balance text-center font-display text-3xl font-700 uppercase leading-[1.05] text-foreground md:text-4xl">
                   One Mikan team for{" "}
                   <span className="text-brand-green">design and modelling</span>
                 </h2>
-                <p className="mx-auto mt-5 max-w-lg text-center text-lg font-medium leading-relaxed text-foreground">
+                <p className="mx-auto mt-5 max-w-lg text-center text-base font-medium leading-relaxed text-foreground">
                   From concept to fabrication, we deliver integrated engineering
                   and modelling solutions for industrial facilities.
                 </p>
@@ -137,11 +137,11 @@ export default function AboutPage() {
               <div className={i ? "mt-12 border-t border-border pt-12" : ""}>
                 <div className="flex items-center gap-4">
                   <Icon className="size-8 text-brand-green" strokeWidth={1.75} />
-                  <h2 className="font-display text-3xl font-700 uppercase leading-none text-foreground md:text-4xl">
+                  <h2 className="font-display text-2xl font-700 uppercase leading-none text-foreground md:text-3xl">
                     {label}
                   </h2>
                 </div>
-                <p className="mt-6 text-xl font-medium leading-[1.65] text-foreground">{body}</p>
+                <p className="mt-6 text-base font-medium leading-[1.65] text-foreground">{body}</p>
               </div>
             </Reveal>
           ))}
@@ -152,7 +152,7 @@ export default function AboutPage() {
       <section className="border-t border-border bg-background py-20 md:py-28">
         <div className="container">
           <Reveal>
-            <h2 className="font-display text-4xl font-700 uppercase leading-none text-foreground md:text-6xl">
+            <h2 className="font-display text-3xl font-700 uppercase leading-none text-foreground md:text-5xl">
               Our core values
             </h2>
           </Reveal>
@@ -166,11 +166,11 @@ export default function AboutPage() {
       <section className="border-t border-border bg-secondary py-16 md:py-20">
         <div className="container">
           <div className="flex flex-wrap items-end justify-between gap-6">
-            <h2 className="font-display text-4xl font-700 uppercase leading-none text-foreground md:text-5xl">
+            <h2 className="font-display text-3xl font-700 uppercase leading-none text-foreground md:text-4xl">
               Standards we work with
             </h2>
             <Link href="/contact"
-              className="group inline-flex items-center gap-2 border-b-2 border-brand-green pb-1 text-lg font-bold text-foreground transition-colors hover:text-brand-green">
+              className="group inline-flex items-center gap-2 border-b-2 border-brand-green pb-1 text-base font-bold text-foreground transition-colors hover:text-brand-green">
               Ask about our standards
               <ArrowUpRight className="size-5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </Link>
@@ -178,8 +178,8 @@ export default function AboutPage() {
           <dl className="mt-12 grid gap-10 border-t-2 border-foreground pt-10 md:grid-cols-3">
             {about.standards.map((s) => (
               <div key={s.code}>
-                <dt className="font-display text-5xl font-700 leading-none text-brand-green lg:text-6xl">{s.code}</dt>
-                <dd className="mt-3 text-lg font-bold text-foreground">{s.name}</dd>
+                <dt className="font-display text-4xl font-700 leading-none text-brand-green lg:text-5xl">{s.code}</dt>
+                <dd className="mt-3 text-base font-bold text-foreground">{s.name}</dd>
               </div>
             ))}
           </dl>
@@ -192,20 +192,20 @@ export default function AboutPage() {
         <div className="absolute inset-0 -z-10 bg-neutral-950/70" />
         <div className="container grid items-end gap-12 py-24 md:py-32 lg:grid-cols-[1.4fr_1fr]">
           <Reveal>
-            <h2 className="font-display text-4xl font-700 uppercase leading-none md:text-6xl">
+            <h2 className="font-display text-3xl font-700 uppercase leading-none md:text-5xl">
               Our global presence
             </h2>
-            <p className="mt-7 max-w-2xl text-xl font-medium leading-[1.65]">
+            <p className="mt-7 max-w-2xl text-base font-medium leading-[1.65]">
               Our teams in India, Singapore and Ireland support projects across
               Asia, Europe and the UAE.
             </p>
-            <p className="mt-8 border-l-4 border-brand-green pl-5 text-xl font-bold">{site.tagline}</p>
+            <p className="mt-8 border-l-4 border-brand-green pl-5 text-base font-bold">{site.tagline}</p>
           </Reveal>
           <div className="flex flex-col items-start gap-6 lg:items-end">
-            <a href={`mailto:${site.salesEmail}`} className="text-xl font-bold transition-colors hover:text-brand-green">
+            <a href={`mailto:${site.salesEmail}`} className="text-lg font-bold transition-colors hover:text-brand-green">
               {site.salesEmail}
             </a>
-            <Button asChild className="group h-16 rounded-none bg-brand-green px-10 text-lg font-semibold text-white hover:bg-brand-green/90">
+            <Button asChild className="group h-14 rounded-none bg-brand-green px-8 text-base font-semibold text-white hover:bg-brand-green/90">
               <Link href="/contact">
                 Discuss your project
                 <ArrowRight className="ml-3 size-5 transition-transform duration-300 group-hover:translate-x-1" />
@@ -224,10 +224,10 @@ function Figure({
   return (
     <Link href={href} className={`group flex min-h-[11rem] flex-col justify-between p-6 text-white md:p-8 ${className}`}>
       <span className="flex items-start justify-between">
-        <span className="font-display text-7xl font-700 leading-[0.85] md:text-8xl">{n}</span>
+        <span className="font-display text-6xl font-700 leading-[0.85] md:text-7xl">{n}</span>
         <Icon className={`size-8 ${iconClass}`} strokeWidth={1.75} />
       </span>
-      <span className="mt-6 flex items-end justify-between gap-3 text-base font-bold leading-tight md:text-lg">
+      <span className="mt-6 flex items-end justify-between gap-3 text-sm font-bold leading-tight md:text-base">
         {label}
         <ArrowUpRight className="size-5 shrink-0 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1" />
       </span>
@@ -245,7 +245,7 @@ function StageColumn({ stages, className }: { stages: Stage[]; className?: strin
               sizes="(max-width:1024px) 50vw, 25vw"
               className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105" />
           </div>
-          <p className="flex items-center gap-3 px-3 py-3 text-[15px] font-bold leading-snug text-background sm:px-4 sm:text-base">
+          <p className="flex items-center gap-3 px-3 py-3 text-sm font-bold leading-snug text-background sm:px-4 sm:text-[15px]">
             <Icon className="hidden size-5 shrink-0 text-brand-green sm:block" />
             {label}
           </p>

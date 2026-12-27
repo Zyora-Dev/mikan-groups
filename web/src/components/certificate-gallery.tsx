@@ -91,30 +91,30 @@ function Framed({
 function Details({ cert, large = false }: { cert: Certificate; large?: boolean }) {
   return (
     <>
-      <p className="text-base font-bold text-brand-green">{cert.subject}</p>
+      <p className="text-[15px] font-bold text-brand-green">{cert.subject}</p>
       {/* Not cn(): tailwind-merge reads font-display and font-700 as a clash
           and drops the typeface. */}
       <h2 className={`mt-3 text-balance font-display font-700 uppercase leading-[1.08] text-foreground ${
-        large ? "text-4xl md:text-5xl" : "text-3xl md:text-4xl"
+        large ? "text-3xl md:text-4xl" : "text-2xl md:text-3xl"
       }`}>
         {cert.title}
       </h2>
-      <p className="mt-4 max-w-prose text-base font-medium leading-relaxed text-foreground">
+      <p className="mt-4 max-w-prose text-[15px] font-medium leading-relaxed text-foreground">
         {cert.summary}
       </p>
 
       <dl className="mt-7 border-t border-border">
         {cert.facts.map((f) => (
           <div key={f.label} className="grid gap-x-6 gap-y-0.5 border-b border-border py-3 sm:grid-cols-[9rem_1fr]">
-            <dt className="text-base font-medium text-foreground/80">{f.label}</dt>
-            <dd className="text-base font-bold text-foreground">{f.value}</dd>
+            <dt className="text-[15px] font-medium text-foreground/80">{f.label}</dt>
+            <dd className="text-[15px] font-bold text-foreground">{f.value}</dd>
           </div>
         ))}
       </dl>
 
       {cert.verify && (
         <a href={cert.verify.href} target="_blank" rel="noopener noreferrer"
-          className="group mt-7 inline-flex w-fit items-center gap-2 border-b-2 border-brand-green pb-1 text-base font-bold text-foreground transition-colors hover:text-brand-green">
+          className="group mt-7 inline-flex w-fit items-center gap-2 border-b-2 border-brand-green pb-1 text-[15px] font-bold text-foreground transition-colors hover:text-brand-green">
           {cert.verify.label}
           <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
         </a>

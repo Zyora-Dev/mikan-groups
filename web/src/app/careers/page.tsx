@@ -69,17 +69,17 @@ export default function CareersPage() {
                 Why Mikan
               </span>
             </div>
-            <h2 className="mt-5 text-balance font-display text-4xl font-700 uppercase leading-[1.05] text-foreground md:text-5xl">
+            <h2 className="mt-5 text-balance font-display text-3xl font-700 uppercase leading-[1.05] text-foreground md:text-4xl">
               Learn the work,<br />not just the software
             </h2>
-            <p className="mt-8 text-lg font-medium leading-[1.75] text-foreground">
+            <p className="mt-7 text-base font-medium leading-[1.75] text-foreground">
               Our recruitment process focuses on technical competence, practical
               knowledge and problem-solving abilities. Through
               engineering-focused interviews and technical assessments, we
               evaluate candidates based on their skills, capabilities and
               suitability for the role.
             </p>
-            <p className="mt-8 border-l-4 border-brand-green pl-6 text-xl font-semibold leading-[1.6] text-foreground">
+            <p className="mt-8 border-l-4 border-brand-green pl-6 text-lg font-semibold leading-[1.6] text-foreground">
               We value individuals who are passionate about engineering,
               committed to quality and eager to learn, grow and take on new
               challenges.

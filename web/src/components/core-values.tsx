@@ -77,7 +77,7 @@ export function CoreValues() {
                 <span className="flex size-12 items-center justify-center bg-brand-green">
                   <Icon className="size-6" strokeWidth={1.75} />
                 </span>
-                <span className="rotate-180 whitespace-nowrap font-display text-4xl font-700 uppercase leading-none tracking-wide [writing-mode:vertical-rl]">
+                <span className="rotate-180 whitespace-nowrap font-display text-3xl font-700 uppercase leading-none tracking-wide [writing-mode:vertical-rl]">
                   {v.title}
                 </span>
               </span>
@@ -91,10 +91,10 @@ export function CoreValues() {
                 <span className="flex size-14 items-center justify-center bg-brand-green">
                   <Icon className="size-7" strokeWidth={1.75} />
                 </span>
-                <span className="mt-5 block font-display text-4xl font-700 uppercase leading-none md:text-5xl lg:text-6xl">
+                <span className="mt-5 block font-display text-3xl font-700 uppercase leading-none md:text-4xl lg:text-5xl">
                   {v.title}
                 </span>
-                <span className="mt-4 block text-lg font-medium leading-[1.6] md:text-xl">
+                <span className="mt-4 block text-base font-medium leading-[1.6] md:text-lg">
                   {v.body}
                 </span>
               </span>
