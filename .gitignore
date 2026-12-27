@@ -50,3 +50,6 @@ api/**/__pycache__/
 # Source logo files; the site serves the processed copies in
 # web/public/clients/ instead.
 /logo-mikan-company/
+
+# client originals, 313 MB
+/project-mikan/

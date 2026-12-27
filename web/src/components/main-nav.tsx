@@ -19,7 +19,7 @@ export function MainNav() {
     <nav className="hidden items-center gap-1 xl:flex" aria-label="Main">
       {nav.map((item) => {
         const Icon = ICONS[item.icon] ?? Layers;
-        const active = pathname === item.href;
+        const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
 
         return (
           <Link
