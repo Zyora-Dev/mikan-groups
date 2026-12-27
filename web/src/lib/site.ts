@@ -721,7 +721,7 @@ export const industries = [
     id: "water-wastewater",
     name: "Water & Wastewater",
     image: "/sectors/water-wastewater.jpg",
-    focus: "object-[30%_60%]",
+    focus: "object-center",
     body: [
       "We design pumping stations, treatment skids, storage tanks, pipework and reinforced concrete foundations for water and wastewater plants.",
       "For upgrades, we use site surveys and laser scans to model new connections. Hydraulic and surge analyses help us check pump duties, pressure losses and the effects of sudden pump stops.",
@@ -781,7 +781,7 @@ export const industries = [
     id: "steel-heavy-construction",
     name: "Steel & Heavy Construction",
     image: "/sectors/steel-heavy-construction.jpg",
-    focus: "object-[center_35%]",
+    focus: "object-center",
     body: [
       "We design steel frames, connections, reinforced concrete footings and temporary works. We prepare calculations, quantity take-offs, fabrication drawings and erection plans.",
       "We review shop drawings with fabricators, check dimensions and resolve clashes before issue. During installation, we survey the steelwork to verify alignment.",
@@ -821,7 +821,7 @@ export const industries = [
     id: "storage-terminals",
     name: "Storage Terminals",
     image: "/sectors/storage-terminals.jpg",
-    focus: "object-[45%_center]",
+    focus: "object-center",
     body: [
       "We design storage tanks, access platforms and transfer piping between jetties, tank farms and loading bays. We check pump duties and pressure losses at the required flow rates.",
       "For tank modifications, we assess nozzle loads and detail the reinforcement, pipe supports and connections needed for the new layout.",
