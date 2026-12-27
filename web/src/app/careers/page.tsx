@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { ArrowDown } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { CareersClient } from "@/components/careers-client";
-import { CountUp } from "@/components/count-up";
 import { PageHero } from "@/components/page-hero";
 import { Reveal } from "@/components/reveal";
-import { jobs, site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Careers",
@@ -12,6 +12,8 @@ export const metadata: Metadata = {
     "Engineering careers at Mikan — structural steel detailing, Revit MEP, E&I design and project support roles in Thuckalay, Tamil Nadu.",
 };
 
+/** The client's recruitment text runs down the page in his own words and
+ *  order: hero, how we hire, open roles, then the open application. */
 export default function CareersPage() {
   return (
     <>
@@ -19,7 +21,6 @@ export default function CareersPage() {
         breadcrumb="Careers"
         eyebrow="Join us"
         title={<>Build your career with<br className="hidden md:block" /> Mikan Engineering</>}
-        wide
         intro={
           <>
             <p>
@@ -27,69 +28,64 @@ export default function CareersPage() {
               individuals who combine engineering expertise, creativity and
               imagination to develop practical and innovative solutions.
             </p>
-            <p>
+            <div className="flex flex-wrap gap-3 pt-5">
+              <Button asChild className="group h-14 rounded-none bg-brand-green px-8 text-base font-semibold text-white hover:bg-brand-green/90">
+                <a href="#roles">
+                  View open roles
+                  <ArrowDown className="ml-3 size-4 transition-transform duration-300 group-hover:translate-y-1" />
+                </a>
+              </Button>
+              <Button asChild variant="outline" className="h-14 rounded-none border-white/50 bg-transparent px-8 text-base font-semibold text-white hover:bg-white hover:text-foreground">
+                <a href="#apply">Send your CV</a>
+              </Button>
+            </div>
+          </>
+        }
+        image="/media/about-main.jpg"
+      />
+
+      {/* ---------- How we hire ---------- */}
+      <section className="overflow-hidden bg-background">
+        <div className="container grid items-center gap-14 py-20 md:py-28 lg:grid-cols-12 lg:gap-16">
+          <Reveal className="lg:col-span-6">
+            <div className="relative pb-16 pr-8 sm:pr-20 md:pb-24">
+              <div className="relative aspect-[4/5] overflow-hidden sm:aspect-[5/5]">
+                <Image src="/media/s-consult.jpg" alt="An engineer working on a drawing"
+                  fill sizes="(max-width:1024px) 90vw, 560px" className="object-cover" />
+              </div>
+              <div className="absolute bottom-0 right-0 w-[58%] border-[10px] border-background">
+                <div className="relative aspect-[4/3] overflow-hidden">
+                  <Image src="/media/team-review.jpg" alt="An interview in progress"
+                    fill sizes="(max-width:1024px) 55vw, 340px" className="object-cover" />
+                </div>
+              </div>
+            </div>
+          </Reveal>
+
+          <Reveal delay={120} className="lg:col-span-6">
+            <div className="flex items-center gap-3">
+              <span className="h-px w-10 bg-brand-green" />
+              <span className="text-sm font-bold uppercase tracking-[0.14em] text-brand-green">
+                Why Mikan
+              </span>
+            </div>
+            <h2 className="mt-5 text-balance font-display text-4xl font-700 uppercase leading-[1.05] text-foreground md:text-5xl">
+              Learn the work,<br />not just the software
+            </h2>
+            <p className="mt-8 text-lg font-medium leading-[1.75] text-foreground">
               Our recruitment process focuses on technical competence, practical
               knowledge and problem-solving abilities. Through
               engineering-focused interviews and technical assessments, we
               evaluate candidates based on their skills, capabilities and
               suitability for the role.
             </p>
-            <p>
+            <p className="mt-8 border-l-4 border-brand-green pl-6 text-xl font-semibold leading-[1.6] text-foreground">
               We value individuals who are passionate about engineering,
               committed to quality and eager to learn, grow and take on new
               challenges.
             </p>
-            <p>
-              Explore our current vacancies below or send your CV to{" "}
-              <a href={`mailto:${site.hrEmail}`}
-                className="whitespace-nowrap font-bold text-brand-green underline underline-offset-4">
-                {site.hrEmail}
-              </a>.
-            </p>
-            <h2 className="pt-3 text-xl font-bold">
-              Can&rsquo;t find a suitable position?
-            </h2>
-            <p>
-              We welcome applications from talented and motivated professionals,
-              even when a matching position is not currently advertised. Join us
-              and grow your career with Mikan Engineering.
-            </p>
-          </>
-        }
-        image="/media/about-main.jpg"
-      />
-
-      {/* ---------- Open roles ---------- */}
-      <section className="border-b border-border bg-secondary/30">
-        <div className="container py-10 md:py-12">
-          <span className="block h-0.5 w-10 bg-brand-green" />
-          <CountUp to={jobs.length}
-            className="mt-5 block font-display text-6xl font-700 tabular-nums text-brand-green" />
-          <p className="mt-2 text-base font-bold text-foreground">Open roles</p>
+          </Reveal>
         </div>
-      </section>
-
-      {/* ---------- Why work here ---------- */}
-      <section className="container py-20 md:py-28">
-        <Reveal>
-          <div className="grid items-center gap-10 lg:grid-cols-[2fr_3fr] lg:gap-16">
-            <div>
-              <div className="flex items-center gap-3">
-                <span className="h-px w-10 bg-brand-green" />
-                <span className="text-sm font-bold uppercase tracking-[0.14em] text-brand-green">
-                  Why Mikan
-                </span>
-              </div>
-              <h2 className="mt-5 text-balance font-display text-3xl font-700 uppercase leading-[1.05] text-foreground md:text-5xl">
-                Learn the work,<br />not just the software
-              </h2>
-            </div>
-            <div className="relative aspect-[16/10] overflow-hidden">
-              <Image src="/media/team-review.jpg" alt="Mikan engineers at work"
-                fill sizes="(max-width:1024px) 100vw, 60vw" className="object-cover" />
-            </div>
-          </div>
-        </Reveal>
       </section>
 
       {/* ---------- Roles + application form ---------- */}

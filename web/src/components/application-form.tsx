@@ -72,7 +72,7 @@ export function ApplicationForm({ defaultRole }: { defaultRole?: string }) {
 
     window.setTimeout(() => {
       window.location.href =
-        `mailto:${site.email}?subject=${encodeURIComponent(`Application — ${role} — ${name}`)}&body=${encodeURIComponent(body)}`;
+        `mailto:${site.hrEmail}?subject=${encodeURIComponent(`Application — ${role} — ${name}`)}&body=${encodeURIComponent(body)}`;
       setStatus("sent");
     }, 450);
   }
@@ -87,8 +87,8 @@ export function ApplicationForm({ defaultRole }: { defaultRole?: string }) {
             We&apos;ve opened a pre-filled email in your mail app.{" "}
             <strong className="font-bold">Attach your CV</strong> ({file?.name}) before sending,
             or write to{" "}
-            <a href={`mailto:${site.email}`} className="font-semibold text-brand-green underline underline-offset-4">
-              {site.email}
+            <a href={`mailto:${site.hrEmail}`} className="font-semibold text-brand-green underline underline-offset-4">
+              {site.hrEmail}
             </a>.
           </p>
         </div>
@@ -105,26 +105,26 @@ export function ApplicationForm({ defaultRole }: { defaultRole?: string }) {
       <div className="grid gap-6 sm:grid-cols-2">
         <Field id="name" label="Full name" required error={errors.name}>
           <Input id="name" name="name" placeholder="Your full name"
-            className="h-14 rounded-none border-border bg-background text-base font-medium" />
+            className="h-14 rounded-none border-foreground/40 bg-background text-base font-medium" />
         </Field>
         <Field id="email" label="Email" required error={errors.email}>
           <Input id="email" name="email" type="email" placeholder="you@email.com"
-            className="h-14 rounded-none border-border bg-background text-base font-medium" />
+            className="h-14 rounded-none border-foreground/40 bg-background text-base font-medium" />
         </Field>
         <Field id="phone" label="Phone" required error={errors.phone}>
           <Input id="phone" name="phone" type="tel" placeholder="+91 00000 00000"
-            className="h-14 rounded-none border-border bg-background text-base font-medium" />
+            className="h-14 rounded-none border-foreground/40 bg-background text-base font-medium" />
         </Field>
         <Field id="experience" label="Years of experience">
           <Input id="experience" name="experience" placeholder="e.g. 2 years, or fresher"
-            className="h-14 rounded-none border-border bg-background text-base font-medium" />
+            className="h-14 rounded-none border-foreground/40 bg-background text-base font-medium" />
         </Field>
       </div>
 
       <div className="grid gap-6 sm:grid-cols-2">
         <Field id="role" label="Role applying for" required error={errors.role}>
           <Select name="role" defaultValue={defaultRole ?? jobs[0].title}>
-            <SelectTrigger id="role" className="h-14 rounded-none border-border bg-background text-base font-medium">
+            <SelectTrigger id="role" className="h-14 rounded-none border-foreground/40 bg-background text-base font-medium">
               <SelectValue />
             </SelectTrigger>
             <SelectContent className="rounded-none">
@@ -137,7 +137,7 @@ export function ApplicationForm({ defaultRole }: { defaultRole?: string }) {
         </Field>
         <Field id="notice" label="Notice period">
           <Input id="notice" name="notice" placeholder="e.g. Immediate, 30 days"
-            className="h-14 rounded-none border-border bg-background text-base font-medium" />
+            className="h-14 rounded-none border-foreground/40 bg-background text-base font-medium" />
         </Field>
       </div>
 
@@ -149,7 +149,7 @@ export function ApplicationForm({ defaultRole }: { defaultRole?: string }) {
           onDrop={(e) => { e.preventDefault(); setDragging(false); pickFile(e.dataTransfer.files?.[0]); }}
           className={cn(
             "flex flex-col items-center justify-center border-2 border-dashed px-6 py-10 text-center transition-colors",
-            dragging ? "border-brand-green bg-brand-green/5" : "border-border bg-background"
+            dragging ? "border-brand-green bg-brand-green/5" : "border-foreground/40 bg-background"
           )}
         >
           {file ? (
@@ -190,7 +190,7 @@ export function ApplicationForm({ defaultRole }: { defaultRole?: string }) {
       <Field id="message" label="Anything else?">
         <Textarea id="message" name="message" rows={5}
           placeholder="Software you use, standards you've worked to, or anything you'd like us to know."
-          className="resize-none rounded-none border-border bg-background text-base font-medium" />
+          className="resize-none rounded-none border-foreground/40 bg-background text-base font-medium" />
       </Field>
 
       <div className="flex flex-wrap items-center gap-5 pt-2">
