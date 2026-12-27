@@ -240,15 +240,6 @@ export const process = [
   { step: "04", title: "Issue & revise", body: "Drawings issue with a full register and revision history. Comments return into the same register, so approval status is never ambiguous." },
 ] as const;
 
-export const sectors = [
-  { name: "Industrial & Process Plant", note: "Structural steel, pipe racks, platforms", image: "/media/industrial-plant.jpg" },
-  { name: "Commercial & High-Rise", note: "Steelwork, MEP coordination", image: "/media/highrise.jpg" },
-  { name: "Data Centres", note: "MEP modelling, containment, E&I", image: "/media/datacentre.jpg" },
-  { name: "Infrastructure", note: "Bridges, transport structures", image: "/media/bridge.jpg" },
-  { name: "Oil, Gas & Offshore", note: "E&I design, piping support", image: "/media/site-work.jpg" },
-  { name: "Warehousing & Logistics", note: "Portal frames, mezzanines", image: "/media/warehouse.jpg" },
-] as const;
-
 export const certifications = [
   { code: "ISO 9001", name: "Quality Management", image: "/mikan/certificates/iso9001.jpeg" },
   { code: "ISO 14001", name: "Environmental Management", image: "/mikan/certificates/iso14001.jpeg" },
@@ -723,62 +714,127 @@ export const quoteSteps = [
   },
 ] as const;
 
-/** The 18 sectors Mikan works in, as supplied by the client.
- *  Grouped so the page reads as four areas of work rather than a
- *  flat list; the order within each group follows the client's list. */
-export const sectorGroups = [
+/** The 12 industries, in the client's own order and words. `focus` keeps
+ *  the subject in view when the photo is cropped. */
+export const industries = [
   {
-    title: "Process & Energy",
-    blurb:
-      "Plants where process safety, pipe stress and code compliance govern "
-      + "every line on the drawing.",
-    image: "/media/s-process.jpg",
-    sectors: [
-      "Oil & Gas",
-      "Refineries",
-      "Chemicals & Petrochemicals",
-      "Pharmaceuticals",
-      "Tank Farms",
-      "Storage Terminals",
+    id: "water-wastewater",
+    name: "Water & Wastewater",
+    image: "/sectors/water-wastewater.jpg",
+    focus: "object-[30%_60%]",
+    body: [
+      "We design pumping stations, treatment skids, storage tanks, pipework and reinforced concrete foundations for water and wastewater plants.",
+      "For upgrades, we use site surveys and laser scans to model new connections. Hydraulic and surge analyses help us check pump duties, pressure losses and the effects of sudden pump stops.",
     ],
   },
   {
-    title: "Power & Renewables",
-    blurb:
-      "Generation and transmission assets, from conventional plant to wind, "
-      + "solar and energy-from-waste.",
-    image: "/media/s-renewable.jpg",
-    sectors: [
-      "Renewable Energy",
-      "Power Generation & Utilities",
-      "Water Treatment Plants",
-      "Waste Treatment Plants",
+    id: "data-centres",
+    name: "Data Centres",
+    image: "/sectors/data-centres.jpg",
+    focus: "object-center",
+    body: [
+      "We design heating, ventilation and air conditioning (HVAC) systems. Building information modelling (BIM) helps us coordinate ductwork, chilled water pipes and cable trays.",
+      "We detail modular pipe racks and cooling skids, assess support loads and use site scans to check that technicians can reach valves and remove equipment.",
     ],
   },
   {
-    title: "Industrial & Marine",
-    blurb:
-      "Heavy structures and equipment support in demanding environments, "
-      + "onshore and offshore.",
-    image: "/media/s-offshore.jpg",
-    sectors: [
-      "Offshore & Marine",
-      "Heavy Industries & Manufacturing",
-      "Mining, Minerals & Cement",
-      "Food & Beverage",
+    id: "oil-gas",
+    name: "Oil & Gas",
+    image: "/sectors/oil-gas.jpg",
+    focus: "object-center",
+    body: [
+      "We design pressure vessels, separators, process piping and skids. We coordinate HVAC ducts for control rooms and detail pipe racks and equipment foundations.",
+      "For plant upgrades, we survey tie-ins and update the 3D model. We analyse pipe stresses and check nozzle loads against the equipment supplier’s limits.",
     ],
   },
   {
-    title: "Buildings & Technology",
-    blurb:
-      "Structures where programme and coordination matter as much as the "
-      + "steel itself.",
-    image: "/media/datacentre.jpg",
-    sectors: [
-      "Data Centres",
-      "Semiconductors & Electronics",
-      "Commercial Buildings",
-      "Warehousing & Logistics",
+    id: "offshore-marine",
+    name: "Offshore & Marine",
+    image: "/sectors/offshore-marine.jpg",
+    focus: "object-center",
+    body: [
+      "We design and detail topside modules, helideck structures and local hull reinforcement. We check how lifting and transport loads affect each module.",
+      "For winches and other heavy equipment, we use finite element analysis (FEA) to check stresses and deflections in the foundations and supporting deck.",
+    ],
+  },
+  {
+    id: "pharmaceuticals",
+    name: "Pharmaceuticals",
+    image: "/sectors/pharmaceuticals.jpg",
+    focus: "object-center",
+    body: [
+      "In cleanrooms, we coordinate HVAC supply and return ducts with process piping and clean utilities. We detail modular pipe racks, equipment skids and supporting steelwork.",
+      "For clean-in-place (CIP) systems, we model supply and return lines. Site surveys help us check tie-ins, pipe slopes and access around existing equipment.",
+    ],
+  },
+  {
+    id: "chemicals",
+    name: "Chemicals",
+    image: "/sectors/chemicals.jpg",
+    focus: "object-center",
+    body: [
+      "We design dosing skids, storage tanks and transfer lines for chemical plants. We check material compatibility and calculate pressure losses for each fluid.",
+      "We route HVAC ducts around equipment, conveyors and modular pipe racks. We also detail foundations, conveyor supports and clean-in-place (CIP) piping.",
+    ],
+  },
+  {
+    id: "steel-heavy-construction",
+    name: "Steel & Heavy Construction",
+    image: "/sectors/steel-heavy-construction.jpg",
+    focus: "object-[center_35%]",
+    body: [
+      "We design steel frames, connections, reinforced concrete footings and temporary works. We prepare calculations, quantity take-offs, fabrication drawings and erection plans.",
+      "We review shop drawings with fabricators, check dimensions and resolve clashes before issue. During installation, we survey the steelwork to verify alignment.",
+    ],
+  },
+  {
+    id: "renewable-energy",
+    name: "Renewable Energy",
+    image: "/sectors/renewable-energy.jpg",
+    focus: "object-center",
+    body: [
+      "For rooftop solar projects, we prepare photovoltaic panel layouts, detail mounting structures and check roof loads on homes, high-rise buildings and industrial plants.",
+      "We also design wind turbine foundations and equipment supports for bioenergy, hydropower and green hydrogen projects.",
+    ],
+  },
+  {
+    id: "petrochemicals",
+    name: "Petrochemicals",
+    image: "/sectors/petrochemicals.jpg",
+    focus: "object-center",
+    body: [
+      "We design process piping, vessel supports and modular skids for refineries and petrochemical plants. We route HVAC ducts to avoid clashes with piping and steelwork.",
+      "Before a shutdown, we verify tie-ins, update the 3D model from laser scans and check pipe movement. Our spool drawings let fabricators prepare pipe sections in advance.",
+    ],
+  },
+  {
+    id: "power-generation",
+    name: "Power Generation & Utilities",
+    image: "/sectors/power-generation.jpg",
+    focus: "object-center",
+    body: [
+      "We design steam and cooling water pipework, pipe supports and equipment foundations. We coordinate connections to boilers, turbines and condensers.",
+      "For overhead transmission lines, we design steel support structures and prepare structural calculations, foundation details and fabrication drawings.",
+    ],
+  },
+  {
+    id: "storage-terminals",
+    name: "Storage Terminals",
+    image: "/sectors/storage-terminals.jpg",
+    focus: "object-[45%_center]",
+    body: [
+      "We design storage tanks, access platforms and transfer piping between jetties, tank farms and loading bays. We check pump duties and pressure losses at the required flow rates.",
+      "For tank modifications, we assess nozzle loads and detail the reinforcement, pipe supports and connections needed for the new layout.",
+    ],
+  },
+  {
+    id: "semiconductors",
+    name: "Semiconductors & Electronics",
+    image: "/sectors/semiconductors.jpg",
+    focus: "object-center",
+    body: [
+      "We coordinate cleanroom HVAC ducts, high-purity piping and utility connections with production equipment. We detail modular pipe racks, utility skids and their supports.",
+      "Before new equipment arrives, we update the 3D model using site scans and supplier drawings. We check the delivery route, connection points and maintenance access.",
     ],
   },
 ] as const;

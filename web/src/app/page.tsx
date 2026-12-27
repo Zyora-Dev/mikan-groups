@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { AboutSection } from "@/components/about-section";
 import { Hero } from "@/components/hero";
@@ -6,7 +7,7 @@ import { ClientMarquee } from "@/components/client-marquee";
 import { ProjectsSection } from "@/components/projects-section";
 import { ServicesGrid } from "@/components/services-grid";
 import { StatsBand } from "@/components/stats-band";
-import { certifications, process, sectors, site } from "@/lib/site";
+import { certifications, industries, process, site } from "@/lib/site";
 
 export default function Home() {
   return (
@@ -61,7 +62,7 @@ export default function Home() {
           <div className="max-w-2xl">
             <p className="text-sm font-bold uppercase tracking-[0.14em] text-primary">Sectors</p>
             <h2 className="mt-5 text-balance font-display text-4xl font-700 uppercase leading-[1.02] md:text-5xl">
-              Where our drawings end up
+              Industries we serve
             </h2>
           </div>
           <p className="max-w-sm text-sm text-muted-foreground">
@@ -70,21 +71,23 @@ export default function Home() {
           </p>
         </div>
 
-        <div className="mt-14 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {sectors.map((s) => (
-            <article key={s.name} className="group relative aspect-[4/3] overflow-hidden rounded-sm">
-              <Image src={s.image} alt={s.name} fill
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                className="object-cover transition-transform duration-700 group-hover:scale-105" />
-              <div className="absolute inset-0 bg-gradient-to-t from-neutral-950/90 via-neutral-950/35 to-transparent" />
-              <div className="absolute inset-x-0 bottom-0 p-6">
-                <h3 className="font-display text-xl font-600 uppercase leading-tight text-white">{s.name}</h3>
-                <p className="mt-1.5 text-xs text-white/80">{s.note}</p>
-              </div>
-              <ArrowUpRight className="absolute right-5 top-5 size-5 text-white/0 transition-colors group-hover:text-white/80" />
-            </article>
+        <ul className="mt-14 grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-4">
+          {industries.map((s) => (
+            <li key={s.id}>
+              <Link href={`/sectors#${s.id}`}
+                className="group relative block aspect-[4/5] overflow-hidden bg-neutral-950 sm:aspect-[4/3]">
+                <Image src={s.image} alt="" fill
+                  sizes="(max-width: 768px) 50vw, (max-width: 1024px) 33vw, 25vw"
+                  className={`object-cover ${s.focus} transition-transform duration-700 group-hover:scale-105`} />
+                <span className="absolute inset-0 bg-gradient-to-t from-neutral-950/90 via-neutral-950/30 to-transparent" />
+                <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4 md:p-5">
+                  <span className="text-balance font-display text-lg font-600 uppercase leading-tight text-white">{s.name}</span>
+                  <ArrowUpRight className="hidden size-5 shrink-0 text-white transition-colors group-hover:text-brand-green sm:block" />
+                </span>
+              </Link>
+            </li>
           ))}
-        </div>
+        </ul>
       </section>
 
       {/* ---------- Offices ---------- */}
