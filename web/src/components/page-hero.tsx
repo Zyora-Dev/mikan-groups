@@ -3,13 +3,15 @@ import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 
 export function PageHero({
-  eyebrow, title, intro, image, breadcrumb,
+  eyebrow, title, intro, image, breadcrumb, wide = false,
 }: {
   eyebrow: string;
   title: React.ReactNode;
   intro?: React.ReactNode;
   image: string;
   breadcrumb: string;
+  /** Longer line length, for intros of several paragraphs. */
+  wide?: boolean;
 }) {
   return (
     <section className="relative isolate overflow-hidden bg-neutral-950">
@@ -49,7 +51,7 @@ export function PageHero({
         {intro && (typeof intro === "string" ? (
           <p className="mt-6 max-w-2xl text-lg font-medium leading-[1.7] text-white">{intro}</p>
         ) : (
-          <div className="mt-6 max-w-2xl space-y-4 text-lg font-medium leading-[1.7] text-white">{intro}</div>
+          <div className={`mt-6 space-y-4 text-lg font-medium leading-[1.7] text-white ${wide ? "max-w-4xl" : "max-w-2xl"}`}>{intro}</div>
         ))}
       </div>
     </section>

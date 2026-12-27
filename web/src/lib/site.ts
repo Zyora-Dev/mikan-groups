@@ -678,13 +678,6 @@ export const jobs = [
   },
 ] as const;
 
-export const benefits = [
-  { icon: "GraduationCap", title: "Learn on live projects", body: "You work on real international projects from the start, with a senior engineer checking and explaining every drawing you issue." },
-  { icon: "Globe2", title: "International standards", body: "Exposure to AS/NZS, AISC, BS, EN, API and IEC codes across seven disciplines — experience that travels." },
-  { icon: "Users", title: "Small teams, direct access", body: "No layers between you and the lead engineer. Questions get answered the same day." },
-  { icon: "TrendingUp", title: "Clear progression", body: "Detailer to checker to lead. We promote from within as the practice grows across four countries." },
-] as const;
-
 /** Quote wizard steps — one question per screen. */
 export const quoteSteps = [
   {
