@@ -351,35 +351,21 @@ export const heroSlides = [
 
 export const about = {
   mission:
-    "To deliver innovative engineering solutions that empower our clients and enhance communities. We are committed to excellence, sustainability, and integrity in every project we undertake.",
+    "To deliver coordinated designs on time so clients can control costs and reduce rework in the workshop and on site.",
   vision:
-    "To be a leading engineering firm recognised for our creativity, technical expertise, and dedication to sustainable practices — shaping a better future through engineering.",
+    "To be a trusted global partner in engineering and BIM, helping clients create sustainable facilities that are easier to build, operate and maintain.",
   values: [
-    {
-      title: "Client-Centric Solutions",
-      icon: "Handshake",
-      body: "To understand and address the unique needs of our clients, providing tailored engineering solutions that drive success.",
-    },
-    {
-      title: "Sustainability",
-      icon: "Leaf",
-      body: "To integrate sustainable practices into all our projects, minimising environmental impact and promoting resource efficiency.",
-    },
-    {
-      title: "Innovation",
-      icon: "Lightbulb",
-      body: "To leverage cutting-edge technology and innovative approaches in our designs and processes, remaining at the forefront of the industry.",
-    },
-    {
-      title: "Continuous Improvement",
-      icon: "TrendingUp",
-      body: "To foster a culture of learning and development within our team, encouraging professional growth and adapting to industry advancements.",
-    },
-    {
-      title: "Community Engagement",
-      icon: "Users",
-      body: "To actively participate in the communities we serve, ensuring our projects enhance local infrastructure and quality of life.",
-    },
+    { title: "Precision", icon: "Crosshair", body: "We check dimensions, loads and connections against site conditions and supplier data." },
+    { title: "Quality", icon: "ShieldCheck", body: "We check drawings, models and calculations against project requirements before release." },
+    { title: "Integrity", icon: "Scale", body: "We explain our assumptions, flag risks early and take responsibility for our decisions." },
+    { title: "Innovation", icon: "Lightbulb", body: "We use 3D modelling and simulation to test design options before fabrication begins." },
+    { title: "Commitment", icon: "Clock", body: "We agree milestones with clients and keep them informed of progress and changes." },
+    { title: "Partnership", icon: "Users", body: "We bring designers, fabricators and site teams together to resolve technical queries." },
+  ],
+  standards: [
+    { code: "ISO 9001", name: "Quality management" },
+    { code: "ISO 14001", name: "Environmental management" },
+    { code: "ISO 19650", name: "BIM information management" },
   ],
 } as const;
 
@@ -564,23 +550,6 @@ export const clientMarks = [
   { name: "Peerless",        file: "/clients/peerless.png",        wide: true, solid: false },
   { name: "AWIN",            file: "/clients/awin.png", wide: false, solid: false },
   { name: "Egyptian Refining Company", file: "/clients/erc.svg", wide: true, solid: false },
-] as const;
-
-/** About-page milestones — verified from public filings. */
-export const milestones = [
-  { year: "2020", title: "Founded in Tamil Nadu", body: "Mikan Engineering & Construction Pvt Ltd incorporated in Kanyakumari, starting with structural steel detailing for Indian and international contractors." },
-  { year: "2022", title: "Singapore office opens", body: "Mikan Engineering & Construction Pte Ltd established at Selegie Road, giving clients a local contracting entity across South East Asia." },
-  { year: "2023", title: "Offshore & process capability", body: "Expanded into offshore platform design, CFD and pipe stress analysis, serving oil, gas and process operators." },
-  { year: "2024", title: "ISO triple certification", body: "Certified to ISO 9001, ISO 14001 and ISO 45001 for quality, environmental and occupational health and safety management." },
-  { year: "2025", title: "European presence", body: "Mikan Engineering Limited registered in Portlaoise, Co. Laois, extending delivery into Irish and wider European markets." },
-] as const;
-
-/** Why clients choose Mikan — differentiators, not slogans. */
-export const differentiators = [
-  { icon: "ShieldCheck", title: "Independent checking", body: "A second engineer verifies every drawing against the source model and governing standard before issue." },
-  { icon: "Globe2", title: "Four time zones", body: "IST delivery overlapping SGT, CET and GST business hours, so your queries are answered the same working day." },
-  { icon: "Ruler", title: "Your standards", body: "AS/NZS, AISC, BS, EN, API and IS — we work to the code your project is governed by, and to your detailing conventions." },
-  { icon: "Layers", title: "Seven disciplines", body: "Consultation, BIM, structural, fabrication, offshore, process and renewables under one delivery team, not seven subcontractors." },
 ] as const;
 
 /** Open roles — based on Mikan's live job postings. Update as vacancies change. */

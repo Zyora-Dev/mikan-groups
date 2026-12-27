@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import {
-  ArrowRight, Compass, Handshake, Leaf, Lightbulb, Target, TrendingUp, Users,
+  ArrowRight, Clock, Compass, Crosshair, Lightbulb, Scale, ShieldCheck, Target, Users,
   type LucideIcon,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -11,13 +11,13 @@ import { about } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const ICONS: Record<string, LucideIcon> = {
-  Handshake, Leaf, Lightbulb, TrendingUp, Users,
+  Clock, Crosshair, Lightbulb, Scale, ShieldCheck, Users,
 };
 
 export function PurposeValues() {
   const [active, setActive] = useState(0);
   const current = about.values[active];
-  const CurrentIcon = ICONS[current.icon] ?? Handshake;
+  const CurrentIcon = ICONS[current.icon] ?? ShieldCheck;
 
   return (
     <div className="mt-20 border-t border-border pt-16">
@@ -68,9 +68,9 @@ export function PurposeValues() {
         </div>
 
         {/* Tab row */}
-        <div className="mt-10 grid gap-px border-y border-border bg-border sm:grid-cols-3 lg:grid-cols-5">
+        <div className="mt-10 grid gap-px border-y border-border bg-border sm:grid-cols-3 lg:grid-cols-6">
           {about.values.map((v, i) => {
-            const Icon = ICONS[v.icon] ?? Handshake;
+            const Icon = ICONS[v.icon] ?? ShieldCheck;
             const isActive = i === active;
             return (
               <button
