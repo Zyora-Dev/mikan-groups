@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import {
-  ArrowRight, ArrowUpRight, Box, Calculator, Clock, Compass, Crosshair, Eye, Factory,
-  FileText, Layers, Lightbulb, Scale, ShieldCheck, Spline, Users, Waves, Workflow,
-  Construction, type LucideIcon,
+  ArrowRight, ArrowUpRight, Box, Calculator, Compass, Construction, Crosshair, Eye,
+  Factory, FileText, Layers, Spline, Users, Waves, Workflow, type LucideIcon,
 } from "lucide-react";
+import { CoreValues } from "@/components/core-values";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/reveal";
 import { about, site } from "@/lib/site";
@@ -14,10 +14,6 @@ export const metadata: Metadata = {
   title: "About",
   description:
     "Mikan is one team for engineering, BIM and procurement: seven engineering disciplines, 12 industries, with teams in India, Singapore and Ireland.",
-};
-
-const VALUE_ICONS: Record<string, LucideIcon> = {
-  Crosshair, ShieldCheck, Scale, Lightbulb, Clock, Users,
 };
 
 /** The stages of a job, each with a picture: the same nine subjects as
@@ -160,26 +156,9 @@ export default function AboutPage() {
               Our core values
             </h2>
           </Reveal>
-          <ul className="mt-12 grid border-l border-t border-border sm:grid-cols-2 lg:grid-cols-3">
-            {about.values.map((v, i) => {
-              const Icon = VALUE_ICONS[v.icon] ?? ShieldCheck;
-              return (
-                <li key={v.title} className="border-b border-r border-border">
-                  <Reveal delay={(i % 3) * 90} className="h-full">
-                    <div className="group h-full p-8 transition-colors duration-500 hover:bg-foreground md:p-10">
-                      <Icon className="size-9 text-brand-green transition-transform duration-500 group-hover:-translate-y-1" strokeWidth={1.75} />
-                      <h3 className="mt-8 font-display text-3xl font-700 uppercase leading-none text-foreground transition-colors duration-500 group-hover:text-background">
-                        {v.title}
-                      </h3>
-                      <p className="mt-4 text-lg font-medium leading-[1.65] text-foreground transition-colors duration-500 group-hover:text-background">
-                        {v.body}
-                      </p>
-                    </div>
-                  </Reveal>
-                </li>
-              );
-            })}
-          </ul>
+          <Reveal delay={100} className="mt-12">
+            <CoreValues />
+          </Reveal>
         </div>
       </section>
 
