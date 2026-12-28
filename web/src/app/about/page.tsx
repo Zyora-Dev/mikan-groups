@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import {
-  ArrowRight, ArrowUpRight, Box, Calculator, Compass, Construction, Crosshair, Eye,
-  Factory, FileText, Layers, Spline, Users, Waves, Workflow, type LucideIcon,
+  ArrowRight, ArrowUpRight, Compass, Eye, Factory, Layers, type LucideIcon,
 } from "lucide-react";
+import { AboutTeam } from "@/components/about-team";
 import { CoreValues } from "@/components/core-values";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/reveal";
@@ -16,28 +16,11 @@ export const metadata: Metadata = {
     "Mikan is one team for engineering, BIM and procurement: seven engineering disciplines, 12 industries, with teams in India, Singapore and Ireland.",
 };
 
-/** The stages of a job, each with a picture: the same nine subjects as
- *  the client's own collage, remade at full resolution. */
-type Stage = { label: string; image: string; w: number; h: number; Icon: LucideIcon };
-const BEFORE: Stage[] = [
-  { label: "Client Meetings", image: "client-meetings", w: 1200, h: 675, Icon: Users },
-  { label: "Concept Design & FEED", image: "concept-feed", w: 1200, h: 675, Icon: Workflow },
-  { label: "3D Modelling & BIM", image: "modelling-bim", w: 1200, h: 675, Icon: Box },
-  { label: "Structural Detailing", image: "structural-detailing", w: 1200, h: 675, Icon: Construction },
-];
-const AFTER: Stage[] = [
-  { label: "Clash Detection", image: "clash-detection", w: 1200, h: 465, Icon: Crosshair },
-  { label: "Structural Calculations", image: "structural-calculations", w: 1200, h: 465, Icon: Calculator },
-  { label: "Pipe Stress Analysis", image: "pipe-stress", w: 1200, h: 465, Icon: Spline },
-  { label: "FEA & CFD Analysis", image: "fea-cfd", w: 1200, h: 465, Icon: Waves },
-  { label: "Fabrication Drawings", image: "fabrication-drawings", w: 1200, h: 465, Icon: FileText },
-];
-
 export default function AboutPage() {
   return (
     <>
       {/* ================= Opening ================= */}
-      <section className="bg-background pt-16 md:pt-24">
+      <section className="bg-background py-16 md:py-24">
         <div className="container">
           <Reveal>
             <div className="flex items-center gap-3">
@@ -54,12 +37,26 @@ export default function AboutPage() {
               <h2 className="text-balance text-xl font-bold leading-snug text-foreground md:text-2xl">
                 One Team for Engineering, BIM and Procurement
               </h2>
-              <p className="text-base font-medium leading-[1.75] text-foreground">
-                With Mikan, you have one point of contact from concept design to
-                handover and beyond. Our in-house team works with your
-                consultants and contractors to coordinate seven engineering
-                disciplines.
-              </p>
+              <div className="space-y-4 text-base font-medium leading-[1.75] text-foreground">
+                <p>
+                  Mikan provides a single point of contact for your complete
+                  engineering and procurement needs, from concept design and
+                  FEED to handover and beyond.
+                </p>
+                <p>
+                  Our multidisciplinary in-house team delivers technical
+                  consultancy, process design, mechanical, piping, civil,
+                  structural, electrical, instrumentation and HVAC engineering,
+                  alongside bespoke design solutions, 3D modelling, BIM
+                  coordination, engineering calculations and fabrication
+                  drawings.
+                </p>
+                <p>
+                  By integrating these capabilities, we simplify project
+                  coordination, identify potential issues early, minimise rework
+                  and help keep your project on schedule and within budget.
+                </p>
+              </div>
             </div>
           </Reveal>
 
@@ -84,40 +81,11 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="container py-20 md:py-28">
-        <Reveal>
-          <p className="mx-auto max-w-4xl text-pretty text-center text-lg font-semibold leading-[1.65] text-foreground md:text-xl md:leading-[1.65]">
-            We provide engineering design, advanced analysis and outsourced
-            detailing from concept through commissioning. Our teams prepare
-            coordinated 3D models, calculations and drawings for fabrication and
-            construction. After handover, we help operators investigate faults
-            and plan maintenance and upgrades.
-          </p>
-        </Reveal>
-      </section>
-
-      {/* ================= One team, stage by stage ================= */}
+      {/* ================= One team ================= */}
       <section className="border-y border-border bg-secondary py-16 md:py-24">
         <div className="container">
           <Reveal>
-            <div className="grid gap-5 lg:grid-cols-[1fr_2fr_1fr] xl:gap-6">
-              <div className="order-1 flex flex-col lg:order-2">
-                <h2 className="text-balance text-center font-display text-3xl font-700 uppercase leading-[1.05] text-foreground md:text-4xl">
-                  One Mikan team for{" "}
-                  <span className="text-brand-green">design and modelling</span>
-                </h2>
-                <p className="mx-auto mt-5 max-w-lg text-center text-base font-medium leading-relaxed text-foreground">
-                  From concept to fabrication, we deliver integrated engineering
-                  and modelling solutions for industrial facilities.
-                </p>
-                <div className="relative mt-8 aspect-square overflow-hidden lg:aspect-auto lg:flex-1">
-                  <Image src="/about/one-team.jpg" alt="Two engineers at their screens, reviewing a 3D plant model and its fabrication drawing"
-                    fill sizes="(max-width:1024px) 100vw, 50vw" className="object-cover" />
-                </div>
-              </div>
-              <StageColumn stages={BEFORE} className="order-2 lg:order-1" />
-              <StageColumn stages={AFTER} className="order-3" />
-            </div>
+            <AboutTeam />
           </Reveal>
         </div>
       </section>
@@ -232,25 +200,5 @@ function Figure({
         <ArrowUpRight className="size-5 shrink-0 transition-transform duration-300 group-hover:-translate-y-1 group-hover:translate-x-1" />
       </span>
     </Link>
-  );
-}
-
-function StageColumn({ stages, className }: { stages: Stage[]; className?: string }) {
-  return (
-    <ul className={`grid grid-cols-2 gap-3 sm:gap-4 lg:flex lg:flex-col ${className ?? ""}`}>
-      {stages.map(({ label, image, w, h, Icon }) => (
-        <li key={label} className="group flex flex-col overflow-hidden bg-foreground last:odd:col-span-2 lg:grow">
-          <div className="relative grow overflow-hidden bg-white" style={{ aspectRatio: `${w} / ${h}` }}>
-            <Image src={`/about/${image}.jpg`} alt="" fill
-              sizes="(max-width:1024px) 50vw, 25vw"
-              className="object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-105" />
-          </div>
-          <p className="flex items-center gap-3 px-3 py-3 text-sm font-bold leading-snug text-background sm:px-4 sm:text-[15px]">
-            <Icon className="hidden size-5 shrink-0 text-brand-green sm:block" />
-            {label}
-          </p>
-        </li>
-      ))}
-    </ul>
   );
 }
