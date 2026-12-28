@@ -23,21 +23,23 @@ export default function AboutPage() {
       <section className="bg-background py-16 md:py-24">
         <div className="container">
           <Reveal>
-            <div className="flex items-center gap-3">
-              <span className="h-px w-10 bg-brand-green" />
-              <span className="text-sm font-bold uppercase tracking-[0.14em] text-brand-green">
-                About Mikan
-              </span>
-            </div>
-            <h1 className="mt-6 font-display text-4xl font-700 uppercase leading-[1] text-foreground md:text-6xl">
-              Precision in design.<br />
-              <span className="text-brand-green">Excellence in delivery.</span>
-            </h1>
-            <div className="mt-10 grid gap-5 border-t border-border pt-9 lg:grid-cols-2 lg:gap-16">
-              <h2 className="text-balance text-xl font-bold leading-snug text-foreground md:text-2xl">
-                One Team for Engineering, BIM and Procurement
-              </h2>
-              <div className="space-y-4 text-base font-medium leading-[1.75] text-foreground">
+            <div className="grid gap-9 lg:grid-cols-2 lg:items-center lg:gap-16">
+              <div>
+                <div className="flex items-center gap-3">
+                  <span className="h-px w-10 bg-brand-green" />
+                  <span className="text-sm font-bold uppercase tracking-[0.14em] text-brand-green">
+                    About Mikan
+                  </span>
+                </div>
+                <h1 className="mt-6 font-display text-4xl font-700 uppercase leading-[1] text-foreground md:text-6xl">
+                  Precision in design.<br />
+                  <span className="text-brand-green">Excellence in delivery.</span>
+                </h1>
+                <h2 className="mt-7 text-balance text-xl font-bold leading-snug text-foreground md:text-2xl">
+                  One Team for Engineering, BIM and Procurement
+                </h2>
+              </div>
+              <div className="space-y-4 border-border text-base font-medium leading-[1.75] text-foreground lg:border-l lg:pl-16">
                 <p>
                   Mikan provides a single point of contact for your complete
                   engineering and procurement needs, from concept design and

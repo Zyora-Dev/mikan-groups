@@ -151,8 +151,10 @@ function drawPiping({ mats: m, pipe, flange, wheel }: Pen) {
 
 export function mountSkid(host: HTMLElement, { still }: { still: boolean }) {
   const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 1.5));
   renderer.shadowMap.enabled = true;
+  renderer.shadowMap.autoUpdate = false; // nothing moves under the light
+  renderer.shadowMap.needsUpdate = true;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
   renderer.toneMappingExposure = 1.05;
   const canvas = renderer.domElement;
@@ -225,6 +227,7 @@ export function mountSkid(host: HTMLElement, { still }: { still: boolean }) {
         m.opacity = p.opacity;
       }
       p.group.traverse((o) => { o.castShadow = p.opacity > 0.5; });
+      renderer.shadowMap.needsUpdate = true;
     }
     controls.update();
     renderer.render(scene, camera);
