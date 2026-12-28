@@ -8,7 +8,7 @@ import {
   ArrowRight, Award, Building2, ChevronDown, Factory, HardHat, Layers, Mail, Users, type LucideIcon,
 } from "lucide-react";
 import { ProjectPicture } from "@/components/project-image";
-import type { MenuItem, Menus } from "@/lib/menus";
+import type { Menus } from "@/lib/menus";
 import { nav } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
@@ -16,7 +16,7 @@ const ICONS: Record<string, LucideIcon> = {
   Users, Layers, Building2, Factory, HardHat, Mail, Award,
 };
 
-/** Desktop menu. Services and Projects open a wide panel of pictures, which
+/** Desktop menu. Services and Projects open a wide panel, which
  *  hangs from the bottom of the header's main bar. */
 export function MainNav({ menus }: { menus: Menus }) {
   const pathname = usePathname();
@@ -98,7 +98,7 @@ export function MainNav({ menus }: { menus: Menus }) {
                 <button type="button" aria-label={`${item.label} menu`} aria-expanded={shown} aria-controls={`menu${item.href.replace("/", "-")}`}
                   onClick={() => now(shown ? null : item.href)}
                   className="flex h-9 w-7 items-center justify-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green">
-                  <ChevronDown className={cn("size-4 text-brand-green transition-transform duration-300", shown && "rotate-180")} />
+                  <ChevronDown className={cn("size-3.5 transition-transform duration-300", shown && "rotate-180 text-brand-green")} />
                 </button>
               )}
 
@@ -110,30 +110,8 @@ export function MainNav({ menus }: { menus: Menus }) {
             </div>
 
             {menu && (
-              <div id={`menu${item.href.replace("/", "-")}`}
-                className={cn(
-                  "absolute inset-x-0 top-full border-b border-border bg-background shadow-[0_40px_60px_-30px_rgba(21,30,40,0.45)] transition-[opacity,transform,visibility] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)]",
-                  shown ? "visible translate-y-0 opacity-100" : "pointer-events-none invisible -translate-y-2 opacity-0"
-                )}>
-                <div className="h-1 bg-brand-green" />
-                <div className="container max-h-[calc(100dvh-10rem)] overflow-y-auto py-7">
-                  <div className="flex items-center justify-between gap-6">
-                    <p className="font-display text-2xl font-700 uppercase leading-none text-foreground">{item.label}</p>
-                    <Link href={item.href} onClick={() => now(null)}
-                      className="group/all inline-flex items-center gap-2 text-[15px] font-bold text-foreground transition-colors hover:text-brand-green">
-                      {menu.all}
-                      <ArrowRight className="size-4 text-brand-green transition-transform duration-300 group-hover/all:translate-x-1" />
-                    </Link>
-                  </div>
-                  <ul className={cn("mt-5 grid", menu.items.length > 10 ? "grid-cols-8 gap-x-3 gap-y-4" : "grid-cols-5 gap-x-4 gap-y-5")}>
-                    {menu.items.map((m) => (
-                      <li key={m.href}>
-                        <MenuCard item={m} warm={warm} current={pathname === m.href} onPick={() => now(null)} />
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              </div>
+              <MenuPanel id={`menu${item.href.replace("/", "-")}`} label={item.label} href={item.href}
+                menu={menu} shown={shown} warm={warm} pathname={pathname} onPick={() => now(null)} />
             )}
           </div>
         );
@@ -142,33 +120,85 @@ export function MainNav({ menus }: { menus: Menus }) {
   );
 }
 
-function MenuCard({ item, warm, current, onPick }: {
-  item: MenuItem; warm: boolean; current: boolean; onPick: () => void;
+/** A quiet list with one large picture beside it, which follows the item
+ *  being pointed at. */
+function MenuPanel({ id, label, href, menu, shown, warm, pathname, onPick }: {
+  id: string; label: string; href: string; menu: Menus[string];
+  shown: boolean; warm: boolean; pathname: string; onPick: () => void;
 }) {
+  const here = menu.items.findIndex((m) => m.href === pathname);
+  const [picked, setPicked] = useState<number | null>(null);
+  const at = picked ?? Math.max(0, here);
+  const item = menu.items[at];
+
+  // Start from the current page again next time.
+  useEffect(() => {
+    if (shown) return;
+    const t = window.setTimeout(() => setPicked(null), 300);
+    return () => window.clearTimeout(t);
+  }, [shown]);
+
   return (
-    <Link href={item.href} onClick={onPick} aria-current={current ? "page" : undefined}
-      className="group/card block focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green focus-visible:ring-offset-2">
-      <span className={cn("relative block overflow-hidden bg-secondary", item.photo ? "aspect-[16/9]" : "aspect-[4/3]")}>
-        {warm && (
-          <span className="absolute inset-0 transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover/card:scale-105">
-            {item.photo && (
-              <Image src={item.photo.src} alt="" fill sizes="250px" className={`object-cover ${item.photo.focus}`} />
-            )}
-            {item.model && <ProjectPicture image={item.model} alt="" sizes="160px" />}
-          </span>
-        )}
-        <span className={cn(
-          "absolute inset-x-0 bottom-0 h-1 origin-left bg-brand-green transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
-          current ? "scale-x-100" : "scale-x-0 group-hover/card:scale-x-100"
-        )} />
-      </span>
-      <span className={cn(
-        "mt-2.5 flex justify-between gap-2 text-sm font-bold leading-snug transition-colors group-hover/card:text-brand-green",
-        current ? "text-brand-green" : "text-foreground"
+    <>
+      {/* Softens the page behind */}
+      <span aria-hidden="true" className={cn(
+        "pointer-events-none fixed inset-x-0 bottom-0 top-[146px] bg-neutral-950/45 transition-opacity duration-500",
+        shown ? "opacity-100" : "opacity-0"
+      )} />
+
+      <div id={id} className={cn(
+        "absolute inset-x-0 top-full bg-background shadow-[0_30px_50px_-30px_rgba(21,30,40,0.35)] transition-[opacity,transform,visibility] duration-[400ms] ease-[cubic-bezier(0.16,1,0.3,1)]",
+        shown ? "visible translate-y-0 opacity-100" : "pointer-events-none invisible -translate-y-1.5 opacity-0"
       )}>
-        {item.title}
-        {item.count !== undefined && <span className="tabular-nums text-brand-green">{item.count}</span>}
-      </span>
-    </Link>
+        <div className="container grid max-h-[calc(100dvh-9.5rem)] grid-cols-[minmax(0,1fr)_25rem] gap-16 overflow-y-auto py-10 2xl:gap-24">
+          <div className="flex flex-col">
+            <p className="font-display text-3xl font-700 uppercase leading-none text-foreground">{label}</p>
+            <ul className="mt-6 grid grow auto-rows-fr grid-flow-col gap-x-12"
+              style={{ gridTemplateRows: `repeat(${Math.ceil(menu.items.length / 2)}, minmax(0, 1fr))`, gridTemplateColumns: "1fr 1fr" }}>
+              {menu.items.map((m, i) => (
+                <li key={m.href} className="border-b border-border">
+                  <Link href={m.href} onClick={onPick} aria-current={i === here ? "page" : undefined}
+                    onPointerEnter={() => setPicked(i)} onFocus={() => setPicked(i)}
+                    className={cn(
+                      "flex h-full items-center justify-between gap-4 py-2.5 text-[15px] font-medium leading-snug transition-[color,padding] duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-brand-green",
+                      i === at && picked !== null ? "pl-2 text-primary" : i === here ? "text-primary" : "text-foreground"
+                    )}>
+                    {m.title}
+                    <ArrowRight className={cn(
+                      "size-4 shrink-0 text-brand-green transition-[opacity,transform] duration-300",
+                      i === at && picked !== null ? "translate-x-0 opacity-100" : "-translate-x-2 opacity-0"
+                    )} />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <Link href={href} onClick={onPick}
+              className="group/all mt-7 inline-flex w-fit items-center gap-2.5 text-[15px] font-bold text-foreground transition-colors hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-green">
+              {menu.all}
+              <ArrowRight className="size-4 text-brand-green transition-transform duration-300 group-hover/all:translate-x-1" />
+            </Link>
+          </div>
+
+          <Link href={item.href} onClick={onPick} tabIndex={-1} aria-hidden="true" className="block">
+            <span className="relative block aspect-[16/11] overflow-hidden bg-secondary">
+              {warm && menu.items.map((m, i) => (
+                <span key={m.href} className={cn(
+                  "absolute inset-0 transition-[opacity,transform] duration-700 ease-[cubic-bezier(0.16,1,0.3,1)]",
+                  i === at ? "scale-100 opacity-100" : "scale-[1.04] opacity-0"
+                )}>
+                  {m.photo && <Image src={m.photo.src} alt="" fill sizes="400px" className={`object-cover ${m.photo.focus}`} />}
+                  {m.model && <ProjectPicture image={m.model} alt="" sizes="400px" />}
+                </span>
+              ))}
+            </span>
+            {/* Room for the longest line, so the panel keeps its height */}
+            <span key={item.href} className="block min-h-[9.5rem] pt-5 duration-500 animate-in fade-in-0">
+              <span className="block font-display text-xl font-700 uppercase leading-tight text-foreground">{item.title}</span>
+              <span className="mt-2 block text-[15px] font-medium leading-[1.6] text-foreground">{item.note}</span>
+            </span>
+          </Link>
+        </div>
+      </div>
+    </>
   );
 }
