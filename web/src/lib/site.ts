@@ -15,7 +15,9 @@ export const site = {
     {
       country: "Singapore",
       role: "Client & commercial office",
-      lines: ["2 Kallang Avenue, #08-16", "CT Hub", "Singapore 339407"],
+      company: "Mikan Engineering and Construction Pvt Ltd",
+      lines: ["2 Kallang Avenue, #08-16, CT Hub", "Singapore-339 407"],
+      emails: ["sales@mikan-groups.com", "info@mikan-groups.com"],
       phone: "+65 90625963",
       uen: "UEN 202230417W",
     },
@@ -313,80 +315,6 @@ export const jobs = [
 ] as const;
 
 /** Quote wizard steps — one question per screen. */
-export const quoteSteps = [
-  {
-    id: "discipline",
-    question: "Service required",
-    hint: "Pick the service closest to your scope — we'll refine it together.",
-    multi: false,
-    options: [
-      { value: "Piping Design & Engineering", label: "Piping Design & Engineering", meta: "Layouts, isometrics, GA drawings" },
-      { value: "Pipe Stress Analysis", label: "Pipe Stress Analysis", meta: "CAESAR II, code compliance" },
-      { value: "Hydraulic Calculations", label: "Hydraulic Calculations", meta: "Line sizing, pressure drop" },
-      { value: "Process & Surge Analysis", label: "Process & Surge Analysis", meta: "Transients, water hammer" },
-      { value: "Structural Design & Engineering", label: "Structural Design & Engineering", meta: "Steel, concrete, detailing" },
-      { value: "Finite Element Analysis (FEA)", label: "Finite Element Analysis (FEA)", meta: "Stress, fatigue, buckling" },
-      { value: "Computational Fluid Dynamics (CFD)", label: "Computational Fluid Dynamics (CFD)", meta: "Flow, thermal, dispersion" },
-      { value: "Multiple Services / Integrated Engineering", label: "Multiple Services / Integrated Engineering", meta: "Combined scope" },
-      { value: "Other", label: "Other", meta: "Tell us in the brief" },
-    ],
-  },
-  {
-    id: "software",
-    question: "Which software is the project in?",
-    hint: "Select every platform that applies.",
-    multi: true,
-    options: [
-      { value: "Tekla Structures", label: "Tekla", meta: "Structural steel" },
-      { value: "Revit", label: "Revit", meta: "BIM / MEP" },
-      { value: "AutoCAD", label: "AutoCAD", meta: "2D drafting" },
-      { value: "Advance Steel", label: "Advance Steel", meta: "Steel detailing" },
-      { value: "Navisworks", label: "Navisworks", meta: "Clash detection" },
-      { value: "STAAD.Pro", label: "STAAD.Pro", meta: "Analysis" },
-      { value: "CAESAR II", label: "CAESAR II", meta: "Pipe stress" },
-      { value: "Not sure yet", label: "Not sure", meta: "We'll advise" },
-    ],
-  },
-  {
-    id: "standard",
-    question: "Which standard governs the work?",
-    hint: "The code your project is assessed against.",
-    multi: false,
-    options: [
-      { value: "AS/NZS", label: "AS / NZS", meta: "Australia & NZ" },
-      { value: "AISC", label: "AISC", meta: "United States" },
-      { value: "BS / EN Eurocode", label: "BS / EN", meta: "UK & Europe" },
-      { value: "IS codes", label: "IS", meta: "India" },
-      { value: "API / DNV", label: "API / DNV", meta: "Offshore" },
-      { value: "Other or unsure", label: "Other", meta: "Tell us below" },
-    ],
-  },
-  {
-    id: "size",
-    question: "How big is the scope?",
-    hint: "A rough figure is fine — it sets the team size.",
-    multi: false,
-    options: [
-      { value: "Under 500 T / 500 drawings", label: "Small", meta: "< 500 T or 500 drawings" },
-      { value: "500–2,000 T / 2,000 drawings", label: "Medium", meta: "500 – 2,000 T" },
-      { value: "2,000–5,000 T", label: "Large", meta: "2,000 – 5,000 T" },
-      { value: "Over 5,000 T", label: "Major", meta: "5,000 T +" },
-      { value: "Ongoing capacity", label: "Retainer", meta: "Continuous support" },
-    ],
-  },
-  {
-    id: "timing",
-    question: "When do you need it?",
-    hint: "We'll tell you honestly if it's achievable.",
-    multi: false,
-    options: [
-      { value: "Immediately", label: "Immediately", meta: "Starting now" },
-      { value: "Within 1 month", label: "1 month", meta: "Planning ahead" },
-      { value: "1–3 months", label: "1–3 months", meta: "Early stage" },
-      { value: "Just exploring", label: "Exploring", meta: "Budgeting only" },
-    ],
-  },
-] as const;
 
 /** The 12 industries, in the client's own order and words. `focus` keeps
  *  the subject in view when the photo is cropped. */

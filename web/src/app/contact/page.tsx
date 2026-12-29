@@ -62,22 +62,26 @@ export default function ContactPage() {
               </h2>
               <div className="mt-5 space-y-3">
                 {site.phones.map((p) => (
-                  <a
-                    key={p.country + p.number}
-                    href={p.number
-                      ? `tel:${p.number.replace(/[\s()]/g, "")}`
-                      : `mailto:${site.email}`}
-                    className="flex items-baseline gap-3 transition-colors hover:text-brand-green"
-                  >
+                  <div key={p.country + p.number} className="flex items-baseline gap-3">
                     <span className="w-24 shrink-0 text-sm font-bold uppercase tracking-wide text-brand-green">
                       {p.country}
                     </span>
-                    <span className={p.number
-                      ? "text-lg font-semibold tabular-nums text-foreground"
-                      : "text-base font-semibold text-foreground"}>
-                      {p.number || site.email}
-                    </span>
-                  </a>
+                    {p.number ? (
+                      <a href={`tel:${p.number.replace(/[\s()]/g, "")}`}
+                        className="text-lg font-semibold tabular-nums text-foreground transition-colors hover:text-brand-green">
+                        {p.number}
+                      </a>
+                    ) : (
+                      <span className="min-w-0 space-y-1">
+                        {[site.email, site.directEmail].map((m) => (
+                          <a key={m} href={`mailto:${m}`}
+                            className="block break-words text-base font-semibold text-foreground transition-colors hover:text-brand-green">
+                            {m}
+                          </a>
+                        ))}
+                      </span>
+                    )}
+                  </div>
                 ))}
               </div>
               <p className="mt-auto pt-6 text-base text-foreground/70">
@@ -104,8 +108,10 @@ export default function ContactPage() {
                   Overlapping SGT, CET and GST business hours
                 </p>
               </div>
-              <p className="mt-auto pt-6 text-base text-foreground/70">
-                We reply within one business day.
+              <p className="mt-auto pt-6 text-sm font-semibold leading-relaxed text-foreground">
+                We offer flexible working hours to accommodate your time zone and
+                project requirements. Alternative working arrangements can be
+                discussed and agreed in advance.
               </p>
             </div>
           </div>
@@ -163,8 +169,11 @@ export default function ContactPage() {
                     <MapPin className="size-5 shrink-0 text-brand-green" />
                   </div>
 
+                  {"company" in o && (
+                    <p className="mt-5 text-base font-bold leading-snug text-foreground">{o.company}</p>
+                  )}
                   {o.lines.length > 0 && (
-                    <address className="mt-5 text-base not-italic font-medium leading-relaxed text-foreground/85">
+                    <address className={`${"company" in o ? "mt-2" : "mt-5"} text-base not-italic font-medium leading-relaxed text-foreground/85`}>
                       {o.lines.map((l) => <span key={l} className="block">{l}</span>)}
                     </address>
                   )}
@@ -180,13 +189,25 @@ export default function ContactPage() {
                   ) : (
                     // A new office with no published line yet: send the
                     // enquiry somewhere real rather than show nothing.
-                    <a
-                      href={`mailto:${site.email}`}
-                      className="mt-5 flex items-center gap-3 border-t border-border pt-5 text-base font-semibold text-foreground transition-colors hover:text-brand-green"
-                    >
-                      <Mail className="size-4 shrink-0 text-brand-green" />
-                      <span>Contact via {site.email}</span>
-                    </a>
+                    <div className="mt-5 flex gap-3 border-t border-border pt-5 text-base font-semibold text-foreground">
+                      <Mail className="mt-1 size-4 shrink-0 text-brand-green" />
+                      <span className="min-w-0 space-y-1.5">
+                        {[site.email, site.directEmail].map((m) => (
+                          <a key={m} href={`mailto:${m}`} className="block break-words transition-colors hover:text-brand-green">{m}</a>
+                        ))}
+                      </span>
+                    </div>
+                  )}
+
+                  {"emails" in o && (
+                    <div className="mt-3 flex gap-3 text-base font-semibold text-foreground">
+                      <Mail className="mt-1 size-4 shrink-0 text-brand-green" />
+                      <span className="min-w-0 space-y-1.5">
+                        {o.emails.map((m) => (
+                          <a key={m} href={`mailto:${m}`} className="block break-words transition-colors hover:text-brand-green">{m}</a>
+                        ))}
+                      </span>
+                    </div>
                   )}
 
                   {o.uen && (
