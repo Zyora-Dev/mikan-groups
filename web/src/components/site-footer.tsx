@@ -4,7 +4,7 @@ import { ArrowRight, ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { QuoteDialog } from "@/components/quote-dialog";
 import { services } from "@/lib/services";
-import { certifications, nav, site } from "@/lib/site";
+import { nav, site } from "@/lib/site";
 
 export function SiteFooter() {
   return (
@@ -75,12 +75,12 @@ export function SiteFooter() {
                 Certified
               </p>
               <div className="mt-3 flex flex-wrap gap-2">
-                {certifications.map((c) => (
+                {["ISO 9001", "ISO 14001", "ISO 19650", "bizSAFE Level 4"].map((code) => (
                   <span
-                    key={c.code}
+                    key={code}
                     className="border border-background/20 px-3 py-1.5 font-mono text-xs font-semibold text-background/80"
                   >
-                    {c.code}
+                    {code}
                   </span>
                 ))}
               </div>
