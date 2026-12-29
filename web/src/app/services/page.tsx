@@ -7,6 +7,7 @@ import {
 import { PageHero } from "@/components/page-hero";
 import { Reveal } from "@/components/reveal";
 import { ServiceIndex } from "@/components/service-index";
+import { ServiceVideo } from "@/components/service-video";
 import { ServicesNav } from "@/components/services-nav";
 import {
   clients, equipment, services, servicesIntro, specialisms, type Service,
@@ -16,7 +17,7 @@ import { site } from "@/lib/site";
 export const metadata: Metadata = {
   title: "Services",
   description:
-    "Engineering design, BIM coordination and procurement: structures, temporary works, plant and piping, offshore, HVAC, firefighting, CFD, FEA and regulatory submissions.",
+    "Engineering design, BIM coordination and procurement: structures, temporary works, plant and piping, offshore, HVAC, firefighting, CFD, FEA, regulatory submissions and installation animation.",
 };
 
 const ICONS: Record<string, LucideIcon> = {
@@ -164,9 +165,9 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* ================= 15: Regulatory submissions ================= */}
+      {/* ================= 15 and 16 ================= */}
       <div className="container space-y-16 py-16 md:space-y-24 md:py-24">
-        {afterSpecialist.map((s) => <ServiceArticle key={s.id} s={s} />)}
+        {afterSpecialist.map((s, i) => <ServiceArticle key={s.id} s={s} flip={i % 2 === 1} />)}
       </div>
     </>
   );
@@ -181,11 +182,18 @@ function ServiceArticle({ s, flip = false }: { s: Service; flip?: boolean }) {
       <Reveal>
         <div className="grid lg:min-h-[38rem] lg:grid-cols-12">
           <div className={`group flex flex-col border border-foreground bg-foreground text-white lg:col-span-5 ${flip ? "lg:order-2" : ""}`}>
-            <div className="relative aspect-[1200/860] w-full overflow-hidden bg-white lg:aspect-auto lg:min-h-[21rem] lg:flex-1">
-              <Image src={s.wide} alt="" fill sizes="(max-width:1024px) 100vw, 42vw"
-                className={"object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"} />
-            </div>
-            <div className="relative border-t-4 border-brand-green p-7 md:p-9">
+            {s.video ? (
+              <div className="relative aspect-[800/714] w-full overflow-hidden bg-white">
+                <ServiceVideo src={s.video} poster={s.video.replace(".mp4", "-poster.webp")}
+                  label="3D stages of a tank access platform, mast base ring and temporary steel tower" />
+              </div>
+            ) : (
+              <div className="relative aspect-[1200/860] w-full overflow-hidden bg-white lg:aspect-auto lg:min-h-[21rem] lg:flex-1">
+                <Image src={s.wide} alt="" fill sizes="(max-width:1024px) 100vw, 42vw"
+                  className={"object-cover transition-transform duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.03]"} />
+              </div>
+            )}
+            <div className="relative grow border-t-4 border-brand-green p-7 md:p-9 lg:grow-0">
               <p className="text-sm font-bold uppercase tracking-[0.14em]">Service {s.index}</p>
               <h2 className={`${H2} mt-3`}>{s.title}</h2>
               <p className="mt-4 text-base font-medium leading-[1.65]">{s.intro}</p>

@@ -93,7 +93,7 @@ export function ServicesNav() {
 
       <div id="services-menu" hidden={!open}
         className="absolute inset-x-0 top-full max-h-[calc(100dvh-11rem)] overflow-y-auto border-b border-border bg-background shadow-2xl shadow-foreground/15">
-        <ul className="container grid gap-x-12 py-6 md:grid-flow-col md:grid-cols-2 md:grid-rows-8 xl:grid-cols-3 xl:grid-rows-5">
+        <ul className="container grid gap-x-12 py-6 md:grid-flow-col md:grid-cols-2 md:grid-rows-8 xl:grid-cols-3 xl:grid-rows-6">
           {services.map((s) => (
             <li key={s.id} className="border-b border-border">
               <a href={`#${s.id}`} aria-current={active === s.id || undefined}

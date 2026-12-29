@@ -1,4 +1,5 @@
-/** Services content, word for word from the client's "service-comments.pptx".
+/** Services content, word for word from the client's "service-comments.pptx" and
+ *  "Mikan - Engineering Services - 16 Services.pptx".
  *  The page, the header menu, the home carousel and the footer all read it. */
 
 export type Service = {
@@ -7,6 +8,8 @@ export type Service = {
   image: string;
   /** Landscape picture with the subject whole. */
   wide: string;
+  /** Silent looping clip shown instead of `wide` on the Services page. */
+  video?: string;
   intro: string;
   /** "mailto:" opens an email to sales about this service. */
   link?: { label: string; href: string };
@@ -471,6 +474,37 @@ export const services: Service[] = [
       {
         title: "Planning and building permits in India",
         body: "We work with your local architect or engineer to prepare site layouts, building plans and structural details for the relevant state or municipal authority. We revise the documents in response to review comments."
+      }
+    ]
+  },
+  {
+    id: "construction-installation-animation",
+    index: "16",
+    title: "3D construction & installation animation",
+    image: "/services/construction-installation-animation.webp",
+    wide: "/services/construction-installation-animation-wide.webp",
+    video: "/services/construction-installation-animation.mp4",
+    intro: "We turn your drawings, 3D models and method statements into step-by-step animations. Your team can review access, lifting and assembly before materials arrive on site.",
+    link: {
+      label: "Request an animation",
+      href: "mailto:"
+    },
+    expertise: [
+      {
+        title: "Installation sequencing",
+        body: "We show how each section arrives and fits into place. For a storage tank platform, the sequence follows the steel frames, landings, stair flights and handrails. Your team can review the order of work with the fabricator and installer."
+      },
+      {
+        title: "Lifting and temporary works",
+        body: "We show crane positions, temporary supports and the space each lift needs. In a steel tower sequence, you can see how the jacks raise the upper frame to make room for the next section."
+      },
+      {
+        title: "Assembly and connection details",
+        body: "We pair the overall assembly with close-ups of individual connections. For a mast, the animation shows how the base ring fits together and where the pins connect the vertical members to the upper frame."
+      },
+      {
+        title: "Tenders and site briefings",
+        body: "Use the full sequence to explain your proposed method during a tender review. For a crew briefing, we can focus on one operation, label the components and pause where the next trade takes over."
       }
     ]
   }
