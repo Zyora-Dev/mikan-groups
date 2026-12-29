@@ -86,27 +86,27 @@ export function PortalLogin() {
 
       <div className="relative m-auto grid h-full w-full max-w-6xl overflow-hidden rounded-2xl bg-background shadow-2xl lg:grid-cols-2">
         {/* ===================== Form ===================== */}
-        <div className="flex min-h-0 flex-col overflow-y-auto bg-secondary/40 p-6 md:p-10">
+        <div className="flex min-h-0 flex-col overflow-y-auto bg-secondary/40 p-5 md:px-10 md:py-6">
           <Link href="/" className="inline-flex w-fit items-center gap-2.5 text-sm font-bold text-foreground/70 transition-colors hover:text-foreground">
             <ArrowLeft className="size-4" />
             Back to site
           </Link>
 
-          <div className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center py-6">
-            <div className="inline-flex w-fit bg-white p-3 shadow-sm">
+          <div className="mx-auto flex w-full max-w-sm flex-1 flex-col justify-center py-4">
+            <div className="inline-flex w-fit bg-white p-2 shadow-sm">
               <Image src="/mikan-logo.png" alt={site.name} width={679} height={368}
-                priority className="h-10 w-auto" />
+                priority className="h-9 w-auto" />
             </div>
 
-            <h1 className="mt-7 font-display text-4xl font-700 uppercase leading-none text-foreground">
+            <h1 className="mt-4 font-display text-3xl font-700 uppercase leading-none text-foreground">
               Sign in
             </h1>
-            <p className="mt-3 text-base font-medium text-foreground/75">
+            <p className="mt-2 text-[15px] font-medium text-foreground/75">
               Welcome back. Enter your details to reach your project files.
             </p>
 
-            <form onSubmit={onSubmit} noValidate className="mt-7 space-y-4">
-              <div className="space-y-2">
+            <form onSubmit={onSubmit} noValidate className="mt-4 space-y-3">
+              <div className="space-y-1.5">
                 <Label htmlFor="email" className="text-sm font-bold uppercase tracking-wide text-foreground">
                   Email <span className="text-brand-green">*</span>
                 </Label>
@@ -114,11 +114,11 @@ export function PortalLogin() {
                   <Mail className="pointer-events-none absolute left-4 top-1/2 size-4 -translate-y-1/2 text-foreground/45" />
                   <Input id="email" name="email" type="email" autoComplete="email"
                     placeholder="you@company.com"
-                    className="h-14 rounded-none border-border bg-background pl-11 text-base font-medium" />
+                    className="h-11 rounded-none border-border bg-background pl-11 text-base font-medium" />
                 </div>
               </div>
 
-              <div className="space-y-2">
+              <div className="space-y-1.5">
                 <div className="flex items-center justify-between">
                   <Label htmlFor="password" className="text-sm font-bold uppercase tracking-wide text-foreground">
                     Password <span className="text-brand-green">*</span>
@@ -132,7 +132,7 @@ export function PortalLogin() {
                   <Input id="password" name="password"
                     type={reveal ? "text" : "password"} autoComplete="current-password"
                     placeholder="Enter password"
-                    className="h-14 rounded-none border-border bg-background px-11 text-base font-medium" />
+                    className="h-11 rounded-none border-border bg-background px-11 text-base font-medium" />
                   <button type="button" onClick={() => setReveal((r) => !r)}
                     aria-label={reveal ? "Hide password" : "Show password"}
                     className="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 text-foreground/50 transition-colors hover:text-foreground">
@@ -148,7 +148,7 @@ export function PortalLogin() {
               )}
 
               <Button type="submit" disabled={busy}
-                className="group h-14 w-full rounded-none bg-brand-green text-base font-semibold text-white hover:bg-brand-green/90 disabled:opacity-70">
+                className="group h-11 w-full rounded-none bg-brand-green text-base font-semibold text-white hover:bg-brand-green/90 disabled:opacity-70">
                 {busy ? (
                   <>Signing in <Loader2 className="ml-3 size-4 animate-spin" /></>
                 ) : (
@@ -157,17 +157,17 @@ export function PortalLogin() {
               </Button>
             </form>
 
-            <p className="mt-6 text-center text-sm font-medium text-foreground/75">
+            <p className="mt-3.5 text-center text-sm font-medium text-foreground/75">
               Don&apos;t have access?{" "}
               <Link href="/contact" className="font-bold text-brand-green underline-offset-4 hover:underline">
                 Request an account
               </Link>
             </p>
 
-            <div className="mt-7 space-y-5 border-t border-border pt-6 text-sm font-medium leading-relaxed text-foreground">
+            <div className="mt-4 space-y-3 border-t border-border pt-4 text-[13px] font-medium leading-[1.5] text-foreground">
               <div>
                 <h2 className="font-bold">Having trouble signing in?</h2>
-                <p className="mt-1">
+                <p className="mt-0.5">
                   For immediate assistance, please contact{" "}
                   <a href="mailto:design@mikan-groups.com" className="font-bold text-brand-green underline-offset-4 hover:underline">design@mikan-groups.com</a>,{" "}
                   <a href="mailto:eugine@mikan-groups.com" className="font-bold text-brand-green underline-offset-4 hover:underline">eugine@mikan-groups.com</a>{" "}
@@ -176,7 +176,7 @@ export function PortalLogin() {
               </div>
               <div>
                 <h2 className="font-bold">Secure, Lifetime Access to Your Project Files</h2>
-                <p className="mt-1">
+                <p className="mt-0.5">
                   Mikan provides lifetime access to your project documents,
                   drawings and transmittals through our secure client portal. You
                   can view and download your files anytime, anywhere, even after
