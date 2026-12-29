@@ -7,7 +7,7 @@ import { categories, projects } from "@/lib/projects";
 
 const FEATURED = [
   "offshore-water-treatment-skid", "horizontal-pressure-vessel", "south-solar-array-supports",
-  "arched-storage-shed", "storage-tank-jacking", "four-tank-storage-facility",
+  "arched-storage-shed", "storage-tank-jacking", "tank-storage-facility",
 ];
 
 /** Home page: six projects from across the portfolio. */

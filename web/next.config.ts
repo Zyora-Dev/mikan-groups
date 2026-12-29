@@ -10,6 +10,15 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   compress: true,
 
+  // The project was renamed after its first address had been shared.
+  async redirects() {
+    return [{
+      source: "/projects/tank-farms/four-tank-storage-facility",
+      destination: "/projects/tank-farms/tank-storage-facility",
+      permanent: true,
+    }];
+  },
+
   async headers() {
     return [
       {

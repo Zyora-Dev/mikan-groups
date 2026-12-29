@@ -159,7 +159,7 @@ export const categories: ProjectCategory[] = [
     delivered: "For a four-tank facility, we designed the containment bund and routed the piping around the tanks. We modelled the stairs, landings and connecting walkways so operators could review access to every roof before fabrication.",
     question: "Adding storage or changing the transfer rate?",
     ask: "Send your plot plan, tank data and required flow. We’ll identify changes to the lines, pumps, supports and access routes.",
-    cover: "four-tank-storage-facility"
+    cover: "tank-storage-facility"
   },
   {
     slug: "temporary-works",
@@ -1860,8 +1860,8 @@ export const projects: Project[] = [
     ],
     seeAlso: {
       category: "tank-farms",
-      slug: "four-tank-storage-facility",
-      label: "Four-Tank Storage Facility"
+      slug: "tank-storage-facility",
+      label: "Tank Storage Facility"
     }
   },
   {
@@ -1997,9 +1997,9 @@ export const projects: Project[] = [
     }
   },
   {
-    slug: "four-tank-storage-facility",
+    slug: "tank-storage-facility",
     category: "tank-farms",
-    title: "Four-Tank Storage Facility",
+    title: "Tank Storage Facility",
     industry: "Storage terminals",
     description: "We routed the piping and designed the containment bund for four storage tanks. We connected the stairs, landings and roof walkways so operators could reach each tank from ground level.",
     scope: {
