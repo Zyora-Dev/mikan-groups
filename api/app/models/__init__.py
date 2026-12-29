@@ -9,6 +9,7 @@ from app.models.organisation import (
     Organisation,
 )
 from app.models.membership import ProjectMember, ProjectRole
+from app.models.page import LegalPage
 from app.models.project import Project, ProjectStatus
 from app.models.reset import PasswordReset
 from app.models.settings import EmailSettings, Notification
@@ -26,6 +27,7 @@ __all__ = [
     "LeadFile",
     "LeadKind",
     "LeadNote",
+    "LegalPage",
     "Notification",
     "ClientStatus",
     "ClientType",

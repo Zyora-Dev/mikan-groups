@@ -52,9 +52,12 @@ export const site = {
   ],
 } as const;
 
-/** PLACEHOLDER: the client is sending the full text. Replace it here only. */
-export const privacyNotice =
-  "Our full privacy notice will be published here soon. For any question about your details, email info@mikan-groups.com.";
+/** Written and published from the admin, under Legal pages. */
+export const legalPages = [
+  { slug: "privacy-policy", title: "Privacy policy" },
+  { slug: "legal", title: "Legal" },
+  { slug: "terms-and-conditions", title: "Terms and conditions" },
+] as const;
 
 /** The client's consultation offer, in the popup and on the Services page. */
 export const consultation = {

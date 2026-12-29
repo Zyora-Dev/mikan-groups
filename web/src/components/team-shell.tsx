@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
-  Building2, FolderKanban, History, Inbox, LayoutDashboard, Mail, Menu, Users, X,
+  Building2, FileText, FolderKanban, History, Inbox, LayoutDashboard, Mail, Menu, Users, X,
 } from "lucide-react";
 import { AccountMenu } from "@/components/account-menu";
 import { NotificationBell } from "@/components/notification-bell";
@@ -22,6 +22,7 @@ const MAIN = [
 const MANAGE = [
   { href: "/internal/erp/team/members", label: "Team", Icon: Users, adminOnly: true },
   { href: "/internal/erp/team/audit", label: "Audit log", Icon: History, adminOnly: false },
+  { href: "/internal/erp/team/pages", label: "Legal pages", Icon: FileText, adminOnly: true },
   { href: "/internal/erp/team/settings", label: "Email", Icon: Mail, adminOnly: true },
 ];
 

@@ -550,6 +550,13 @@ export interface LeadFilter {
   offset?: number;
 }
 
+export interface LegalPage {
+  slug: string;
+  title: string;
+  content: string;
+  updated_at: string | null;
+}
+
 export interface EmailLogEntry {
   id: string;
   kind: string;
@@ -722,6 +729,12 @@ export const api = {
     cvUrl: (id: string) => `${API_BASE}/leads/${id}/cv`,
     fileUrl: (id: string, file: string) => `${API_BASE}/leads/${id}/files/${file}`,
     exportUrl: (f: LeadFilter) => `${API_BASE}/leads/export?${leadQuery(f)}`,
+  },
+
+  pages: {
+    get: (slug: string) => request<LegalPage>(`/public/pages/${slug}`),
+    save: (slug: string, content: string) =>
+      request<LegalPage>(`/pages/${slug}`, { method: "PATCH", body: JSON.stringify({ content }) }),
   },
 
   email: {

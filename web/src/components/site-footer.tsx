@@ -4,7 +4,7 @@ import { ArrowRight, ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { QuoteDialog } from "@/components/quote-dialog";
 import { services } from "@/lib/services";
-import { nav, site } from "@/lib/site";
+import { legalPages, nav, site } from "@/lib/site";
 
 export function SiteFooter() {
   return (
@@ -195,10 +195,17 @@ export function SiteFooter() {
 
       {/* ============ Bottom bar ============ */}
       <div className="relative border-t border-background/10">
-        <div className="container flex flex-col gap-3 py-6 sm:flex-row sm:items-center sm:justify-between">
+        <div className="container flex flex-col gap-3 py-6 lg:flex-row lg:items-center lg:justify-between">
           <p className="text-xs text-background/60">
             © {new Date().getFullYear()} Mikan Groups. All rights reserved.
           </p>
+          <ul className="flex flex-wrap gap-x-6 gap-y-2">
+            {legalPages.map((p) => (
+              <li key={p.slug}>
+                <Link href={`/${p.slug}`} className="text-sm text-background/80 transition-colors hover:text-background">{p.title}</Link>
+              </li>
+            ))}
+          </ul>
           <p className="text-sm font-bold uppercase tracking-[0.14em] text-brand-green">
             {site.tagline}
           </p>
