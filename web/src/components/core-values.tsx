@@ -3,19 +3,20 @@
 import Image from "next/image";
 import { useState } from "react";
 import {
-  Clock, Crosshair, Lightbulb, Scale, ShieldCheck, Users, type LucideIcon,
+  Clock, Crosshair, HardHat, Lightbulb, Scale, ShieldCheck, Users, type LucideIcon,
 } from "lucide-react";
 import { about } from "@/lib/site";
 import { cn } from "@/lib/utils";
 
 const ICONS: Record<string, LucideIcon> = {
-  Crosshair, ShieldCheck, Scale, Lightbulb, Clock, Users,
+  Crosshair, ShieldCheck, HardHat, Scale, Lightbulb, Clock, Users,
 };
 
 /** Photo per value, and the part of it to keep in a narrow panel. */
 const PHOTOS: Record<string, string> = {
   Precision: "object-[62%_center]",
   Quality: "object-[68%_center]",
+  Safety: "object-[58%_center]",
   Integrity: "object-[58%_center]",
   Innovation: "object-[48%_center]",
   Commitment: "object-[40%_center]",
@@ -23,7 +24,7 @@ const PHOTOS: Record<string, string> = {
 };
 
 /**
- * Six photo panels. On desktop they share one row and the active one
+ * One photo panel per value. On desktop they share one row and the active one
  * opens wide; below that every panel is a banner with its text showing,
  * since there is no hover on a phone.
  */

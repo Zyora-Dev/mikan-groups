@@ -10,7 +10,7 @@ export const site = {
       role: "European office",
       lines: ["32 Boughlone Way, Bellingham", "Portlaoise, Co. Laois", "R32 H7DT, Ireland"],
       phone: "+353 896047510",
-      uen: "Mikan Engineering Limited · CRO 774920",
+      uen: "CRO 774920",
     },
     {
       country: "Singapore",
@@ -198,6 +198,7 @@ export const about = {
   values: [
     { title: "Precision", icon: "Crosshair", body: "We check dimensions, loads and connections against site conditions and supplier data." },
     { title: "Quality", icon: "ShieldCheck", body: "We check drawings, models and calculations against project requirements before release." },
+    { title: "Safety", icon: "HardHat", body: "We consider safe access, lifting and maintenance in our designs and flag site risks before work starts." },
     { title: "Integrity", icon: "Scale", body: "We explain our assumptions, flag risks early and take responsibility for our decisions." },
     { title: "Innovation", icon: "Lightbulb", body: "We use 3D modelling and simulation to test design options before fabrication begins." },
     { title: "Commitment", icon: "Clock", body: "We agree milestones with clients and keep them informed of progress and changes." },
