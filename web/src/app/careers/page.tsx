@@ -1,16 +1,17 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import { ArrowDown } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { CareersClient } from "@/components/careers-client";
 import { PageHero } from "@/components/page-hero";
 import { Reveal } from "@/components/reveal";
+import { seo } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Careers",
+export const metadata = seo({
+  title: "Engineering Jobs in Tamil Nadu, India",
   description:
-    "Engineering careers at Mikan — structural steel detailing, Revit MEP, E&I design and project support roles in Thuckalay, Tamil Nadu.",
-};
+    "Engineering jobs at Mikan in Tamil Nadu, India: structural steel detailer, Revit MEP engineer, electrical and instrumentation engineer, document controller.",
+  path: "/careers", image: "careers",
+});
 
 /** The client's recruitment text runs down the page in his own words and
  *  order: hero, how we hire, open roles, then the open application. */

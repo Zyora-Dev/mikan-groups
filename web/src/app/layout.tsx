@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Plus_Jakarta_Sans, Barlow_Condensed, JetBrains_Mono } from "next/font/google";
 import { SiteChrome } from "@/components/site-chrome";
 import { menus } from "@/lib/menus";
+import { SITE_URL } from "@/lib/seo";
 import { site } from "@/lib/site";
 import "./globals.css";
 
@@ -20,10 +21,10 @@ const display = Barlow_Condensed({
 const mono = JetBrains_Mono({ subsets: ["latin"], variable: "--font-mono", display: "swap" });
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://mikan-groups.com"),
+  metadataBase: new URL(SITE_URL),
   title: {
     default: `${site.name} — ${site.tagline}`,
-    template: `%s — ${site.short}`,
+    template: "%s | Mikan Engineering",
   },
   description: site.description,
   openGraph: {

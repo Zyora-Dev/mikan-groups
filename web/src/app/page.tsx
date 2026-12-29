@@ -10,10 +10,19 @@ import { ServicesGrid } from "@/components/services-grid";
 import { StatsBand } from "@/components/stats-band";
 import { WorldMap } from "@/components/world-map";
 import { certifications, industries } from "@/lib/site";
+import { jsonLd, organization, seo } from "@/lib/seo";
+
+export const metadata = seo({
+  title: "Structural, Piping & BIM Engineering Company | Mikan",
+  description:
+    "Structural engineering, piping design, BIM coordination and steel detailing for EPC contractors, plant owners and fabricators. Ireland, Singapore, UAE and India.",
+  path: "/", image: "home", absolute: true,
+});
 
 export default function Home() {
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(organization)} />
       <Hero />
 
       <AboutSection />

@@ -1,12 +1,13 @@
-import type { Metadata } from "next";
 import { IndustryGrid } from "@/components/industry-grid";
 import { PageHero } from "@/components/page-hero";
+import { seo } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Sectors",
+export const metadata = seo({
+  title: "Oil & Gas, Water & Data Centre Engineering",
   description:
-    "Engineering, design and detailing across 12 industries, from water, oil and gas and data centres to pharmaceuticals, renewables and semiconductors.",
-};
+    "Engineering design and detailing for 12 industries, including oil and gas, water and wastewater, pharmaceuticals, semiconductors, data centres and renewables.",
+  path: "/sectors", image: "sectors",
+});
 
 export default function SectorsPage() {
   return (

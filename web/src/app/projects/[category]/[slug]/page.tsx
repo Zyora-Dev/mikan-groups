@@ -10,6 +10,7 @@ import { ProjectVideo } from "@/components/project-video";
 import { ProjectsNav } from "@/components/projects-nav";
 import { Reveal } from "@/components/reveal";
 import { categories, categoryMenu, projectHref, projects } from "@/lib/projects";
+import { breadcrumbs, brief, jsonLd, seo, SITE_URL } from "@/lib/seo";
 
 type Props = { params: Promise<{ category: string; slug: string }> };
 
@@ -24,7 +25,13 @@ export const generateStaticParams = () =>
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const p = pages[find(await params)];
-  return p ? { title: p.title, description: p.description } : {};
+  if (!p) return {};
+  const c = categories.find((x) => x.slug === p.category)!;
+  const long = `${p.title}: ${c.title}`;
+  return seo({
+    title: long.length <= 48 ? long : p.title,
+    description: brief(p.description), path: projectHref(p), image: `${p.category}--${p.slug}`,
+  });
 }
 
 export default async function ProjectPage({ params }: Props) {
@@ -39,6 +46,23 @@ export default async function ProjectPage({ params }: Props) {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(breadcrumbs([
+        { name: "Projects", path: "/projects" },
+        { name: category.title, path: `/projects/${category.slug}` },
+        { name: p.title, path: projectHref(p) },
+      ]))} />
+      {p.video && p.duration && (
+        <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd({
+          "@context": "https://schema.org",
+          "@type": "VideoObject",
+          name: `${p.title}: installation video`,
+          description: p.description,
+          thumbnailUrl: `${SITE_URL}${p.poster ?? p.images[0].src}`,
+          contentUrl: `${SITE_URL}${p.video}`,
+          uploadDate: "2026-12-29T00:00:00Z",
+          duration: `PT${Number(p.duration.split(":")[0]) * 60 + Number(p.duration.split(":")[1])}S`,
+        })} />
+      )}
       {/* ================= Title ================= */}
       <section className="relative overflow-hidden bg-foreground text-white">
         <div className="absolute inset-0 bg-grid opacity-[0.06]" aria-hidden="true" />

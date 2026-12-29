@@ -15,7 +15,6 @@ export const site = {
     {
       country: "Singapore",
       role: "Client & commercial office",
-      company: "Mikan Engineering and Construction Pvt Ltd",
       lines: ["2 Kallang Avenue, #08-16, CT Hub", "Singapore-339 407"],
       emails: ["sales@mikan-groups.com", "info@mikan-groups.com"],
       phone: "+65 90625963",

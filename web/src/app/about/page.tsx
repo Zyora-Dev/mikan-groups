@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -9,12 +8,14 @@ import { CoreValues } from "@/components/core-values";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/reveal";
 import { about, site } from "@/lib/site";
+import { seo } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "About",
+export const metadata = seo({
+  title: "About Us: Engineering, BIM & Procurement",
   description:
-    "Mikan is one team for engineering, BIM and procurement: seven engineering disciplines, 12 industries, with teams in India, Singapore and Ireland.",
-};
+    "Mikan is one in-house team for structural, piping, mechanical, electrical and HVAC engineering, BIM and procurement in Ireland, Singapore, the UAE and India.",
+  path: "/about", image: "about",
+});
 
 export default function AboutPage() {
   return (

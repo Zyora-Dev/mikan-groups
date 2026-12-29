@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import {
@@ -14,12 +13,14 @@ import {
   clients, equipment, services, servicesIntro, specialisms, type Service,
 } from "@/lib/services";
 import { site } from "@/lib/site";
+import { seo } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Services",
+export const metadata = seo({
+  title: "Structural, Piping, BIM, FEA & CFD Services",
   description:
-    "Engineering design, BIM coordination and procurement: structures, temporary works, plant and piping, offshore, HVAC, firefighting, CFD, FEA, regulatory submissions and installation animation.",
-};
+    "16 engineering services: structural design, steel detailing, BIM, piping and pipe stress, skids, FEA, CFD, HVAC, fire protection, temporary works and supply.",
+  path: "/services", image: "services",
+});
 
 const ICONS: Record<string, LucideIcon> = {
   Building2, Factory, Hammer, Container, DraftingCompass, HardHat,

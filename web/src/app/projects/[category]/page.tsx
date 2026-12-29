@@ -10,6 +10,7 @@ import { ProjectPicture } from "@/components/project-image";
 import { ProjectsNav } from "@/components/projects-nav";
 import { Reveal } from "@/components/reveal";
 import { categories, categoryMenu, coverOf, projectsIn } from "@/lib/projects";
+import { breadcrumbs, brief, jsonLd, seo } from "@/lib/seo";
 
 type Props = { params: Promise<{ category: string }> };
 
@@ -19,7 +20,7 @@ export const generateStaticParams = () => categories.map((c) => ({ category: c.s
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { category } = await params;
   const c = categories.find((x) => x.slug === category);
-  return c ? { title: `${c.title} projects`, description: c.canDo } : {};
+  return c ? seo({ title: `${c.title} Projects`, description: brief(c.canDo), path: `/projects/${c.slug}`, image: c.slug }) : {};
 }
 
 const H2 = "text-balance font-display text-3xl font-700 uppercase leading-[1.05] md:text-4xl";
@@ -41,6 +42,9 @@ export default async function CategoryPage({ params }: Props) {
 
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(breadcrumbs([
+        { name: "Projects", path: "/projects" }, { name: c.title, path: `/projects/${c.slug}` },
+      ]))} />
       {/* ================= Banner ================= */}
       <section className="bg-foreground text-white">
         <div className="grid lg:min-h-[27rem] lg:grid-cols-2">

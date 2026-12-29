@@ -1,12 +1,13 @@
-import type { Metadata } from "next";
 import { CertificateGallery } from "@/components/certificate-gallery";
 import { PageHero } from "@/components/page-hero";
+import { seo } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Certificates",
+export const metadata = seo({
+  title: "ISO 9001, ISO 14001 & bizSAFE Certificates",
   description:
-    "Mikan Engineering's certificates: ISO 9001 and ISO 14001 from Bureau Veritas, bizSAFE Level 4 in Singapore, the WASH workplace assessment in India, and Engineers Ireland Corporate Partner membership.",
-};
+    "See Mikan’s certificates: ISO 9001 and ISO 14001 by Bureau Veritas, bizSAFE Level 4 in Singapore, WASH, and Engineers Ireland Corporate Partner membership.",
+  path: "/certificates", image: "certificates",
+});
 
 export default function CertificatesPage() {
   return (

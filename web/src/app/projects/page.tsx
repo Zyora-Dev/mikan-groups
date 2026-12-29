@@ -1,4 +1,3 @@
-import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
@@ -8,12 +7,14 @@ import { ProjectPicture } from "@/components/project-image";
 import { ProjectsNav } from "@/components/projects-nav";
 import { Reveal } from "@/components/reveal";
 import { categories, categoryMenu, coverOf, engineeringProcurement as ep } from "@/lib/projects";
+import { seo } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Projects",
+export const metadata = seo({
+  title: "Engineering Projects & Case Studies",
   description:
-    "Selected Mikan engineering projects: plant modelling and BIM, skids, structural steel, FEA and CFD, piping, vessels, silos, solar, HVAC, fire protection and installation videos.",
-};
+    "Engineering projects by Mikan: plant modelling and BIM, skids, structural steel, pipe stress, FEA, CFD, pressure vessels, tank farms, HVAC, solar and more.",
+  path: "/projects", image: "projects",
+});
 
 const H2 = "text-balance font-display text-3xl font-700 uppercase leading-[1.05] md:text-4xl";
 

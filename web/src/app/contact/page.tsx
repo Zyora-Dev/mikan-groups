@@ -1,14 +1,15 @@
-import type { Metadata } from "next";
 import { Building2, Clock, Mail, MapPin, Phone } from "lucide-react";
 import { ContactForm } from "@/components/contact-form";
 import { PageHero } from "@/components/page-hero";
 import { site } from "@/lib/site";
+import { seo } from "@/lib/seo";
 
-export const metadata: Metadata = {
-  title: "Contact",
+export const metadata = seo({
+  title: "Contact: Ireland, Singapore, UAE & India",
   description:
-    "Talk to Mikan Engineering & Construction about structural steel detailing, BIM coordination, E&I design and offshore services. Offices in India, Singapore and Ireland.",
-};
+    "Contact Mikan for structural, piping, BIM and process engineering. Offices in Ireland, Singapore, the UAE and India. Send your scope and request a quote.",
+  path: "/contact", image: "contact",
+});
 
 export default function ContactPage() {
   return (
@@ -169,11 +170,8 @@ export default function ContactPage() {
                     <MapPin className="size-5 shrink-0 text-brand-green" />
                   </div>
 
-                  {"company" in o && (
-                    <p className="mt-5 text-base font-bold leading-snug text-foreground">{o.company}</p>
-                  )}
                   {o.lines.length > 0 && (
-                    <address className={`${"company" in o ? "mt-2" : "mt-5"} text-base not-italic font-medium leading-relaxed text-foreground/85`}>
+                    <address className="mt-5 text-base not-italic font-medium leading-relaxed text-foreground/85">
                       {o.lines.map((l) => <span key={l} className="block">{l}</span>)}
                     </address>
                   )}
