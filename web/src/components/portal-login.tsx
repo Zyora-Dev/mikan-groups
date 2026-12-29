@@ -163,6 +163,27 @@ export function PortalLogin() {
                 Request an account
               </Link>
             </p>
+
+            <div className="mt-7 space-y-5 border-t border-border pt-6 text-sm font-medium leading-relaxed text-foreground">
+              <div>
+                <h2 className="font-bold">Having trouble signing in?</h2>
+                <p className="mt-1">
+                  For immediate assistance, please contact{" "}
+                  <a href="mailto:design@mikan-groups.com" className="font-bold text-brand-green underline-offset-4 hover:underline">design@mikan-groups.com</a>,{" "}
+                  <a href="mailto:eugine@mikan-groups.com" className="font-bold text-brand-green underline-offset-4 hover:underline">eugine@mikan-groups.com</a>{" "}
+                  or your designated Mikan project representative.
+                </p>
+              </div>
+              <div>
+                <h2 className="font-bold">Secure, Lifetime Access to Your Project Files</h2>
+                <p className="mt-1">
+                  Mikan provides lifetime access to your project documents,
+                  drawings and transmittals through our secure client portal. You
+                  can view and download your files anytime, anywhere, even after
+                  project completion.
+                </p>
+              </div>
+            </div>
           </div>
 
           <p className="flex items-center justify-center gap-2 text-xs font-semibold text-foreground/60">
