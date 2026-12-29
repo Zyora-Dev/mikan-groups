@@ -1,7 +1,7 @@
 from app.models.attachment import Attachment, AttachmentKind
 from app.models.audit import AuditAction, AuditLog
 from app.models.comment import Comment
-from app.models.lead import EmailLog, Lead, LeadKind, LeadNote
+from app.models.lead import EmailLog, Lead, LeadFile, LeadKind, LeadNote
 from app.models.organisation import (
     ClientStatus,
     ClientType,
@@ -23,6 +23,7 @@ __all__ = [
     "EmailLog",
     "EmailSettings",
     "Lead",
+    "LeadFile",
     "LeadKind",
     "LeadNote",
     "Notification",

@@ -212,6 +212,10 @@ function Detail({ id, people, onChange, onDeleted }: {
   }
 
   const career = l.kind === "career";
+  const downloads = [
+    ...(l.cv_filename ? [{ url: api.leads.cvUrl(l.id), name: l.cv_filename, size: l.cv_size }] : []),
+    ...l.files.map((f) => ({ url: api.leads.fileUrl(l.id, f.id), name: f.filename, size: f.size as number | null })),
+  ];
   const facts = [
     ["Company", l.company], ["Service", l.service], ["Project", l.project_ref], ["Role", l.role],
     ["Experience", l.experience], ["Notice period", l.notice_period], ["Sent from", l.page],
@@ -274,14 +278,14 @@ function Detail({ id, people, onChange, onDeleted }: {
         </section>
       )}
 
-      {l.cv_filename && (
-        <a href={api.leads.cvUrl(l.id)} className="flex items-center gap-3 rounded-lg border border-white/15 p-4 text-sm font-bold text-white transition-colors hover:border-brand-green">
+      {downloads.map((d) => (
+        <a key={d.url} href={d.url} className="flex items-center gap-3 rounded-lg border border-white/15 p-4 text-sm font-bold text-white transition-colors hover:border-brand-green">
           <FileText className="size-5 shrink-0 text-brand-green" />
-          <span className="min-w-0 flex-1 truncate">{l.cv_filename}</span>
-          <span className="text-xs font-medium text-white/60">{fileSize(l.cv_size)}</span>
+          <span className="min-w-0 flex-1 truncate">{d.name}</span>
+          <span className="text-xs font-medium text-white/60">{fileSize(d.size)}</span>
           <Download className="size-4" />
         </a>
-      )}
+      ))}
 
       <section className="border-t border-white/10 pt-6">
         <h3 className="text-sm font-bold text-white">Reply to {l.name}</h3>
@@ -317,7 +321,7 @@ function Detail({ id, people, onChange, onDeleted }: {
       <footer className="border-t border-white/10 pt-5">
         {sure ? (
           <div className="flex flex-wrap items-center gap-3">
-            <p className="text-sm font-semibold text-white">Delete this lead{l.cv_filename && (career ? " and the CV" : " and the attachment")} for good?</p>
+            <p className="text-sm font-semibold text-white">Delete this lead{downloads.length > 0 && (career ? " and the CV" : " and its files")} for good?</p>
             <Button disabled={busy} onClick={() => run(async () => { await api.leads.remove(l.id); onDeleted(); })} className="h-10 rounded-lg bg-brand-ember font-semibold text-white hover:bg-brand-ember/90">Delete</Button>
             <Button variant="ghost" onClick={() => setSure(false)} className="h-10 rounded-lg font-semibold text-white hover:bg-white/10 hover:text-white">Keep</Button>
           </div>

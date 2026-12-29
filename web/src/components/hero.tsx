@@ -82,7 +82,7 @@ export function Hero() {
                 size="lg"
                 className="group h-14 rounded-none bg-brand-green px-8 text-base font-semibold text-white shadow-none transition-all hover:bg-brand-green/90 hover:shadow-xl hover:shadow-brand-green/30"
               >
-                Request a quote
+                Talk to us
                 <ArrowRight className="ml-3 size-4 transition-transform duration-300 group-hover:translate-x-1" />
               </Button>
             </QuoteDialog>

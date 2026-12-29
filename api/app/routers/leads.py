@@ -24,12 +24,12 @@ from app.core.deps import AdminUser
 from app.core.ratelimit import hit, last_hop_ip
 from app.models.audit import AuditAction
 from app.models.lead import (
-    ENQUIRY_KINDS, EmailLog, Lead, LeadKind, LeadNote, statuses_for,
+    ENQUIRY_KINDS, EmailLog, Lead, LeadFile, LeadKind, LeadNote, statuses_for,
 )
 from app.models.user import INTERNAL_ROLES, User
 from app.schemas.lead import (
     EmailCompose, EmailLogOut, EmailSend, LeadDetail, LeadList, LeadNoteCreate,
-    LeadNoteOut, LeadSummary, LeadUpdate,
+    LeadFileOut, LeadNoteOut, LeadSummary, LeadUpdate,
 )
 from app.services import email as email_service
 from app.services import leads as lead_service
@@ -44,18 +44,12 @@ CV_TYPES = {".pdf": b"%PDF", ".docx": b"PK\x03\x04", ".doc": b"\xd0\xcf\x11\xe0"
 _EMAIL = TypeAdapter(EmailStr)
 
 
-FILE_MAX = 10 * 1024 * 1024
-_ZIP, _OLE, _JPG = b"PK\x03\x04", b"\xd0\xcf\x11\xe0", b"\xff\xd8\xff"
+# Enquiry attachments: the limits shown in the form.
+FILES_MAX = 10 * 1024 * 1024  # in total
+FILES_COUNT = 10
 FILE_TYPES = {
-    ".pdf": b"%PDF", ".docx": _ZIP, ".xlsx": _ZIP, ".zip": _ZIP, ".doc": _OLE,
-    ".xls": _OLE, ".jpg": _JPG, ".jpeg": _JPG, ".png": b"\x89PNG", ".dwg": b"AC10",
+    ".pdf": b"%PDF", ".jpg": b"\xff\xd8\xff", ".jpeg": b"\xff\xd8\xff", ".png": b"\x89PNG",
 }
-
-
-def _is_attachment(suffix: str, data: bytes) -> bool:
-    if suffix == ".dxf":  # plain text, or a binary form with its own header
-        return data.startswith(b"AutoCAD Binary DXF") or b"SECTION" in data[:8192]
-    return suffix in FILE_TYPES and data.startswith(FILE_TYPES[suffix])
 
 
 def _line(value: str | None, limit: int) -> str | None:
@@ -86,7 +80,7 @@ def submit(
     # Hidden from people; only a script fills it in.
     confirm_ref: Annotated[str | None, Form(max_length=400)] = None,
     cv: Annotated[UploadFile | None, File()] = None,
-    attachment: Annotated[UploadFile | None, File()] = None,
+    attachments: Annotated[list[UploadFile] | None, File()] = None,
 ) -> dict[str, bool]:
     if not hit(f"lead:{last_hop_ip(request)}", limit=8, window=600):
         raise HTTPException(
@@ -132,22 +126,39 @@ def submit(
         lead.cv_path = storage.save_lead_file("applications", lead.id, cv.filename, data)
         lead.cv_filename, lead.cv_size = storage.safe_name(cv.filename), len(data)
 
-    if kind is LeadKind.QUOTE and attachment and attachment.filename:
-        suffix = f".{attachment.filename.rsplit('.', 1)[-1].lower()}"
-        data = attachment.file.read(FILE_MAX + 1)
-        if len(data) > FILE_MAX:
+    # Every file is checked before anything is stored.
+    uploads: list[tuple[str, bytes]] = []
+    if kind is LeadKind.QUOTE:
+        room = FILES_MAX
+        chosen = [f for f in attachments or [] if f.filename]
+        if len(chosen) > FILES_COUNT:
             raise HTTPException(
-                status.HTTP_413_REQUEST_ENTITY_TOO_LARGE, "The attachment must be under 10 MB."
+                status.HTTP_422_UNPROCESSABLE_ENTITY, f"Please attach up to {FILES_COUNT} files."
             )
-        if not _is_attachment(suffix, data):
-            raise HTTPException(
-                status.HTTP_415_UNSUPPORTED_MEDIA_TYPE,
-                "Attach a PDF, Word, Excel, image, DWG, DXF or ZIP file.",
-            )
-        lead.cv_path = storage.save_lead_file("enquiries", lead.id, attachment.filename, data)
-        lead.cv_filename, lead.cv_size = storage.safe_name(attachment.filename), len(data)
+        for item in chosen:
+            data = item.file.read(room + 1)
+            if len(data) > room:
+                raise HTTPException(
+                    status.HTTP_413_REQUEST_ENTITY_TOO_LARGE,
+                    "The attachments must be under 10 MB in total.",
+                )
+            suffix = f".{item.filename.rsplit('.', 1)[-1].lower()}"
+            if suffix not in FILE_TYPES or not data.startswith(FILE_TYPES[suffix]):
+                raise HTTPException(
+                    status.HTTP_415_UNSUPPORTED_MEDIA_TYPE,
+                    "Please attach PDF, JPG or PNG files only.",
+                )
+            room -= len(data)
+            uploads.append((item.filename, data))
 
     session.add(lead)
+    session.flush()
+    for n, (filename, data) in enumerate(uploads, 1):
+        safe = storage.safe_name(filename)
+        session.add(LeadFile(
+            lead_id=lead.id, filename=safe, size=len(data),
+            path=storage.save_lead_file("enquiries", lead.id, f"{n:02d}_{safe}", data),
+        ))
     session.commit()
     background.add_task(lead_service.notify, lead.id)
     return {"ok": True}
@@ -163,13 +174,22 @@ def _get(session: Session, lead_id: UUID) -> Lead:
     return lead
 
 
+def _files(session: Session, lead: Lead) -> list[LeadFile]:
+    return list(session.exec(
+        select(LeadFile).where(LeadFile.lead_id == lead.id).order_by(LeadFile.path)  # type: ignore[arg-type]
+    ).all())
+
+
 def _detail(session: Session, lead: Lead) -> LeadDetail:
     notes = session.exec(
         select(LeadNote).where(LeadNote.lead_id == lead.id)
         .order_by(LeadNote.created_at.desc())  # type: ignore[attr-defined]
     ).all()
     return LeadDetail.model_validate(lead).model_copy(
-        update={"notes": [LeadNoteOut.model_validate(n) for n in notes]}
+        update={
+            "notes": [LeadNoteOut.model_validate(n) for n in notes],
+            "files": [LeadFileOut.model_validate(f) for f in _files(session, lead)],
+        }
     )
 
 
@@ -365,10 +385,22 @@ def download_cv(
     lead = _get(session, lead_id)
     path = storage.resolve(lead.cv_path) if lead.cv_path else None
     if not path:
-        raise HTTPException(status.HTTP_404_NOT_FOUND, "No file on this lead")
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "No CV on this lead")
     return FileResponse(
-        path, filename=lead.cv_filename or "file", media_type="application/octet-stream"
+        path, filename=lead.cv_filename or "cv", media_type="application/octet-stream"
     )
+
+
+@router.get("/leads/{lead_id}/files/{file_id}")
+def download_file(
+    lead_id: UUID, file_id: UUID, admin: AdminUser,
+    session: Annotated[Session, Depends(get_session)],
+) -> FileResponse:
+    item = session.get(LeadFile, file_id)
+    path = storage.resolve(item.path) if item and item.lead_id == lead_id else None
+    if not item or not path:
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "File not found")
+    return FileResponse(path, filename=item.filename, media_type="application/octet-stream")
 
 
 @router.delete("/leads/{lead_id}", status_code=status.HTTP_204_NO_CONTENT)
@@ -377,7 +409,8 @@ def delete_lead(
     session: Annotated[Session, Depends(get_session)],
 ) -> None:
     lead = _get(session, lead_id)
-    cv_path = lead.cv_path
+    paths = [p for p in (lead.cv_path, *(f.path for f in _files(session, lead))) if p]
+    session.exec(delete(LeadFile).where(LeadFile.lead_id == lead.id))  # type: ignore[call-overload]
     session.exec(delete(LeadNote).where(LeadNote.lead_id == lead.id))  # type: ignore[call-overload]
     session.delete(lead)
     # Engineers can read the audit log, so it does not name the person.
@@ -386,8 +419,8 @@ def delete_lead(
         entity_type="lead", entity_label=lead_service.LABELS[lead.kind],
     )
     session.commit()
-    if cv_path:
-        storage.remove(cv_path)
+    for path in paths:
+        storage.remove(path)
 
 
 # ---------------------------------------------------------------- email

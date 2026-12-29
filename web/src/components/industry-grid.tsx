@@ -130,7 +130,7 @@ export function IndustryGrid() {
                 <div className="mt-auto flex items-center justify-between gap-4 pt-9">
                   <QuoteDialog>
                     <Button className="h-12 rounded-none bg-brand-green px-7 text-[15px] font-semibold text-white hover:bg-brand-green/90">
-                      Request a quote
+                      Talk to us
                     </Button>
                   </QuoteDialog>
                   <div className="flex">

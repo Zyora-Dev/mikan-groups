@@ -536,6 +536,7 @@ export interface LeadDetail extends LeadSummary {
   cv_filename: string | null;
   cv_size: number | null;
   page: string | null;
+  files: { id: string; filename: string; size: number }[];
   notes: {
     id: string; kind: "note" | "status" | "email";
     body: string; author_name: string; created_at: string;
@@ -719,6 +720,7 @@ export const api = {
     remove: (id: string) => request<void>(`/leads/${id}`, { method: "DELETE" }),
     /** Plain links: the browser sends the session cookie with them. */
     cvUrl: (id: string) => `${API_BASE}/leads/${id}/cv`,
+    fileUrl: (id: string, file: string) => `${API_BASE}/leads/${id}/files/${file}`,
     exportUrl: (f: LeadFilter) => `${API_BASE}/leads/export?${leadQuery(f)}`,
   },
 

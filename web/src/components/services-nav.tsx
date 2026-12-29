@@ -84,7 +84,7 @@ export function ServicesNav() {
           ))}
           <QuoteDialog>
             <button type="button" className="group ml-auto flex shrink-0 items-center gap-2 sm:pr-1 text-sm max-[379px]:text-[13px] sm:text-[15px] font-semibold text-foreground transition-colors hover:text-brand-green">
-              Get a quote
+              Talk to us
               <ArrowRight className="hidden size-4 sm:block text-brand-green transition-transform duration-300 group-hover:translate-x-1" />
             </button>
           </QuoteDialog>

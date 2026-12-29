@@ -41,6 +41,14 @@ class LeadNoteOut(BaseModel):
     created_at: datetime
 
 
+class LeadFileOut(BaseModel):
+    model_config = ConfigDict(from_attributes=True)
+
+    id: UUID
+    filename: str
+    size: int
+
+
 class LeadDetail(LeadSummary):
     message: str | None
     experience: str | None
@@ -48,6 +56,7 @@ class LeadDetail(LeadSummary):
     cv_filename: str | None
     cv_size: int | None
     page: str | None
+    files: list[LeadFileOut] = []
     notes: list[LeadNoteOut] = []
 
 

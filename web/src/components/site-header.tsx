@@ -80,7 +80,7 @@ export function SiteHeader({ menus }: { menus: Menus }) {
 
             <QuoteDialog>
               <Button className="group hidden h-11 rounded-none bg-brand-green px-6 text-sm font-semibold text-white shadow-none transition-all hover:bg-brand-green/90 hover:shadow-lg hover:shadow-brand-green/25 sm:inline-flex">
-                Request a quote
+                Talk to us
                 <span className="ml-2.5 inline-block transition-transform duration-300 group-hover:translate-x-1">→</span>
               </Button>
             </QuoteDialog>
@@ -146,7 +146,7 @@ export function SiteHeader({ menus }: { menus: Menus }) {
                 <div className="mt-8 flex flex-col gap-3">
                   <QuoteDialog>
                     <Button className="h-12 rounded-none bg-brand-green font-semibold text-white hover:bg-brand-green/90">
-                      Request a quote
+                      Talk to us
                     </Button>
                   </QuoteDialog>
                   <Button asChild variant="outline" className="h-12 rounded-none">

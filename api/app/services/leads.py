@@ -14,7 +14,7 @@ from sqlmodel import Session, select
 
 from app.core.config import get_settings
 from app.core.db import engine
-from app.models.lead import EmailLog, Lead, LeadKind
+from app.models.lead import EmailLog, Lead, LeadFile, LeadKind
 from app.models.settings import Notification
 from app.models.user import User, UserRole
 from app.services import email as email_service
@@ -71,10 +71,14 @@ def _alert(session, config, lead: Lead, subject: str, link: str) -> None:
         ("Notice period", lead.notice_period),
         ("Letter" if career else "Message", lead.message),
     ]
-    files = None
-    path = storage.resolve(lead.cv_path) if lead.cv_path else None
-    if path:
-        files = [(lead.cv_filename or "file", "application/octet-stream", path.read_bytes())]
+    stored = [(lead.cv_filename or "cv", lead.cv_path)] if lead.cv_path else []
+    stored += [(f.filename, f.path) for f in session.exec(
+        select(LeadFile).where(LeadFile.lead_id == lead.id).order_by(LeadFile.path)
+    ).all()]
+    files = [
+        (name, "application/octet-stream", found.read_bytes())
+        for name, path in stored if (found := storage.resolve(path))
+    ]
 
     def alert(intro: str, attachments):
         return email_service.deliver(
@@ -93,8 +97,8 @@ def _alert(session, config, lead: Lead, subject: str, link: str) -> None:
     if not result.ok and files and config.enabled:
         # The provider may refuse a file type or size. The enquiry matters more.
         result = alert(
-            f"{intro} They sent a file, {lead.cv_filename}, which could not be "
-            "attached here. Open the lead in the portal to download it.", None,
+            f"{intro} They also sent {', '.join(n for n, _ in stored)}, which could not "
+            "be attached here. Open the lead in the portal to download.", None,
         )
     lead.alerted_at = datetime.now(timezone.utc) if result.ok else None
     lead.alert_error = (result.error or "")[:500] or None

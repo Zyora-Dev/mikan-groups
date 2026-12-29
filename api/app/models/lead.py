@@ -52,7 +52,6 @@ class Lead(SQLModel, table=True):
     role: str | None = Field(default=None, max_length=150)
     experience: str | None = Field(default=None, max_length=150)
     notice_period: str | None = Field(default=None, max_length=150)
-    # The one file sent with the form: a CV, or a quote's attachment.
     cv_path: str | None = Field(default=None, max_length=500)
     cv_filename: str | None = Field(default=None, max_length=250)
     cv_size: int | None = Field(default=None)
@@ -66,6 +65,18 @@ class Lead(SQLModel, table=True):
 
     created_at: datetime = Field(default_factory=utcnow, index=True)
     updated_at: datetime = Field(default_factory=utcnow)
+
+
+class LeadFile(SQLModel, table=True):
+    """A file attached to an enquiry. Kept on disk; this is the pointer."""
+
+    __tablename__ = "lead_file"
+
+    id: UUID = Field(default_factory=uuid4, primary_key=True)
+    lead_id: UUID = Field(foreign_key="lead.id", index=True)
+    path: str = Field(max_length=500)
+    filename: str = Field(max_length=250)
+    size: int
 
 
 class LeadNote(SQLModel, table=True):
