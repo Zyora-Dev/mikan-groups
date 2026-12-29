@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { Suspense, useState } from "react";
+import { useSearchParams } from "next/navigation";
 import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -11,7 +12,22 @@ import { site } from "@/lib/site";
 type Status = "idle" | "sending" | "sent";
 type Errors = Partial<Record<"name" | "email" | "message", string>>;
 
+/** Arriving from a project page fills in the service and project. */
 export function ContactForm() {
+  return (
+    <Suspense fallback={<EnquiryForm />}>
+      <FromProject />
+    </Suspense>
+  );
+}
+
+function FromProject() {
+  const q = useSearchParams();
+  const service = q.get("service") ?? "", project = q.get("project") ?? "";
+  return <EnquiryForm key={`${service}|${project}`} service={service} project={project} />;
+}
+
+function EnquiryForm({ service = "", project = "" }: { service?: string; project?: string }) {
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Errors>({});
 
@@ -33,14 +49,14 @@ export function ContactForm() {
 
     // No backend yet — hand off to the user's mail client.
     setStatus("sending");
-    const subject = `${fd.get("enquiry") || "Enquiry"} — ${fd.get("company") || name}`;
+    const subject = `${fd.get("project") ? `Enquiry: ${fd.get("project")}` : "Enquiry"} — ${fd.get("company") || name}`;
     const body = [
       `Name: ${name}`,
       `Company: ${fd.get("company") || "—"}`,
       `Email: ${email}`,
       `Phone: ${fd.get("phone") || "—"}`,
-      `Enquiry: ${fd.get("enquiry") || "—"}`,
       `Service: ${fd.get("service") || "—"}`,
+      `Project reference: ${fd.get("project") || "—"}`,
       "",
       message,
     ].join("\n");
@@ -99,12 +115,12 @@ export function ContactForm() {
       </div>
 
       <div className="grid gap-6 sm:grid-cols-2">
-        <Field id="enquiry" label="What can we help with?">
-          <Input id="enquiry" name="enquiry"
+        <Field id="service" label="Service required">
+          <Input id="service" name="service" defaultValue={service}
             className="h-14 rounded-none border-foreground/70 bg-background text-base font-medium" />
         </Field>
-        <Field id="service" label="Service required">
-          <Input id="service" name="service"
+        <Field id="project" label="Project reference">
+          <Input id="project" name="project" defaultValue={project}
             className="h-14 rounded-none border-foreground/70 bg-background text-base font-medium" />
         </Field>
       </div>

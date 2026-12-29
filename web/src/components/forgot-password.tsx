@@ -52,7 +52,7 @@ export function ForgotPassword({
   }
 
   return (
-    <main className="relative flex min-h-screen items-center justify-center bg-neutral-950 px-4 py-10">
+    <main id="main" className="relative flex min-h-screen items-center justify-center bg-neutral-950 px-4 py-10">
       <div className="pointer-events-none absolute inset-0 bg-grid opacity-[0.05]" aria-hidden="true" />
 
       <div className="relative w-full max-w-md">

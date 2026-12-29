@@ -24,6 +24,8 @@ export type Project = {
   video?: string;
   poster?: string;
   duration?: string;
+  /** Shown in this category too, but its page is under another one. */
+  page?: { category: string; slug: string };
   /** Supply work asks for a quotation instead of a discussion. */
   supply?: boolean;
 };
@@ -37,8 +39,8 @@ export type ProjectCategory = {
   video?: string;
 };
 
-export const projectHref = (p: { category: string; slug: string }) =>
-  `/projects/${p.category}/${p.slug}`;
+export const projectHref = (p: Pick<Project, "category" | "slug" | "page">) =>
+  `/projects/${(p.page ?? p).category}/${(p.page ?? p).slug}`;
 
 export const projectsIn = (category: string) =>
   projects.filter((p) => p.category === category);
@@ -360,6 +362,7 @@ export const projects: Project[] = [
   {
     slug: "terminal-firewater-system",
     category: "plant-modelling-and-bim",
+    page: { category: "fire-protection-systems", slug: "terminal-firewater-system" },
     title: "Terminal Firewater System",
     industry: "Storage terminals",
     location: "Singapore",

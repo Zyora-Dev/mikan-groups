@@ -71,7 +71,7 @@ export default function Home() {
             <div className="max-w-sm text-center md:text-left">
               <p className="text-sm font-bold uppercase tracking-[0.14em] text-primary">Certified</p>
               <h2 className="mt-4 font-display text-3xl font-700 uppercase leading-tight">
-                Audited to international standard
+                Audited to international standards
               </h2>
             </div>
             <div className="flex flex-wrap items-center justify-center gap-5">

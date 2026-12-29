@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import {
   ArrowRight, Building2, Container, DraftingCompass, Factory, Hammer, HardHat, ShieldCheck,
   type LucideIcon,
@@ -133,6 +134,7 @@ export default function ServicesPage() {
               </li>
             ))}
           </ul>
+          <Work s={mechanical} className="mt-9 text-foreground hover:text-brand-green" />
         </div>
       </section>
 
@@ -162,6 +164,7 @@ export default function ServicesPage() {
               </Reveal>
             ))}
           </div>
+          <Work s={specialist} className="mt-12 text-white hover:text-brand-green" />
         </div>
       </section>
 
@@ -219,10 +222,21 @@ function ServiceArticle({ s, flip = false }: { s: Service; flip?: boolean }) {
                 </div>
               ))}
             </dl>
+            <Work s={s} className="mt-8 border-t border-border pt-6 text-foreground hover:text-brand-green" />
           </div>
         </div>
       </Reveal>
     </article>
+  );
+}
+
+/** Second link of every service: the projects behind it. */
+function Work({ s, className }: { s: Service; className: string }) {
+  return (
+    <Link href={s.work.href} className={`group inline-flex items-center gap-2 text-[15px] font-bold transition-colors ${className}`}>
+      {s.work.label}
+      <ArrowRight className="size-4 text-brand-green transition-transform duration-300 group-hover:translate-x-1" />
+    </Link>
   );
 }
 

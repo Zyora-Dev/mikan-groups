@@ -23,7 +23,7 @@ export function AboutSection() {
             </h2>
           </div>
 
-          <div className="flex gap-2.5">
+          <div className="flex flex-wrap gap-2.5">
             {site.offices.map((o) => (
               <Badge
                 key={o.country}

@@ -49,6 +49,8 @@ export function ServicesGrid() {
   const [api, setApi] = useState<CarouselApi>();
   const [current, setCurrent] = useState(0);
   const [count, setCount] = useState(0);
+  // Cards showing at once, so the counter speaks of services, not slides.
+  const perView = count ? services.length - count + 1 : 1;
   const pinRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -147,8 +149,8 @@ export function ServicesGrid() {
       </Carousel>
 
       <div className="container mt-10">
-        <div className="flex items-center justify-between gap-6">
-          <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-5">
+          <div className="hidden items-center gap-2 lg:flex">
             {Array.from({ length: count }).map((_, i) => (
               <button
                 key={i}
@@ -167,12 +169,17 @@ export function ServicesGrid() {
             ))}
           </div>
 
-          <div className="flex items-center gap-3">
+          <Link href="/services" className="group order-last inline-flex w-full items-center gap-2 text-[15px] font-bold text-foreground transition-colors hover:text-brand-green sm:order-none sm:w-auto lg:hidden">
+            View all services
+            <ArrowRight className="size-4 text-brand-green transition-transform duration-300 group-hover:translate-x-1" />
+          </Link>
+
+          <div className="flex w-full items-center gap-3 sm:w-auto">
             <span className="hidden text-sm font-bold uppercase tracking-wide text-foreground/70 lg:inline">
               Scroll to browse
             </span>
-            <span className="font-mono text-sm font-semibold tabular-nums text-foreground/75">
-              {String(current + 1).padStart(2, "0")} / {String(count || services.length).padStart(2, "0")}
+            <span className="mr-auto text-[15px] font-bold tabular-nums text-foreground sm:mr-0">
+              {perView > 1 ? `${current + 1}–${current + perView}` : current + 1} of {services.length}
             </span>
             <Button
               variant="outline"

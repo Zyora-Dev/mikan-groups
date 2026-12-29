@@ -13,6 +13,8 @@ export type Service = {
   intro: string;
   /** "mailto:" opens an email to sales about this service. */
   link?: { label: string; href: string };
+  /** The matching projects. */
+  work: { label: string; href: string };
   /** Services 13 and 14 have their own sections instead. */
   expertise?: { title: string; body: string }[];
 };
@@ -78,6 +80,7 @@ export const services: Service[] = [
     image: "/services/engineering-consultancy.webp",
     wide: "/services/engineering-consultancy-wide.webp",
     intro: "We compare design options against your production targets, budget and available space. For upgrades, we assess how much of the existing plant you can retain and what work will require a shutdown.",
+    work: { label: "View our projects", href: "/projects" },
     link: {
       label: "Discuss a feasibility study",
       href: "mailto:"
@@ -108,6 +111,7 @@ export const services: Service[] = [
     image: "/services/bim-digital-coordination.webp",
     wide: "/services/bim-digital-coordination-wide.webp",
     intro: "We combine building and plant systems in one 3D model. When a supplier changes an equipment layout, your team can see which connections, supports and maintenance routes need to move.",
+    work: { label: "View BIM projects", href: "/projects/plant-modelling-and-bim" },
     link: {
       label: "Explore structural design",
       href: "#civil-structural-engineering"
@@ -119,7 +123,7 @@ export const services: Service[] = [
       },
       {
         title: "Multidisciplinary 3D modelling",
-        body: "We coordinate architectural and civil works with structures, equipment and piping. The model also brings together ventilation, electrical and instrumentation routes, plumbing, fire protection and underground utilities."
+        body: "We coordinate architecture, façades, landscaping, civil works and structures with equipment and piping in one 3D model. We check HVAC, electrical and instrumentation routes, plumbing, fire protection and underground utilities against supplier models and flag clashes before fabrication."
       },
       {
         title: "Supplier reviews and clash checks",
@@ -138,6 +142,7 @@ export const services: Service[] = [
     image: "/services/civil-structural-engineering.webp",
     wide: "/services/civil-structural-engineering-wide.webp",
     intro: "We design new buildings and industrial structures and assess existing facilities for upgrades. We trace loads through the frame, connections and foundations to identify where strengthening may be necessary.",
+    work: { label: "View structural projects", href: "/projects/structural-engineering" },
     link: {
       label: "Explore temporary works",
       href: "#temporary-works-design"
@@ -168,6 +173,7 @@ export const services: Service[] = [
     image: "/services/temporary-works-design.webp",
     wide: "/services/temporary-works-design-wide.webp",
     intro: "During construction or a shutdown, the way a structure carries load can change as crews open a slab, lift equipment or remove supports. We design temporary works for each agreed stage and show your contractor the loads, restraints and access requirements.",
+    work: { label: "View temporary works projects", href: "/projects/temporary-works" },
     link: {
       label: "Explore permanent structures",
       href: "#civil-structural-engineering"
@@ -198,6 +204,7 @@ export const services: Service[] = [
     image: "/services/procurement-supply.webp",
     wide: "/services/procurement-supply-wide.webp",
     intro: "Mikan can support your purchasing team or purchase and supply equipment and materials under an agreed contract. We coordinate supplier drawings, inspections and deliveries with your installation schedule.",
+    work: { label: "View supply projects", href: "/projects/fabrication-and-supply" },
     link: {
       label: "Request a quotation",
       href: "mailto:"
@@ -228,6 +235,7 @@ export const services: Service[] = [
     image: "/services/offshore-marine-engineering.webp",
     wide: "/services/offshore-marine-engineering-wide.webp",
     intro: "We design offshore modules and onshore skids around the process duty, installation space and maintenance needs. We assess how the frame carries loads during lifting, transport and operation.",
+    work: { label: "View offshore skid projects", href: "/projects/skid-design" },
     link: {
       label: "Explore skid packages",
       href: "#mechanical-equipment-skid-design"
@@ -258,6 +266,7 @@ export const services: Service[] = [
     image: "/services/process-plant-piping.webp",
     wide: "/services/process-plant-piping-wide.webp",
     intro: "We design process and utility systems for new plants and upgrades. Our team coordinates equipment selection and pipe routing with the operating, installation and shutdown constraints at your site.",
+    work: { label: "View piping projects", href: "/projects/piping-and-pipe-stress" },
     link: {
       label: "Explore equipment and skids",
       href: "#mechanical-equipment-skid-design"
@@ -288,6 +297,7 @@ export const services: Service[] = [
     image: "/services/renewable-energy-storage.webp",
     wide: "/services/renewable-energy-storage-wide.webp",
     intro: "We assess how much generation and storage capacity a site can accommodate. Our layouts account for structural capacity, cable routes and the space crews need to install and maintain equipment.",
+    work: { label: "View renewable energy projects", href: "/projects/renewable-energy" },
     link: {
       label: "Explore structural design",
       href: "#civil-structural-engineering"
@@ -318,6 +328,7 @@ export const services: Service[] = [
     image: "/services/cfd.webp",
     wide: "/services/cfd-wide.webp",
     intro: "We use computational fluid dynamics to investigate poor mixing, flow imbalance and heat transfer. We compare design options under the same operating conditions before you modify equipment or pipework.",
+    work: { label: "View CFD projects", href: "/projects/computational-fluid-dynamics" },
     link: {
       label: "Explore mixing and fluid loads",
       href: "#specialist-engineering"
@@ -348,6 +359,7 @@ export const services: Service[] = [
     image: "/services/fea.webp",
     wide: "/services/fea-wide.webp",
     intro: "We use finite element analysis to assess strength, deflection and stability under operating, lifting and temporary loads. Our reports show which load cases govern and where a change to the design may help.",
+    work: { label: "View FEA projects", href: "/projects/finite-element-analysis" },
     link: {
       label: "Explore specialist engineering",
       href: "#specialist-engineering"
@@ -378,6 +390,7 @@ export const services: Service[] = [
     image: "/services/firefighting-system-design.webp",
     wide: "/services/firefighting-system-design-wide.webp",
     intro: "We design sprinkler layouts for buildings and coordinate firewater networks for industrial sites. Our team links the hydraulic calculations to the 3D model so pump selections, pipe sizes and installation drawings reflect the same design conditions.",
+    work: { label: "View fire protection projects", href: "/projects/fire-protection-systems" },
     link: {
       label: "Discuss fire protection",
       href: "mailto:"
@@ -408,6 +421,7 @@ export const services: Service[] = [
     image: "/services/hvac-design-coordination.webp",
     wide: "/services/hvac-design-coordination-wide.webp",
     intro: "We design heating, ventilation and air conditioning systems for industrial plants, data centres and production facilities. Our layouts show where ducts and pipework run and how technicians can service the equipment.",
+    work: { label: "View HVAC projects", href: "/projects/hvac-design-and-coordination" },
     link: {
       label: "Discuss HVAC requirements",
       href: "mailto:"
@@ -437,7 +451,8 @@ export const services: Service[] = [
     title: "Mechanical equipment & skid design",
     image: "/services/mechanical-equipment-skid-design.webp",
     wide: "/services/mechanical-equipment-skid-design-wide.webp",
-    intro: "We develop the mechanical design from equipment and instrument selection through to detailed fabrication drawings. We check the layout against process duty, transport limits and maintenance access."
+    intro: "We develop the mechanical design from equipment and instrument selection through to detailed fabrication drawings. We check the layout against process duty, transport limits and maintenance access.",
+    work: { label: "View skid projects", href: "/projects/skid-design" }
   },
   {
     id: "specialist-engineering",
@@ -445,7 +460,8 @@ export const services: Service[] = [
     title: "Specialist engineering",
     image: "/services/specialist-engineering.webp",
     wide: "/services/specialist-engineering-wide.webp",
-    intro: "When a pipe restraint, nozzle or tank internal changes, we check the effect on connected equipment. We combine pipe stress analysis, composite design and fluid simulation to compare options before fabrication."
+    intro: "When a pipe restraint, nozzle or tank internal changes, we check the effect on connected equipment. We combine pipe stress analysis, composite design and fluid simulation to compare options before fabrication.",
+    work: { label: "View composite projects", href: "/projects/composite-structures" }
   },
   {
     id: "regulatory-submissions-planning",
@@ -453,26 +469,27 @@ export const services: Service[] = [
     title: "Regulatory submissions and planning support",
     image: "/services/regulatory-submissions-planning.webp",
     wide: "/services/regulatory-submissions-planning-wide.webp",
-    intro: "We prepare drawings, calculations and technical responses for your appointed professionals to review. The relevant authorities decide each application, and we help your team address their comments.",
+    intro: "We prepare plans, calculations and supporting records for your appointed professionals. We revise the documents in response to review comments. The relevant authority decides each application.",
+    work: { label: "View our projects", href: "/projects" },
     link: {
       label: "Discuss your submission",
       href: "mailto:"
     },
     expertise: [
       {
-        title: "Singapore building and port works",
-        body: "We support your Qualified Person with plans for BCA, SCDF and NEA submissions. Where applicable, we prepare technical drawings for JTC landowner consent and MPA review of marine works."
+        title: "Building and port works",
+        body: "We support your appointed professional with plans for building, fire safety and environmental submissions. Where applicable, we prepare technical drawings for landowner consent and review of marine works."
       },
       {
-        title: "Singapore equipment registration",
-        body: "We compile records for lifting equipment load tests and support the Authorised Examiner with technical documents for Ministry of Manpower (MOM) registration of steam boilers and other regulated pressure vessels."
+        title: "Equipment registration",
+        body: "We compile records for lifting equipment load tests and support the authorised examiner with technical documents for registration of steam boilers and other regulated pressure vessels."
       },
       {
-        title: "Planning and building control in Ireland",
-        body: "We prepare drawings for planning applications. Where the Building Control (Amendment) Regulations (BCAR) apply, we advise on technical records for the commencement notice and completion certification."
+        title: "Planning and building control",
+        body: "We prepare drawings for planning applications. Where building control regulations apply, we advise on technical records for the commencement notice and completion certification."
       },
       {
-        title: "Planning and building permits in India",
+        title: "Permit submissions",
         body: "We work with your local architect or engineer to prepare site layouts, building plans and structural details for the relevant state or municipal authority. We revise the documents in response to review comments."
       }
     ]
@@ -485,6 +502,7 @@ export const services: Service[] = [
     wide: "/services/construction-installation-animation-wide.webp",
     video: "/services/construction-installation-animation.mp4",
     intro: "We turn your drawings, 3D models and method statements into step-by-step animations. Your team can review access, lifting and assembly before materials arrive on site.",
+    work: { label: "Watch installation videos", href: "/projects/3d-installation-animation" },
     link: {
       label: "Request an animation",
       href: "mailto:"

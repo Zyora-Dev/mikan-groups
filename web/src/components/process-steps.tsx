@@ -59,12 +59,12 @@ export function ProcessSteps() {
         <div className="px-5 py-16 md:px-12 md:py-24 lg:pb-[16vh] lg:pl-16 lg:pr-[max(2rem,calc((100vw-1360px)/2+2rem))]">
           <p className="text-sm font-bold uppercase tracking-[0.14em] text-primary">How we work</p>
           <h2 className="mt-5 text-balance font-display text-4xl font-700 uppercase leading-[1.02] text-foreground md:text-5xl">
-            Nothing issues unchecked
+            A second engineer checks every drawing
           </h2>
           <p className="mt-6 max-w-lg text-base font-medium leading-[1.7] text-foreground">
-            A second engineer checks every drawing against the source model and
-            the governing standard before it leaves us. The register records who
-            checked what, and when.
+            Before we issue a drawing, a second engineer checks it against the
+            model and project requirements. We record the review, revisions and
+            outstanding comments in the drawing register.
           </p>
 
           <div className="relative mt-12 lg:mt-[12vh]">

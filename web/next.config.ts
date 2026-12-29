@@ -10,17 +10,31 @@ const nextConfig: NextConfig = {
   poweredByHeader: false,
   compress: true,
 
-  // The project was renamed after its first address had been shared.
   async redirects() {
-    return [{
-      source: "/projects/tank-farms/four-tank-storage-facility",
-      destination: "/projects/tank-farms/tank-storage-facility",
-      permanent: true,
-    }];
+    return [
+      // Renamed after its first address had been shared.
+      {
+        source: "/projects/tank-farms/four-tank-storage-facility",
+        destination: "/projects/tank-farms/tank-storage-facility",
+        permanent: true,
+      },
+      // One case study, listed in two categories.
+      {
+        source: "/projects/plant-modelling-and-bim/terminal-firewater-system",
+        destination: "/projects/fire-protection-systems/terminal-firewater-system",
+        permanent: true,
+      },
+    ];
   },
 
   async headers() {
     return [
+      {
+        // The demo must not compete with the real domain in search results.
+        source: "/:path*",
+        has: [{ type: "host", value: "mikan-demo.zyora.in" }],
+        headers: [{ key: "X-Robots-Tag", value: "noindex, nofollow" }],
+      },
       {
         // Hero clips and photography are immutable once published.
         source: "/media/:path*",

@@ -156,7 +156,7 @@ export function PortalShell({ children }: { children: React.ReactNode }) {
           </div>
         </header>
 
-        <div className="mx-auto max-w-[88rem] px-5 py-8 lg:px-10 lg:py-10">
+        <div id="main" className="mx-auto max-w-[88rem] px-5 py-8 lg:px-10 lg:py-10">
           {children}
         </div>
       </div>

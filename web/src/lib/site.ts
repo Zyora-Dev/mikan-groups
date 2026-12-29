@@ -40,12 +40,12 @@ export const site = {
   salesEmail: "sales@mikan-groups.com",
   directEmail: "eugine@mikan-groups.com",
   hrEmail: "hrd@mikan-groups.com",
-  phone: "+91 0465 2207603",
+  phone: "+91 4652 207603",
   // Order set by the client: Ireland, Singapore, India, then UAE.
   phones: [
     { country: "Ireland", number: "+353 896047510" },
     { country: "Singapore", number: "+65 90625963" },
-    { country: "India", number: "+91 0465 2207603" },
+    { country: "India", number: "+91 4652 207603" },
     { country: "India", number: "+91 8344390703" },
     // No published line for the UAE branch yet, so the enquiry address
     // stands in rather than a number that does not exist.
@@ -76,9 +76,9 @@ export const process = [
 ] as const;
 
 export const certifications = [
-  { code: "ISO 9001", name: "Quality Management", image: "/mikan/certificates/iso9001.jpeg" },
-  { code: "ISO 14001", name: "Environmental Management", image: "/mikan/certificates/iso14001.jpeg" },
-  { code: "bizSAFE Level 4", name: "Workplace Safety & Health, Singapore", image: "/certificates/bizsafe-level-4.png" },
+  { code: "ISO 9001", name: "Quality Management", image: "/certificates/iso-9001-14001.jpg" },
+  { code: "ISO 14001", name: "Environmental Management", image: "/certificates/iso-9001-14001.jpg" },
+  { code: "bizSAFE Level 4", name: "Workplace Safety & Health", image: "/certificates/bizsafe-level-4.png" },
 ] as const;
 
 /** The certificates themselves, for /certificates. Every field is
@@ -156,9 +156,9 @@ export const heroSlides = [
   {
     video: "/media/oilgas.mp4",
     kicker: "Offshore & Process",
-    headline: ["Built for", "plant that"],
-    accent: "never stops",
-    body: "Offshore platforms, refineries and process facilities — piping design, stress analysis and E&I systems engineered to run continuously.",
+    headline: ["Engineering for", ""],
+    accent: "continuous operation",
+    body: "We coordinate piping, steelwork and equipment for new plants and upgrades. Our team checks access, loads and connections with your suppliers and installers before fabrication.",
   },
   {
     video: "/media/engineer.mp4",

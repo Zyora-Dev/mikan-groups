@@ -14,14 +14,16 @@ import { categories, categoryMenu, projectHref, projects } from "@/lib/projects"
 type Props = { params: Promise<{ category: string; slug: string }> };
 
 export const dynamicParams = false;
-export const generateStaticParams = () =>
-  projects.map((p) => ({ category: p.category, slug: p.slug }));
-
+/** A project shown in two categories has one page, in its main category. */
+const pages = projects.filter((p) => !p.page);
 const find = (a: { category: string; slug: string }) =>
-  projects.findIndex((p) => p.category === a.category && p.slug === a.slug);
+  pages.findIndex((p) => p.category === a.category && p.slug === a.slug);
+
+export const generateStaticParams = () =>
+  pages.map((p) => ({ category: p.category, slug: p.slug }));
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const p = projects[find(await params)];
+  const p = pages[find(await params)];
   return p ? { title: p.title, description: p.description } : {};
 }
 
@@ -29,11 +31,11 @@ export default async function ProjectPage({ params }: Props) {
   const at = find(await params);
   if (at < 0) notFound();
 
-  const p = projects[at];
+  const p = pages[at];
   const category = categories.find((c) => c.slug === p.category)!;
-  const prev = projects[at - 1];
-  const next = projects[at + 1];
-  const related = p.seeAlso && projects[find(p.seeAlso)];
+  const prev = pages[at - 1];
+  const next = pages[at + 1];
+  const related = p.seeAlso && projects.find((x) => x.category === p.seeAlso!.category && x.slug === p.seeAlso!.slug);
 
   return (
     <>
@@ -86,7 +88,7 @@ export default async function ProjectPage({ params }: Props) {
           ))}
 
           <Button asChild className="group mt-9 h-12 rounded-none bg-brand-green px-7 text-[15px] font-semibold text-white hover:bg-brand-green/90">
-            <Link href="/contact">
+            <Link href={`/contact?${new URLSearchParams({ service: category.title, project: p.title })}#enquiry`}>
               {p.supply ? "Request a quotation" : "Discuss a similar project"}
               <ArrowRight className="ml-3 size-4 transition-transform duration-300 group-hover:translate-x-1" />
             </Link>

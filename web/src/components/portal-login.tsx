@@ -73,14 +73,14 @@ export function PortalLogin() {
 
   if (checking) {
     return (
-      <main className="flex h-screen items-center justify-center bg-[#0d2419]">
+      <main id="main" className="flex h-screen items-center justify-center bg-[#0d2419]">
         <Loader2 className="size-6 animate-spin text-brand-green" />
       </main>
     );
   }
 
   return (
-    <main className="relative flex h-screen overflow-hidden bg-[#0d2419] p-4 md:p-6 lg:p-8">
+    <main id="main" className="relative flex h-screen overflow-hidden bg-[#0d2419] p-4 md:p-6 lg:p-8">
       {/* faint drawing grid on the backdrop */}
       <div className="pointer-events-none absolute inset-0 bg-grid opacity-[0.05]" aria-hidden="true" />
 

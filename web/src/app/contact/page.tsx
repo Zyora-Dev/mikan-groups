@@ -17,7 +17,7 @@ export default function ContactPage() {
         breadcrumb="Contact"
         eyebrow="Get in touch"
         title={<>Let&apos;s talk about<br />your project</>}
-        intro="Send us a scope, a model or a short note on what you need detailed. We respond with a fixed price, a programme and a named lead engineer."
+        intro="Tell us what you need, where the project is and when you need it. We’ll confirm the scope, identify any missing information and agree on a proposal with you."
         image="/media/steel-frame.jpg"
       />
 
@@ -46,6 +46,17 @@ export default function ContactPage() {
                   className="block text-lg font-semibold text-foreground transition-colors hover:text-brand-green">
                   {site.directEmail}
                 </a>
+                <div className="flex items-baseline gap-3 border-t border-border pt-4">
+                  <span className="w-12 shrink-0 text-sm font-bold uppercase tracking-wide text-brand-green">UAE</span>
+                  <span className="min-w-0 space-y-1">
+                    {[site.email, site.directEmail].map((m) => (
+                      <a key={m} href={`mailto:${m}`}
+                        className="block break-words text-base font-semibold text-foreground transition-colors hover:text-brand-green">
+                        {m}
+                      </a>
+                    ))}
+                  </span>
+                </div>
               </div>
               <p className="mt-auto pt-6 text-base text-foreground/70">
                 General enquiries and quotations.
@@ -61,26 +72,15 @@ export default function ContactPage() {
                 Call us
               </h2>
               <div className="mt-5 space-y-3">
-                {site.phones.map((p) => (
-                  <div key={p.country + p.number} className="flex items-baseline gap-3">
+                {site.phones.filter((p) => p.number).map((p) => (
+                  <div key={p.number} className="flex items-baseline gap-3">
                     <span className="w-24 shrink-0 text-sm font-bold uppercase tracking-wide text-brand-green">
                       {p.country}
                     </span>
-                    {p.number ? (
-                      <a href={`tel:${p.number.replace(/[\s()]/g, "")}`}
-                        className="text-lg font-semibold tabular-nums text-foreground transition-colors hover:text-brand-green">
-                        {p.number}
-                      </a>
-                    ) : (
-                      <span className="min-w-0 space-y-1">
-                        {[site.email, site.directEmail].map((m) => (
-                          <a key={m} href={`mailto:${m}`}
-                            className="block break-words text-base font-semibold text-foreground transition-colors hover:text-brand-green">
-                            {m}
-                          </a>
-                        ))}
-                      </span>
-                    )}
+                    <a href={`tel:${p.number.replace(/[\s()]/g, "")}`}
+                      className="text-lg font-semibold tabular-nums text-foreground transition-colors hover:text-brand-green">
+                      {p.number}
+                    </a>
                   </div>
                 ))}
               </div>
@@ -119,7 +119,7 @@ export default function ContactPage() {
       </section>
 
       {/* ================= Form + offices ================= */}
-      <section className="container py-20 md:py-28">
+      <section id="enquiry" className="container scroll-mt-24 py-20 md:py-28 lg:scroll-mt-36">
         <div className="grid gap-16 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
           {/* ---- Form ---- */}
           <div>
@@ -130,7 +130,7 @@ export default function ContactPage() {
               </span>
             </div>
             <h2 className="mt-5 text-balance font-display text-3xl font-700 uppercase leading-[1.05] text-foreground md:text-4xl">
-              Tell us what you need detailed
+              Tell us about your project
             </h2>
             <p className="mt-5 max-w-lg text-lg leading-[1.7] text-foreground/80">
               The more you share about scope, standards and programme, the more
