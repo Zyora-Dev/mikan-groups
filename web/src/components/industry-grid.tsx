@@ -9,7 +9,7 @@ import {
 } from "@/components/ui/dialog";
 import { QuoteDialog } from "@/components/quote-dialog";
 import { Reveal } from "@/components/reveal";
-import { industries } from "@/lib/site";
+import { industries, talkLabel } from "@/lib/site";
 
 const COUNT = industries.length;
 const no = (i: number) => String(i + 1).padStart(2, "0");
@@ -130,7 +130,7 @@ export function IndustryGrid() {
                 <div className="mt-auto flex items-center justify-between gap-4 pt-9">
                   <QuoteDialog>
                     <Button className="h-12 rounded-none bg-brand-green px-7 text-[15px] font-semibold text-white hover:bg-brand-green/90">
-                      Talk to us
+                      {talkLabel}
                     </Button>
                   </QuoteDialog>
                   <div className="flex">

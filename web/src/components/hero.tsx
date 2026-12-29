@@ -5,7 +5,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { QuoteDialog } from "@/components/quote-dialog";
-import { heroSlides } from "@/lib/site";
+import { heroSlides, talkLabel } from "@/lib/site";
 
 const SLIDE_MS = 7000;
 
@@ -82,7 +82,7 @@ export function Hero() {
                 size="lg"
                 className="group h-14 rounded-none bg-brand-green px-8 text-base font-semibold text-white shadow-none transition-all hover:bg-brand-green/90 hover:shadow-xl hover:shadow-brand-green/30"
               >
-                Talk to us
+                {talkLabel}
                 <ArrowRight className="ml-3 size-4 transition-transform duration-300 group-hover:translate-x-1" />
               </Button>
             </QuoteDialog>

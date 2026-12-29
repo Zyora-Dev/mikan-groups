@@ -3,6 +3,8 @@
  *  "Lifting & Rigging Engineering.pptx".
  *  The page, the header menu, the home carousel and the footer all read it. */
 
+import { talkLabel } from "@/lib/site";
+
 export type Service = {
   id: string; index: string; title: string;
   /** Shorter name for the menus. */
@@ -70,7 +72,7 @@ export const clients = {
     body: "Our quality team checks calculations, models and drawings against your specifications and the applicable design codes."
   },
   quote: {
-    title: "Talk to us",
+    title: talkLabel,
     body: "Send your scope, available drawings and required delivery date."
   }
 };
@@ -209,7 +211,7 @@ export const services: Service[] = [
     intro: "Mikan can support your purchasing team or purchase and supply equipment and materials under an agreed contract. We coordinate supplier drawings, inspections and deliveries with your installation schedule.",
     work: { label: "View supply projects", href: "/projects/fabrication-and-supply" },
     link: {
-      label: "Talk to us",
+      label: talkLabel,
       href: "mailto:"
     },
     expertise: [

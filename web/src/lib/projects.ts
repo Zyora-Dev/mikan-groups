@@ -215,7 +215,7 @@ export const categories: ProjectCategory[] = [
     title: "Fabrication & Supply",
     canDo: "We prepare purchase specifications and compare supplier offers. Before you place an order, we flag any differences in materials, performance or scope. Under the agreed contract, Mikan purchases and supplies equipment and materials. We review supplier drawings and inspection records and track deliveries.",
     delivered: "For projects in the pharmaceutical, offshore, and oil and gas sectors, we’ve supplied duplex strainer baskets and exported a tank-cleaning spray ball and flanged vent assemblies. Our range includes PTFE-lined pipe spools, elbows, tees and valves. We also design and supply storage tanks, piping, access platforms and pressure vessels to suit your process and site layout.",
-    question: "Talk to us about your package",
+    question: "Talk to our team about your package",
     ask: "Send the material list, service conditions and delivery date. Tell us which certificates, inspection reports and handover records you need.",
     cover: "duplex-strainer-baskets"
   },
@@ -2519,7 +2519,7 @@ export const projects: Project[] = [
         text: "Specify the material certificates, dimensional checks and inspection or test reports you need. We’ll confirm the records available for the order."
       },
       {
-        title: "Talk to us",
+        title: "Talk to our team",
         text: "Send the line sizes, quantities, flange standard, service conditions and delivery date. Include drawings for custom spools."
       }
     ],

@@ -7,7 +7,7 @@ import { AboutTeam } from "@/components/about-team";
 import { CoreValues } from "@/components/core-values";
 import { Button } from "@/components/ui/button";
 import { Reveal } from "@/components/reveal";
-import { about, site } from "@/lib/site";
+import { about, site, talkLabel } from "@/lib/site";
 import { seo } from "@/lib/seo";
 
 export const metadata = seo({
@@ -178,7 +178,7 @@ export default function AboutPage() {
             </a>
             <Button asChild className="group h-14 rounded-none bg-brand-green px-8 text-base font-semibold text-white hover:bg-brand-green/90">
               <Link href="/contact">
-                Discuss your project
+                {talkLabel}
                 <ArrowRight className="ml-3 size-5 transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
             </Button>

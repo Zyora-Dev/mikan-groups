@@ -8,6 +8,7 @@ import { ProjectsNav } from "@/components/projects-nav";
 import { Reveal } from "@/components/reveal";
 import { categories, categoryMenu, coverOf, engineeringProcurement as ep } from "@/lib/projects";
 import { seo } from "@/lib/seo";
+import { talkLabel } from "@/lib/site";
 
 export const metadata = seo({
   title: "Engineering Projects & Case Studies",
@@ -133,7 +134,7 @@ export default function ProjectsPage() {
             <div className="mt-9 flex flex-wrap items-center gap-x-8 gap-y-5">
               <Button asChild className="group h-12 rounded-none bg-brand-green px-7 text-[15px] font-semibold text-white hover:bg-brand-green/90">
                 <Link href="/contact">
-                  Discuss your project
+                  {talkLabel}
                   <ArrowRight className="ml-3 size-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </Link>
               </Button>

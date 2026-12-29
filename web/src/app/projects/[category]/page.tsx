@@ -11,6 +11,7 @@ import { ProjectsNav } from "@/components/projects-nav";
 import { Reveal } from "@/components/reveal";
 import { categories, categoryMenu, coverOf, projectsIn } from "@/lib/projects";
 import { breadcrumbs, brief, jsonLd, seo } from "@/lib/seo";
+import { talkLabel } from "@/lib/site";
 
 type Props = { params: Promise<{ category: string }> };
 
@@ -122,7 +123,7 @@ export default async function CategoryPage({ params }: Props) {
             </div>
             <Button asChild className="group h-12 w-fit rounded-none bg-brand-green px-7 text-[15px] font-semibold text-white hover:bg-brand-green/90">
               <Link href={`/contact?${new URLSearchParams({ service: c.title })}#enquiry`}>
-                {supply ? "Talk to us" : "Send an enquiry"}
+                {talkLabel}
                 <ArrowRight className="ml-3 size-4 transition-transform duration-300 group-hover:translate-x-1" />
               </Link>
             </Button>

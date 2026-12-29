@@ -5,6 +5,7 @@ import { ArrowRight, ChevronDown } from "lucide-react";
 import { QuoteDialog } from "@/components/quote-dialog";
 import { services } from "@/lib/services";
 import { cn } from "@/lib/utils";
+import { talkLabel } from "@/lib/site";
 
 const LINKS = [{ id: "who-we-work-with", label: "Who we work with" }];
 const IDS = ["all-services", ...LINKS.map((l) => l.id), ...services.map((s) => s.id)];
@@ -84,7 +85,8 @@ export function ServicesNav() {
           ))}
           <QuoteDialog>
             <button type="button" className="group ml-auto flex shrink-0 items-center gap-2 sm:pr-1 text-sm max-[379px]:text-[13px] sm:text-[15px] font-semibold text-foreground transition-colors hover:text-brand-green">
-              Talk to us
+              <span className="min-[430px]:hidden" aria-hidden="true">Talk</span>
+              <span className="sr-only min-[430px]:not-sr-only">{talkLabel}</span>
               <ArrowRight className="hidden size-4 sm:block text-brand-green transition-transform duration-300 group-hover:translate-x-1" />
             </button>
           </QuoteDialog>

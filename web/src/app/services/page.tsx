@@ -13,7 +13,7 @@ import { ServicesNav } from "@/components/services-nav";
 import {
   clients, equipment, services, servicesIntro, specialisms, type Service,
 } from "@/lib/services";
-import { consultation, site } from "@/lib/site";
+import { consultation, site, talkLabel } from "@/lib/site";
 import { seo } from "@/lib/seo";
 
 export const metadata = seo({
@@ -227,7 +227,7 @@ function ServiceArticle({ s, flip = false }: { s: Service; flip?: boolean }) {
           <div className="flex flex-col border border-border bg-background p-7 md:p-10 lg:col-span-7 lg:p-12">
             <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b-2 border-foreground pb-5">
               <h3 className="font-display text-2xl font-700 uppercase leading-none text-foreground">Our expertise</h3>
-              {s.link?.label === "Talk to us" ? (
+              {s.link?.label === talkLabel ? (
                 <QuoteDialog>
                   <button type="button" className="group inline-flex items-center gap-2 text-[15px] font-bold text-brand-green underline-offset-4 hover:underline">
                     {s.link.label}

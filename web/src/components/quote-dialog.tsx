@@ -24,7 +24,7 @@ const MEETING = "I'd like a phone call or online meeting.\nPreferred date: \nTim
 const size = (bytes: number) =>
   bytes < 1024 * 1024 ? `${Math.max(1, Math.round(bytes / 1024))} KB` : `${(bytes / 1024 / 1024).toFixed(1)} MB`;
 
-/** The one popup behind every "Talk to us" button. Clicking beside it does
+/** The one popup behind every "Talk to our team" button. Clicking beside it does
  *  nothing, so a half-written enquiry is not lost by accident. `meeting`
  *  opens it with the lines for asking for a call already in place. */
 export function QuoteDialog({ children, meeting = false }: { children: React.ReactNode; meeting?: boolean }) {

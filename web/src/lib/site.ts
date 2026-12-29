@@ -69,6 +69,9 @@ export const consultation = {
   ],
 };
 
+/** The wording of every button that starts an enquiry. */
+export const talkLabel = "Talk to our team";
+
 export const nav = [
   { label: "About", href: "/about", icon: "Users" },
   { label: "Services", href: "/services", icon: "Layers" },
