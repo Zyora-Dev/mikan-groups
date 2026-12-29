@@ -134,6 +134,21 @@ export const certificates = [
     ],
     verify: null,
   },
+  {
+    id: "engineers-ireland-2026",
+    title: "Engineers Ireland Corporate Partner Member 2026",
+    subject: "Corporate Partner Scheme, Ireland",
+    summary:
+      "Awarded with the privileges of the Corporate Partner Scheme of Engineers Ireland and in recognition of a commitment to engineering excellence.",
+    image: "/certificates/engineers-ireland-2026.jpg",
+    width: 2000, height: 1415,
+    facts: [
+      { label: "Issued by", value: "Engineers Ireland" },
+      { label: "Held by", value: "Mikan Engineering Limited, Ireland" },
+      { label: "Membership year", value: "2026" },
+    ],
+    verify: null,
+  },
 ] as const;
 
 export const heroSlides = [

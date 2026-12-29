@@ -11,9 +11,12 @@ import { cn } from "@/lib/utils";
 
 type Certificate = (typeof certificates)[number];
 
-/** One certificate leads at full width; the others pair up beneath it. */
+/** Portrait certificates pair up beneath the first; a landscape one takes a
+ *  full-width row of its own. */
 export function CertificateGallery() {
-  const [lead, ...rest] = certificates;
+  const [lead, ...others] = certificates;
+  const rest = others.filter((c) => c.height >= c.width);
+  const wide = others.filter((c) => c.width > c.height);
 
   return (
     <div className="space-y-8 lg:space-y-10">
@@ -38,6 +41,17 @@ export function CertificateGallery() {
           </Reveal>
         ))}
       </div>
+
+      {wide.map((c) => (
+        <Reveal key={c.id}>
+          <article id={c.id} className="grid border border-border bg-background lg:grid-cols-2">
+            <Framed cert={c} className="px-6 py-12 md:px-12 md:py-16" sizes="(min-width: 1024px) 560px, 90vw" />
+            <div className="flex flex-col justify-center p-7 md:p-12 lg:p-14">
+              <Details cert={c} />
+            </div>
+          </article>
+        </Reveal>
+      ))}
     </div>
   );
 }
@@ -71,7 +85,7 @@ function Framed({
         </span>
       </DialogTrigger>
 
-      <DialogContent className="block max-h-[94vh] w-[94vw] max-w-3xl overflow-y-auto rounded-none border-0 p-0 sm:rounded-none [&>button]:right-3 [&>button]:top-3 [&>button]:z-10 [&>button]:bg-foreground [&>button]:p-2.5 [&>button]:text-background [&>button]:opacity-100">
+      <DialogContent className={`${cert.width > cert.height ? "max-w-5xl" : "max-w-3xl"} block max-h-[94vh] w-[94vw] overflow-y-auto rounded-none border-0 p-0 sm:rounded-none [&>button]:right-3 [&>button]:top-3 [&>button]:z-10 [&>button]:bg-foreground [&>button]:p-2.5 [&>button]:text-background [&>button]:opacity-100`}>
         <DialogTitle className="sr-only">{cert.title}</DialogTitle>
         <DialogDescription className="sr-only">{cert.summary}</DialogDescription>
         <Image
@@ -79,7 +93,7 @@ function Framed({
           alt={`${cert.title} certificate, full size`}
           width={cert.width}
           height={cert.height}
-          sizes="(min-width: 800px) 768px, 94vw"
+          sizes={cert.width > cert.height ? "(min-width: 1090px) 1024px, 94vw" : "(min-width: 800px) 768px, 94vw"}
           quality={90}
           className="h-auto w-full"
         />
