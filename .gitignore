@@ -56,3 +56,6 @@ api/**/__pycache__/
 
 # client originals, 290 MB
 /About/
+
+# client originals, 175 MB
+/Services Images/

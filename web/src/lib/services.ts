@@ -1,214 +1,548 @@
-/** Services content: the client's own words, in his order. The page, the
- *  home carousel and the footer all read from here. */
+/** Services content, word for word from the client's "service-comments.pptx".
+ *  The page, the header menu, the home carousel and the footer all read it. */
 
-export const services = [
+export type Service = {
+  id: string; index: string; title: string;
+  /** Tall picture for cards with text over the lower half. */
+  image: string;
+  /** Landscape picture with the subject whole. */
+  wide: string;
+  intro: string;
+  /** "mailto:" opens an email to sales about this service. */
+  link?: { label: string; href: string };
+  /** Services 13 and 14 have their own sections instead. */
+  expertise?: { title: string; body: string }[];
+};
+
+/** The opening sentence of a service's introduction, for cards and menus. */
+export const opening = (s: Service) => s.intro.match(/^.*?[.](?=\s|$)/)?.[0] ?? s.intro;
+
+export const servicesIntro = [
+  "Mikan brings engineering design, BIM coordination and procurement together for new facilities and upgrades to operating plants.",
+  "We coordinate design reviews with your suppliers and installers so they can check connections and access before fabrication.",
+  "We agree the design codes and editions with you. Depending on the project, these may include US standards, Indian Standards (IS), Japanese Industrial Standards (JIS) or Eurocodes with the relevant National Annexes."
+];
+
+export const clients = {
+  lead: "Mikan can deliver a complete engineering and procurement package or support your team with structural design, pipe stress analysis and BIM coordination. We agree the scope, responsibilities and delivery dates before work begins.",
+  groups: [
+    {
+      icon: "Building2",
+      title: "EPC and EPCM contractors",
+      body: "Before you price a tender, we prepare material take-offs and identify gaps in supplier quotations. After award, we review vendor drawings and schedule design releases around procurement and construction milestones."
+    },
+    {
+      icon: "Factory",
+      title: "Plant owners and operators",
+      body: "We survey tie-in points and check whether existing structures can carry new equipment. With your operations team, we identify which upgrades can proceed while the plant runs and which require a shutdown."
+    },
+    {
+      icon: "Hammer",
+      title: "Steel and piping fabricators",
+      body: "We agree spool sizes, field joints and transport limits with your workshop. Consistent piece marks and spool numbers help crews match steel shop drawings and piping isometrics to material lists on site."
+    },
+    {
+      icon: "Container",
+      title: "Equipment and skid manufacturers",
+      body: "We design skid frames and pipework, check nozzle loads and allow space for maintenance. Your client receives connection details, anchor layouts and foundation loads to integrate the skid into the plant."
+    },
+    {
+      icon: "DraftingCompass",
+      title: "Consultants, architects and BIM teams",
+      body: "We follow your BIM execution plan to coordinate steelwork, pipework, ductwork and cable trays. We work with each discipline to resolve clashes and check that the model and drawings reflect agreed changes."
+    },
+    {
+      icon: "HardHat",
+      title: "Construction and commissioning teams",
+      body: "When site conditions differ from the drawings, we assess the impact and issue revised details for approval. We help resolve commissioning queries and update as-built records to reflect verified site changes."
+    }
+  ],
+  checks: {
+    title: "Independent checks before issue",
+    body: "Our quality team checks calculations, models and drawings against your specifications and the applicable design codes."
+  },
+  quote: {
+    title: "Request a quotation",
+    body: "Send your scope, available drawings and required delivery date."
+  }
+};
+
+export const services: Service[] = [
   {
     id: "engineering-consultancy",
     index: "01",
     title: "Engineering consultancy",
-    image: "/services/consultancy.jpg",
-    focus: "object-center",
-    intro:
-      "Before you commit to a layout or order equipment, we compare capacity, space, cost and shutdown requirements for new plants and upgrades.",
-    link: { label: "See our project examples", href: "/projects" },
+    image: "/services/engineering-consultancy.webp",
+    wide: "/services/engineering-consultancy-wide.webp",
+    intro: "We compare design options against your production targets, budget and available space. For upgrades, we assess how much of the existing plant you can retain and what work will require a shutdown.",
+    link: {
+      label: "Discuss a feasibility study",
+      href: "mailto:"
+    },
     expertise: [
-      { title: "Tender and feasibility studies", body: "We review the enquiry with your estimators, identify scope gaps and define the limits of each package. We prepare preliminary quantities, equipment data sheets and technical questions for suppliers." },
-      { title: "Front-end engineering design (FEED)", body: "We agree the design basis, compare process options and develop flow diagrams, equipment layouts and piping and instrumentation diagrams (P&IDs). We identify the decisions that affect detailed design." },
-      { title: "Existing plant surveys and upgrades", body: "Where drawings are incomplete, we use measurements, laser scans and supplier records to reverse engineer existing equipment. We mark tie-in points and review access and shutdown windows with operators." },
-      { title: "Equipment selection and design review", body: "We check calculations and supplier proposals against the agreed codes and project specifications. On a two-phase wastewater project, our team sized the lines and prepared data sheets for equipment selection." },
-    ],
+      {
+        title: "Tender and feasibility studies",
+        body: "We review feed conditions, required output and process constraints. We prepare preliminary quantities and equipment data sheets, then identify gaps in supplier quotations so you can compare bids on the same basis."
+      },
+      {
+        title: "Front-end engineering design (FEED)",
+        body: "We agree the design basis and calculate equipment duties. Process flow diagrams, piping and instrumentation diagrams (P&IDs) and preliminary layouts show how each option would operate."
+      },
+      {
+        title: "Site surveys and upgrade planning",
+        body: "We check site measurements and laser scans against existing drawings. We identify tie-ins, access limits and temporary arrangements so your operators can plan the changeover."
+      },
+      {
+        title: "Equipment selection and capacity",
+        body: "We check whether existing equipment can meet a higher duty. Where a change is needed, we compare modification and replacement options and prepare specifications for supplier enquiries."
+      }
+    ]
   },
   {
     id: "bim-digital-coordination",
     index: "02",
     title: "BIM & digital coordination",
-    image: "/services/plant.jpg",
-    focus: "object-center",
-    intro:
-      "A pipe can clear a beam and still block a valve. We use building information modelling (BIM) to check how teams will install, operate and maintain equipment.",
-    link: { label: "Explore our project work", href: "/projects" },
+    image: "/services/bim-digital-coordination.webp",
+    wide: "/services/bim-digital-coordination-wide.webp",
+    intro: "We combine building and plant systems in one 3D model. When a supplier changes an equipment layout, your team can see which connections, supports and maintenance routes need to move.",
+    link: {
+      label: "Explore structural design",
+      href: "#civil-structural-engineering"
+    },
     expertise: [
-      { title: "Site surveys and scan-to-BIM", body: "We convert survey data and point clouds into 3D models of existing plant, structures and services. We flag obscured connections and dimensions that need confirmation on site." },
-      { title: "Multidisciplinary 3D modelling", body: "We combine architectural, civil, structural and building services models. We coordinate cleanroom equipment, pipe racks, ducts, cable trays and underground utilities against shared levels and coordinates." },
-      { title: "Clash detection and resolution", body: "We group repeated clashes, mark each location and identify the designer who can resolve it. We review proposed routes with the trades and rerun checks on the revised model." },
-      { title: "Drawing issue and as-built models", body: "We extract plans, sections and details from the coordinated model. We record changes between issues and use verified site information to update the model and drawings for handover." },
-    ],
+      {
+        title: "Site surveys and scan-to-BIM",
+        body: "We build the existing plant model from laser scans, survey data and available records. We identify tie-in points and flag concealed services or dimensions that need site verification."
+      },
+      {
+        title: "Multidisciplinary 3D modelling",
+        body: "We coordinate architectural and civil works with structures, equipment and piping. The model also brings together ventilation, electrical and instrumentation routes, plumbing, fire protection and underground utilities."
+      },
+      {
+        title: "Supplier reviews and clash checks",
+        body: "We compare supplier drawings with nozzle locations, support points and installation clearances in the model. We assign clashes to the relevant designers and recheck each area after they update it."
+      },
+      {
+        title: "Fabrication and as-built information",
+        body: "We check fabrication drawings against the coordinated model across work packages. For handover, we update models, plans and sections to reflect changes your site team has verified."
+      }
+    ]
   },
   {
     id: "civil-structural-engineering",
     index: "03",
     title: "Civil & structural engineering",
-    image: "/services/structural.jpg",
-    focus: "object-center",
-    intro:
-      "We provide detailed engineering for steel and reinforced concrete structures, from high-rise buildings and warehouses to industrial plant and equipment foundations.",
-    link: { label: "Explore temporary works design", href: "#temporary-works-design" },
+    image: "/services/civil-structural-engineering.webp",
+    wide: "/services/civil-structural-engineering-wide.webp",
+    intro: "We design new buildings and industrial structures and assess existing facilities for upgrades. We trace loads through the frame, connections and foundations to identify where strengthening may be necessary.",
+    link: {
+      label: "Explore temporary works",
+      href: "#temporary-works-design"
+    },
     expertise: [
-      { title: "Buildings and structural frames", body: "We develop framing layouts, assess gravity and lateral loads, size beams and columns and check stability. We coordinate bracing, floor openings and facade supports with the architectural and services layouts." },
-      { title: "Foundations and reinforced concrete", body: "We use column reactions, equipment loads and ground information to design foundations, beams and slabs. Drawings show anchor bolt positions, reinforcement details and bar bending schedules." },
-      { title: "Steel structures and connections", body: "We design pipe racks, access platforms, mezzanines and equipment supports. We check the forces at connections and detail plates, bolts, welds and base plates for the selected framing arrangement." },
-      { title: "Fabrication and erection drawings", body: "We develop general arrangements, assembly drawings and individual part details from the steel model. Piece marks and material take-offs link shop drawings to the steelwork shown on erection plans." },
-    ],
+      {
+        title: "Buildings and industrial structures",
+        body: "We design steel and reinforced concrete frames for high-rise buildings, warehouses and industrial plants. We coordinate bracing, equipment platforms and service openings with operating loads and access needs."
+      },
+      {
+        title: "Foundations and concrete detailing",
+        body: "We use ground data and support reactions to design building and equipment foundations. We detail beams, slabs and precast elements, including reinforcement, embedded items and anchor bolts."
+      },
+      {
+        title: "Steel connections and load capacity",
+        body: "We check pipe racks, equipment frames and platforms for new loads. We calculate connection forces and verify the capacity of brackets, base plates and anchors before detailing any strengthening."
+      },
+      {
+        title: "Fabrication and erection drawings",
+        body: "We prepare general arrangements, connection details and fabrication drawings for buildings and industrial steelwork. Matching piece marks on shop drawings and erection plans help crews locate each member."
+      }
+    ]
   },
   {
     id: "temporary-works-design",
     index: "04",
     title: "Temporary works design",
-    image: "/services/temporary-works.jpg",
-    focus: "object-[35%_center]",
-    intro:
-      "We work with your contractor to design access and support systems for each stage of construction, repair or equipment replacement.",
-    link: { label: "Explore permanent structures", href: "#civil-structural-engineering" },
+    image: "/services/temporary-works-design.webp",
+    wide: "/services/temporary-works-design-wide.webp",
+    intro: "During construction or a shutdown, the way a structure carries load can change as crews open a slab, lift equipment or remove supports. We design temporary works for each agreed stage and show your contractor the loads, restraints and access requirements.",
+    link: {
+      label: "Explore permanent structures",
+      href: "#civil-structural-engineering"
+    },
     expertise: [
-      { title: "Scaffolding and access platforms", body: "We review working heights, platform loads and access routes with your site team. Scaffold layouts show the proposed support and tie locations alongside operating equipment and existing structures." },
-      { title: "Shoring and propping", body: "We assess how loads transfer when a beam, wall or slab is opened up or temporarily supported. We detail prop positions and show the reactions that the supporting structure must carry." },
-      { title: "Ground and excavation support", body: "We review ground information, excavation depth, nearby services and loads at the edge of the excavation. We develop support layouts and calculations for the agreed trench or excavation sequence." },
-      { title: "Lifting and installation supports", body: "We check temporary frames and bracing for the proposed installation and removal stages. Our drawings identify design loads and constraints. The contractor manages erection, inspection and use on site." },
-    ],
+      {
+        title: "Scaffolding and access platforms",
+        body: "To provide access to a tank roof, we designed scaffold towers around the perimeter and calculated support loads. Our drawings showed ladder routes, guardrails, tower connections, guy ropes, turnbuckles and anchor blocks."
+      },
+      {
+        title: "Shoring and propping",
+        body: "We assess how loads transfer when a contractor cuts a floor opening or removes part of a structure. Our propping layouts show support positions and reactions so the team can check the structure beneath each temporary support."
+      },
+      {
+        title: "Ground and excavation support",
+        body: "We review ground conditions, excavation depth, nearby utilities and loads from adjacent structures and plant. We develop calculations and support layouts for the excavation stages agreed with your contractor."
+      },
+      {
+        title: "Temporary frames and lifting supports",
+        body: "We check bracing, lifting frames and supports for the planned installation and removal sequence. The drawings state design loads and constraints. Your contractor manages erection, inspection and use on site."
+      }
+    ]
   },
   {
     id: "procurement-supply",
     index: "05",
     title: "Procurement & supply",
-    image: "/services/procurement.jpg",
-    focus: "object-[70%_center]",
-    intro:
-      "Mikan places purchase orders and supplies the equipment and materials covered by your contract. Our engineers check how each item fits the plant before it reaches site.",
-    link: { label: "See how we support handover", href: "#handover" },
+    image: "/services/procurement-supply.webp",
+    wide: "/services/procurement-supply-wide.webp",
+    intro: "Mikan can support your purchasing team or purchase and supply equipment and materials under an agreed contract. We coordinate supplier drawings, inspections and deliveries with your installation schedule.",
+    link: {
+      label: "Request a quotation",
+      href: "mailto:"
+    },
     expertise: [
-      { title: "Enquiries and technical bid comparison", body: "We prepare specifications, quantities and data sheets for quotation. We compare supplier offers on the same basis and highlight differences in materials, performance, documentation and delivery dates." },
-      { title: "Purchase orders and supplier drawings", body: "We confirm the agreed scope and place orders. We track supplier drawings against the dates needed for design and check nozzle locations, anchor positions and equipment loads against the model." },
-      { title: "Fabrication and inspection records", body: "For steelwork, pipe spools and skids, we coordinate fabrication with suppliers. We review material certificates, dimensional reports and inspection records against the purchase order requirements." },
-      { title: "Delivery and site coordination", body: "We check packing lists and plan deliveries in installation order. Your appointed contractors carry out construction and installation. We answer technical queries and coordinate design changes." },
-    ],
+      {
+        title: "Specifications and bid evaluation",
+        body: "We prepare purchase specifications, data sheets and quantities from process duties and piping classes. We compare technical offers and identify deviations in performance, materials and documentation before you order."
+      },
+      {
+        title: "Purchasing and supply",
+        body: "We source PTFE-lined pipe spools, fittings and valves, as well as structural steelwork and access platforms. Our export work includes flanged tank vents and a spray ball for internal tank cleaning."
+      },
+      {
+        title: "Supplier drawings and quality records",
+        body: "We check equipment loads, nozzle positions and anchor layouts against the plant model. We review material certificates, dimensional reports and inspection records against the purchase order."
+      },
+      {
+        title: "Delivery and installation support",
+        body: "We track deliveries against site priorities, reconcile packing lists with orders and respond to installation queries. We update connection drawings after approved changes and compile supplier records for handover."
+      }
+    ]
   },
   {
     id: "offshore-marine-engineering",
     index: "06",
     title: "Offshore & marine engineering",
-    image: "/services/offshore.jpg",
-    focus: "object-center",
-    intro:
-      "We check the module frame for lifting and transport, then assess how the installed module transfers operating loads into the existing deck.",
-    link: { label: "Explore skid packages", href: "#equipment" },
+    image: "/services/offshore-marine-engineering.webp",
+    wide: "/services/offshore-marine-engineering-wide.webp",
+    intro: "We design offshore modules and onshore skids around the process duty, installation space and maintenance needs. We assess how the frame carries loads during lifting, transport and operation.",
+    link: {
+      label: "Explore skid packages",
+      href: "#mechanical-equipment-skid-design"
+    },
     expertise: [
-      { title: "Module and skid layouts", body: "We coordinate equipment, pipe routes and maintenance access within the available deck space. We locate package connections and check the clearances needed to install and remove equipment." },
-      { title: "Deck capacity and strengthening", body: "We review available drawings, surveys and inspection records. We trace support reactions into the existing deck, check local members and connections and detail strengthening where required." },
-      { title: "Lifting and transport conditions", body: "We use equipment weights and the proposed lifting arrangement to establish the centre of gravity and support reactions. We check lifting frames and attachment points for the agreed handling conditions." },
-      { title: "Piping and structural interfaces", body: "We check pipe movement and nozzle loads against the skid arrangement. We pass the resulting support loads to the frame designer and coordinate connection details with the fabrication drawings." },
-    ],
+      {
+        title: "Module and skid layouts",
+        body: "We arrange vessels, pumps and instruments in 3D around the available footprint and tie-ins. We route the pipework to suit process requirements and check space for installation, servicing and equipment removal."
+      },
+      {
+        title: "Deck loads and strengthening",
+        body: "We use structural drawings and inspection records to check the steelwork below each support. We calculate deck reactions and detail strengthening where the proposed loads exceed the available capacity."
+      },
+      {
+        title: "Lifting and transport engineering",
+        body: "We review equipment weights and the centre of gravity for the proposed lift. For an offshore water treatment package, we analysed the frame and spreader beam and issued drawings showing the lifting arrangement."
+      },
+      {
+        title: "Piping and equipment connections",
+        body: "We check line sizes, pipe stresses and nozzle loads against supplier limits. We coordinate access around valves and removable components, then issue isometrics, steelwork details and foundation or deck connection drawings."
+      }
+    ]
   },
   {
     id: "process-plant-piping",
     index: "07",
     title: "Process plant & piping engineering",
-    image: "/services/process-plant.jpg",
-    focus: "object-[70%_center]",
-    intro:
-      "We develop plant layouts and pressure piping for new facilities and upgrades. A coordinated 3D model connects process design, equipment details and workshop drawings.",
-    link: { label: "Explore skids, tanks and vessels", href: "#equipment" },
+    image: "/services/process-plant-piping.webp",
+    wide: "/services/process-plant-piping-wide.webp",
+    intro: "We design process and utility systems for new plants and upgrades. Our team coordinates equipment selection and pipe routing with the operating, installation and shutdown constraints at your site.",
+    link: {
+      label: "Explore equipment and skids",
+      href: "#mechanical-equipment-skid-design"
+    },
     expertise: [
-      { title: "Process design and equipment sizing", body: "We develop process flow diagrams and P&IDs, size lines and select equipment. We coordinate valves, instruments and utility connections for process skids, clean utilities and firewater pump rooms." },
-      { title: "3D plant modelling and BIM coordination", body: "We model equipment, pipework and supports alongside steelwork, electrical services and buried mains. Clash checks cover tie-ins, access to valves and space to remove components for maintenance." },
-      { title: "Pipe stress and support design", body: "We check thermal expansion, support reactions and nozzle loads. For a volatile organic compound (VOC) recovery unit, we combined hydraulic sizing with pipe stress checks and steel detailing." },
-      { title: "Piping isometrics and spool drawings", body: "We extract piping isometric drawings from the model. We agree spool breaks and prepare weld maps showing shop and field joints. We include support tags and material quantities for each spool." },
-    ],
+      {
+        title: "Process design and hydraulics",
+        body: "We develop flow diagrams and P&IDs, size lines and calculate system pressure losses. We select pumps, tanks, vessels, valves and instruments to meet the required operating conditions."
+      },
+      {
+        title: "Plant layout and maintenance access",
+        body: "We route piping between equipment and tie-ins, coordinating supports with structures, ducts and cable trays. Operators and installers can review the installation sequence, valve access and equipment replacement routes in 3D."
+      },
+      {
+        title: "Pipe stress and support design",
+        body: "We assess thermal movement, support reactions and nozzle loads. On an oil and gas project, we used the same piping geometry for the stress model, general arrangements and fabrication isometrics."
+      },
+      {
+        title: "Isometrics and spool drawings",
+        body: "We agree spool lengths and field joints with your fabricator, taking transport and installation limits into account. Our drawings identify welds, fittings, supports and materials for each spool."
+      }
+    ]
   },
   {
     id: "renewable-energy-storage",
     index: "08",
     title: "Renewable energy & storage",
-    image: "/services/renewables.jpg",
-    focus: "object-center",
-    intro:
-      "We compare solar, wind and battery layouts against site access, structural capacity and cable routes so your team can select an arrangement before detailed design.",
-    link: { label: "Explore structural design", href: "#civil-structural-engineering" },
+    image: "/services/renewable-energy-storage.webp",
+    wide: "/services/renewable-energy-storage-wide.webp",
+    intro: "We assess how much generation and storage capacity a site can accommodate. Our layouts account for structural capacity, cable routes and the space crews need to install and maintain equipment.",
+    link: {
+      label: "Explore structural design",
+      href: "#civil-structural-engineering"
+    },
     expertise: [
-      { title: "Solar array layouts", body: "We compare usable area, shading and expected energy yield across layout options. For rooftop systems we check how mounting loads transfer into the existing roof structure." },
-      { title: "Mounting frames and foundations", body: "We review supplier reactions and site conditions for solar and wind equipment. We design support frames and foundations and coordinate anchor positions with the equipment base." },
-      { title: "Battery equipment and access", body: "We position battery units, inverters and transformers around the planned delivery route. We check working space and component removal clearances against supplier requirements." },
-      { title: "Electrical routes and site support", body: "We size cables for the agreed loads and coordinate routes to the grid connection point. Cable schedules and layout drawings support your installation team during construction and commissioning." },
-    ],
+      {
+        title: "Rooftop and ground-mounted solar",
+        body: "We compare array layouts for usable area, shading and expected energy yield. On roofs, we check how panel and mounting loads transfer into the structure and confirm access around existing equipment."
+      },
+      {
+        title: "Support frames and foundations",
+        body: "We review supplier loads and site conditions for solar and wind equipment. We design steel supports and foundations, coordinate anchor positions with equipment bases and prepare connection details."
+      },
+      {
+        title: "Battery storage and inverters",
+        body: "We review delivery routes and supplier clearances for batteries, inverters and transformers. The layout identifies cable entries, equipment supports and space to remove each unit for replacement."
+      },
+      {
+        title: "Electrical design and cable routing",
+        body: "For a high-rise solar project, we calculated equipment loads on the roof and planned cable routes to the connection panel. Our drawings and schedules show cable runs, equipment connections and earthing."
+      }
+    ]
   },
   {
     id: "cfd",
     index: "09",
     title: "Computational fluid dynamics (CFD)",
-    image: "/services/mix.jpg",
-    focus: "object-center",
-    intro:
-      "When one branch receives too little flow or a tank mixes unevenly, we model the cause and compare changes to the layout before you modify the equipment.",
-    link: { label: "Explore mixing and flow", href: "#specialist-engineering" },
+    image: "/services/cfd.webp",
+    wide: "/services/cfd-wide.webp",
+    intro: "We use computational fluid dynamics to investigate poor mixing, flow imbalance and heat transfer. We compare design options under the same operating conditions before you modify equipment or pipework.",
+    link: {
+      label: "Explore mixing and fluid loads",
+      href: "#specialist-engineering"
+    },
     expertise: [
-      { title: "Pipe networks and pressure loss", body: "We calculate the flow split between branches and locate pressure losses at bends, valves and junctions. We compare changes to line sizes and routing under the same operating conditions." },
-      { title: "Mixing and separation", body: "We study impeller position, mixing time and the free surface in agitated vessels. For separators we model how different phases move through the vessel and where flow bypasses the intended path." },
-      { title: "Airflow and heat transfer", body: "We examine air distribution in ventilated spaces and temperature variations in tanks. For electronics cooling, we model how heat moves through solid components and into the surrounding air." },
-      { title: "Checking the simulation", body: "We test how mesh refinement and operating assumptions affect the result. Where measurements are available, we compare them with the model and explain which design changes the results support." },
-    ],
+      {
+        title: "Flow distribution and pressure loss",
+        body: "We calculate branch flows and pressure losses at valves, bends and junctions. The results show how changes to pipe size or connection geometry affect flow at each outlet."
+      },
+      {
+        title: "Mixing, jets and separation",
+        body: "We compare agitators, baffles, jet nozzles and spray nozzles to identify areas of poor circulation. For separators, we track how each phase moves through the vessel and check for bypass flow."
+      },
+      {
+        title: "Airflow and thermal performance",
+        body: "We assess ventilation and temperatures around equipment. In a thermal storage tank, we tracked outlet temperature and the movement of warm and cool layers over time to compare diffuser layouts."
+      },
+      {
+        title: "Design optimisation and verification",
+        body: "We test how mesh density and boundary conditions affect predictions. We compare results with available measurements, refine the design of vessel internals and recheck performance against agreed targets."
+      }
+    ]
   },
   {
     id: "fea",
     index: "10",
     title: "Finite element analysis (FEA)",
-    image: "/services/fea.jpg",
-    focus: "object-center",
-    intro:
-      "We assess whether a frame, vessel or component can carry the proposed loads. Where a detail needs attention, we compare changes to geometry, supports or reinforcement.",
-    link: { label: "Explore specialist applications", href: "#specialist-engineering" },
+    image: "/services/fea.webp",
+    wide: "/services/fea-wide.webp",
+    intro: "We use finite element analysis to assess strength, deflection and stability under operating, lifting and temporary loads. Our reports show which load cases govern and where a change to the design may help.",
+    link: {
+      label: "Explore specialist engineering",
+      href: "#specialist-engineering"
+    },
     expertise: [
-      { title: "Local stresses and deformation", body: "We examine nozzles, saddles, lifting points and steel connections under agreed combinations of pressure, temperature and mechanical loads. We identify which load case governs each critical detail." },
-      { title: "Stability and repeated loads", body: "We assess buckling of shells and slender members. Where cyclic or dynamic loads matter, we review the operating cycle, support conditions and material data before selecting a fatigue or vibration analysis." },
-      { title: "Model checks and acceptance criteria", body: "We check reactions against applied loads and test the sensitivity of results to mesh size and restraints. We compare stresses and deflections with the applicable design criteria and state any limitations." },
-      { title: "Design optimisation", body: "We compare alternatives such as moving a support, changing a plate thickness or adding a stiffener. We show the effect on stress and deflection so the designer can select a practical change for fabrication." },
-    ],
+      {
+        title: "Steel and concrete connections",
+        body: "We model local stresses in steel connections, vessel nozzles and lifting brackets. For reinforced and precast concrete, we assess load transfer at supports, bearing zones and connections."
+      },
+      {
+        title: "Stability during lifting and repair",
+        body: "A tank supported on jacks carries load differently from one resting on its base. During a storage tank repair, we checked shell movement, stress around the jack brackets and buckling between supports."
+      },
+      {
+        title: "Fatigue, vibration and model checks",
+        body: "We review load cycles, material properties and restraints when assessing fatigue or vibration. We check equilibrium and test how mesh size and support assumptions affect stresses and deflections."
+      },
+      {
+        title: "Design changes and reporting",
+        body: "We compare changes such as adding stiffeners or increasing plate thickness. The report records the loads, acceptance criteria and critical locations so your design and fabrication teams can review the proposed details."
+      }
+    ]
   },
-] as const;
-
-export const clientTypes = [
-  { icon: "Building2", title: "EPC contractors", body: "We identify scope gaps and agree package limits with your bid team. We prepare quantities for pricing, then track drawing dates, supplier data and changes that affect cost or schedule." },
-  { icon: "Factory", title: "Plant owners and operators", body: "We survey the existing plant, locate tie-ins and compare upgrade options with your operations team. We check maintenance access and identify work that needs a shutdown." },
-  { icon: "Hammer", title: "Steel and piping fabricators", body: "We detail steel connections, assemblies and pipe spools. We agree transport limits and field joints with your workshop so the drawings show what to fabricate and what to connect on site." },
-  { icon: "Container", title: "Equipment manufacturers and skid suppliers", body: "We lay out equipment, pipework and access platforms on a common frame. We check nozzle loads and give the plant designer the connection locations, anchor layout and foundation loads." },
-  { icon: "DraftingCompass", title: "Consultants, architects and BIM teams", body: "We follow your modelling and drawing standards. We coordinate structure, services and equipment, then take each significant clash back to the responsible designer for a decision." },
-  { icon: "HardHat", title: "Site and commissioning teams", body: "We design temporary supports for the agreed work sequence and answer installation queries. We update drawings from verified site changes and help operators resolve technical issues after handover." },
-] as const;
+  {
+    id: "firefighting-system-design",
+    index: "11",
+    title: "Firefighting system design",
+    image: "/services/firefighting-system-design.webp",
+    wide: "/services/firefighting-system-design-wide.webp",
+    intro: "We design sprinkler layouts for buildings and coordinate firewater networks for industrial sites. Our team links the hydraulic calculations to the 3D model so pump selections, pipe sizes and installation drawings reflect the same design conditions.",
+    link: {
+      label: "Discuss fire protection",
+      href: "mailto:"
+    },
+    expertise: [
+      {
+        title: "Sprinkler design and coordination",
+        body: "We coordinate sprinkler heads and branch lines with ceilings, lights, beams and air ducts. We review obstructions and access with your building services designers and show the agreed changes on the coordinated layouts."
+      },
+      {
+        title: "Firewater mains and pump rooms",
+        body: "We develop pump room arrangements and route above-ground and buried mains to hydrants and fire monitors. We check connections, changes in elevation and access against structural steelwork, concrete and other utilities."
+      },
+      {
+        title: "Hydraulic calculations",
+        body: "For industrial plants and storage terminals, we review the P&IDs and calculate flow rates and pressure losses. We use the results to size firewater mains, assess pump duties and prepare procurement data sheets."
+      },
+      {
+        title: "Installation and fabrication drawings",
+        body: "We check pipe stresses and support locations against the coordinated routing. Plans, sections and fabrication isometrics show connection points, support details and elevation changes for the workshop and installation teams."
+      }
+    ]
+  },
+  {
+    id: "hvac-design-coordination",
+    index: "12",
+    title: "HVAC design & coordination",
+    image: "/services/hvac-design-coordination.webp",
+    wide: "/services/hvac-design-coordination-wide.webp",
+    intro: "We design heating, ventilation and air conditioning systems for industrial plants, data centres and production facilities. Our layouts show where ducts and pipework run and how technicians can service the equipment.",
+    link: {
+      label: "Discuss HVAC requirements",
+      href: "mailto:"
+    },
+    expertise: [
+      {
+        title: "Heating and cooling loads",
+        body: "We use the Hourly Analysis Program (HAP) to calculate heating and cooling loads for each space. We review the results against the proposed equipment capacity and use them to size air handling units and plan air distribution."
+      },
+      {
+        title: "Ventilation and air distribution",
+        body: "We calculate outdoor air requirements for each space and allocate airflow to supply and return outlets. We coordinate diffuser positions with ceilings, lights and sprinklers and record the design airflows in schedules."
+      },
+      {
+        title: "3D modelling and clash detection",
+        body: "We model air handling units, ducts, pipes and supports in Revit. We check the routes against beams, openings and cable trays, then resolve clashes with the other designers and confirm access for servicing."
+      },
+      {
+        title: "HVAC shop drawings",
+        body: "We prepare floor plans and sections showing duct sizes, elevations, diffuser locations and equipment connections. Installers can match each outlet to its design airflow and check where ducts and pipes cross other services."
+      }
+    ]
+  },
+  {
+    id: "mechanical-equipment-skid-design",
+    index: "13",
+    title: "Mechanical equipment & skid design",
+    image: "/services/mechanical-equipment-skid-design.webp",
+    wide: "/services/mechanical-equipment-skid-design-wide.webp",
+    intro: "We develop the mechanical design from equipment and instrument selection through to detailed fabrication drawings. We check the layout against process duty, transport limits and maintenance access."
+  },
+  {
+    id: "specialist-engineering",
+    index: "14",
+    title: "Specialist engineering",
+    image: "/services/specialist-engineering.webp",
+    wide: "/services/specialist-engineering-wide.webp",
+    intro: "When a pipe restraint, nozzle or tank internal changes, we check the effect on connected equipment. We combine pipe stress analysis, composite design and fluid simulation to compare options before fabrication."
+  },
+  {
+    id: "regulatory-submissions-planning",
+    index: "15",
+    title: "Regulatory submissions and planning support",
+    image: "/services/regulatory-submissions-planning.webp",
+    wide: "/services/regulatory-submissions-planning-wide.webp",
+    intro: "We prepare drawings, calculations and technical responses for your appointed professionals to review. The relevant authorities decide each application, and we help your team address their comments.",
+    link: {
+      label: "Discuss your submission",
+      href: "mailto:"
+    },
+    expertise: [
+      {
+        title: "Singapore building and port works",
+        body: "We support your Qualified Person with plans for BCA, SCDF and NEA submissions. Where applicable, we prepare technical drawings for JTC landowner consent and MPA review of marine works."
+      },
+      {
+        title: "Singapore equipment registration",
+        body: "We compile records for lifting equipment load tests and support the Authorised Examiner with technical documents for Ministry of Manpower (MOM) registration of steam boilers and other regulated pressure vessels."
+      },
+      {
+        title: "Planning and building control in Ireland",
+        body: "We prepare drawings for planning applications. Where the Building Control (Amendment) Regulations (BCAR) apply, we advise on technical records for the commencement notice and completion certification."
+      },
+      {
+        title: "Planning and building permits in India",
+        body: "We work with your local architect or engineer to prepare site layouts, building plans and structural details for the relevant state or municipal authority. We revise the documents in response to review comments."
+      }
+    ]
+  }
+];
 
 export const equipment = [
-  { image: "/services/skid.jpg", title: "Skid packages and modular units", body: "We arrange equipment, valves, instruments and access within the transport envelope. We check pipework and steelwork together, then define the tie-ins, lifting points and foundation loads." },
-  { image: "/services/tank.jpg", title: "Storage tanks", body: "We design welded and bolted tanks, including shell and roof layouts, nozzle positions, platforms and stairs. We coordinate the tank connections with the pipe routes and foundation details." },
-  { image: "/services/vessel.jpg", title: "Pressure vessels", body: "We size vessels for the specified duty and review materials, nozzle arrangements and saddle loads against the design code. We prepare calculations, support details and fabrication drawings." },
-  { image: "/services/conveyor.jpg", title: "Material handling systems", body: "We lay out conveyors, chutes and hoppers around transfer points. We model the supporting steelwork and coordinate clearances, access and equipment connections before detailing the assembly." },
-] as const;
+  {
+    image: "/services/equipment-skid.webp",
+    title: "Skid packages",
+    body: "We arrange pumps, instruments and piping on a common frame. We check lifting points and issue frame calculations, foundation loads and fabrication drawings."
+  },
+  {
+    image: "/services/equipment-tank.webp",
+    title: "Storage tanks",
+    body: "We design welded and bolted tanks. Our fabrication drawings detail shell plates, roofs, internals and access platforms, with nozzle positions coordinated against the piping layout."
+  },
+  {
+    image: "/services/equipment-vessel.webp",
+    title: "Pressure vessels",
+    body: "We check the shell, nozzles, saddles and lifting lugs for the agreed duty. We provide calculations, general arrangements and fabrication details for supports and connections."
+  },
+  {
+    image: "/services/equipment-conveyor.webp",
+    title: "Material handling",
+    body: "We size conveyors and select drives and instruments for the required throughput. We detail chutes, silo outlets, support steelwork and access platforms for fabrication."
+  }
+];
 
 export const specialisms = [
   {
-    diagram: "pipe",
-    title: "Pipe flexibility",
+    image: "/services/specialist-pipe.webp",
+    alt: "Pipe stress model of a manifold, its branches and its supports",
+    title: "Pipe stress and flexibility",
     points: [
-      { title: "Can the pipe expand?", body: "We calculate thermal movement along a pipe run and compare expansion loop arrangements. The results guide the location of anchors and guides." },
-      { title: "Loads on equipment", body: "We check nozzle loads against supplier limits and pass support reactions to the structural engineer. If a nozzle load is high, we test a different restraint or pipe route." },
-    ],
+      {
+        title: "Thermal movement",
+        body: "We compare expansion loops, guides and anchor positions to show how the pipe moves from installation to operating temperature."
+      },
+      {
+        title: "Equipment and support loads",
+        body: "We check nozzle loads against supplier limits and give the structural engineer the reactions needed to design each support."
+      }
+    ]
   },
   {
-    diagram: "laminate",
-    title: "Composite design",
+    image: "/services/specialist-composite.webp",
+    alt: "Stress contours around a branch in a stiffened composite duct",
+    title: "Composite equipment design",
     points: [
-      { title: "Which laminate suits the duty?", body: "For fibre-reinforced polymer (FRP) tanks, vessels and pipework, we select resin and reinforcement for the fluid, temperature and loads." },
-      { title: "Details for fabrication", body: "Laminate schedules specify thickness, layer sequence and fibre direction. We also detail glass-reinforced plastic (GRP) walkways, platforms, stairs and gratings." },
-    ],
+      {
+        title: "FRP and GRP equipment",
+        body: "For FRP and GRP tanks, piping and ductwork, we select the resin and reinforcement for the fluid, temperature and loads."
+      },
+      {
+        title: "Laminate and branch details",
+        body: "We check the structural laminate and corrosion barrier separately. Around openings, we detail local reinforcement and layer thicknesses."
+      }
+    ]
   },
   {
-    diagram: "mixing",
-    title: "Mixing and flow",
+    image: "/services/specialist-mixing.webp",
+    alt: "Flow patterns at different levels in a flocculation tank",
+    title: "Mixing and fluid loads",
     points: [
-      { title: "Where does the liquid circulate?", body: "We compare impeller and baffle arrangements to identify poorly mixed zones. For non-Newtonian fluids, we account for how viscosity changes with shear rate." },
-      { title: "Fluid loads on structures", body: "In a one-way fluid-structure interaction study, we transfer CFD pressure results to the structural model to check how the loaded component deforms." },
-    ],
-  },
-] as const;
-
-export const handoverSteps = [
-  { image: "/services/step-checks.jpg", title: "Design and supplier checks", body: "A second engineer checks the design against project codes, specifications and supplier data. We track review comments to closure and flag outstanding information before issue." },
-  { image: "/services/step-fabrication.jpg", title: "Fabrication and site support", body: "We respond to workshop and site queries, assess proposed changes and update the affected drawings. During commissioning, we help your team investigate differences between design and operation." },
-  { image: "/services/step-handover.jpg", title: "Handover and maintenance", body: "We update as-built models, P&IDs and drawings from verified site changes. We compile agreed supplier and maintenance records, then support troubleshooting, repairs and future upgrades." },
-] as const;
+      {
+        title: "Vessel internals",
+        body: "We compare impellers, baffles and diffusers. For a thermal storage tank, we used temperature profiles to select the internal arrangement."
+      },
+      {
+        title: "Fluid loads on structures",
+        body: "We transfer pressures from flow simulations into structural models to check how components deflect and where reinforcement may be needed."
+      }
+    ]
+  }
+];

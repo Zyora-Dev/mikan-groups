@@ -1,17 +1,12 @@
 "use client";
 
-import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight, ChevronDown } from "lucide-react";
+import { QuoteDialog } from "@/components/quote-dialog";
 import { services } from "@/lib/services";
 import { cn } from "@/lib/utils";
 
-const LINKS = [
-  { id: "who-we-work-with", label: "Who we work with" },
-  { id: "equipment", label: "Equipment design" },
-  { id: "specialist-engineering", label: "Specialist engineering" },
-  { id: "handover", label: "Handover" },
-];
+const LINKS = [{ id: "who-we-work-with", label: "Who we work with" }];
 const IDS = ["all-services", ...LINKS.map((l) => l.id), ...services.map((s) => s.id)];
 
 /** The page's own menu. It stays under the site header, so any service is
@@ -70,34 +65,35 @@ export function ServicesNav() {
         <button type="button" onClick={() => setOpen((o) => !o)}
           aria-expanded={open} aria-controls="services-menu"
           className={cn(
-            "flex shrink-0 items-center gap-2.5 px-5 text-[15px] font-bold text-white transition-colors",
+            "flex shrink-0 items-center gap-1.5 px-3 sm:gap-2.5 text-sm sm:text-[15px] font-bold text-white sm:px-5 transition-colors",
             open || inServices ? "bg-brand-green" : "bg-foreground hover:bg-brand-green"
           )}>
           All services
           <ChevronDown className={cn("size-4 transition-transform duration-300", open && "rotate-180")} />
         </button>
 
-        <div className="flex min-w-0 flex-1 items-stretch gap-6 overflow-x-auto pl-6 [scrollbar-width:none] lg:gap-9 lg:pl-9 [&::-webkit-scrollbar]:hidden">
+        <div className="flex min-w-0 flex-1 items-stretch gap-3 overflow-x-auto pl-3 sm:gap-6 sm:pl-6 [scrollbar-width:none] lg:gap-9 lg:pl-9 [&::-webkit-scrollbar]:hidden">
           {LINKS.map((l) => (
             <a key={l.id} href={`#${l.id}`} aria-current={active === l.id || undefined}
               className={cn(
-                "flex shrink-0 items-center border-b-[3px] border-t-[3px] border-t-transparent text-[15px] font-semibold text-foreground transition-colors hover:text-brand-green",
+                "flex shrink-0 items-center border-b-[3px] border-t-[3px] border-t-transparent text-sm sm:text-[15px] font-semibold text-foreground transition-colors hover:text-brand-green",
                 active === l.id ? "border-b-brand-green" : "border-b-transparent"
               )}>
               {l.label}
             </a>
           ))}
-          <Link href="/projects"
-            className="group ml-auto flex shrink-0 items-center gap-2 pr-1 text-[15px] font-semibold text-foreground transition-colors hover:text-brand-green">
-            Projects
-            <ArrowRight className="size-4 text-brand-green transition-transform duration-300 group-hover:translate-x-1" />
-          </Link>
+          <QuoteDialog>
+            <button type="button" className="group ml-auto flex shrink-0 items-center gap-2 sm:pr-1 text-sm sm:text-[15px] font-semibold text-foreground transition-colors hover:text-brand-green">
+              Get a quote
+              <ArrowRight className="hidden size-4 sm:block text-brand-green transition-transform duration-300 group-hover:translate-x-1" />
+            </button>
+          </QuoteDialog>
         </div>
       </div>
 
       <div id="services-menu" hidden={!open}
         className="absolute inset-x-0 top-full max-h-[calc(100dvh-11rem)] overflow-y-auto border-b border-border bg-background shadow-2xl shadow-foreground/15">
-        <ul className="container grid gap-x-12 py-6 md:grid-flow-col md:grid-cols-2 md:grid-rows-5">
+        <ul className="container grid gap-x-12 py-6 md:grid-flow-col md:grid-cols-2 md:grid-rows-8 xl:grid-cols-3 xl:grid-rows-5">
           {services.map((s) => (
             <li key={s.id} className="border-b border-border">
               <a href={`#${s.id}`} aria-current={active === s.id || undefined}

@@ -1,5 +1,5 @@
 import { categories, coverOf, type ProjectImage } from "@/lib/projects";
-import { services } from "@/lib/services";
+import { opening, services } from "@/lib/services";
 
 /** Just what the header's picture menus need. Built on the server and handed
  *  to the header, so the browser never downloads the full project list. */
@@ -16,7 +16,7 @@ export const menus: Menus = {
   "/services": {
     all: "All services",
     items: services.map((s) => ({
-      href: `/services#${s.id}`, title: s.title, note: s.intro, photo: { src: s.image, focus: s.focus },
+      href: `/services#${s.id}`, title: s.title, note: opening(s), photo: { src: s.wide, focus: "object-center" },
     })),
   },
   "/projects": {

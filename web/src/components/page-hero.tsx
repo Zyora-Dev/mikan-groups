@@ -3,13 +3,15 @@ import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 
 export function PageHero({
-  eyebrow, title, intro, image, breadcrumb,
+  eyebrow, title, intro, image, breadcrumb, vivid = false,
 }: {
   eyebrow: string;
   title: React.ReactNode;
   intro?: React.ReactNode;
   image: string;
   breadcrumb: string;
+  /** Shade only the text side, so a model or drawing stays readable. */
+  vivid?: boolean;
 }) {
   return (
     <section className="relative isolate overflow-hidden bg-neutral-950">
@@ -22,8 +24,14 @@ export function PageHero({
         aria-hidden="true"
         className="object-cover"
       />
-      <div className="absolute inset-0 bg-neutral-950/70" />
-      <div className="absolute inset-0 bg-gradient-to-r from-neutral-950/85 via-neutral-950/35 to-transparent" />
+      {vivid ? (
+        <div className="absolute inset-0 bg-neutral-950/85 lg:bg-transparent lg:bg-gradient-to-r lg:from-neutral-950 lg:from-30% lg:via-neutral-950/85 lg:via-50% lg:to-neutral-950/10 lg:to-80%" />
+      ) : (
+        <>
+          <div className="absolute inset-0 bg-neutral-950/70" />
+          <div className="absolute inset-0 bg-gradient-to-r from-neutral-950/85 via-neutral-950/35 to-transparent" />
+        </>
+      )}
       <div className="absolute inset-0 bg-grid opacity-[0.07]" aria-hidden="true" />
 
       <div className="container relative py-20 md:py-28">

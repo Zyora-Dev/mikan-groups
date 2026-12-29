@@ -8,7 +8,7 @@ import {
   Carousel, CarouselContent, CarouselItem, type CarouselApi,
 } from "@/components/ui/carousel";
 import { Button } from "@/components/ui/button";
-import { services } from "@/lib/services";
+import { opening, services } from "@/lib/services";
 import { cn } from "@/lib/utils";
 
 type Service = (typeof services)[number];
@@ -25,15 +25,15 @@ function ServiceCard({ s }: { s: Service }) {
         alt=""
         fill
         sizes="(max-width: 768px) 85vw, (max-width: 1280px) 45vw, 30vw"
-        className={`object-cover ${s.focus} transition-transform duration-[900ms] ease-out group-hover:scale-105`}
+        className={`object-cover object-top transition-transform duration-[900ms] ease-out group-hover:scale-105`}
       />
-      <span className="absolute inset-0 bg-gradient-to-t from-neutral-950 from-10% via-neutral-950/60 via-45% to-transparent to-85%" />
+      <span className="absolute inset-0 bg-gradient-to-t from-neutral-950 from-25% via-neutral-950/85 via-45% to-transparent to-75%" />
       <span className="absolute left-0 top-0 flex size-14 items-center justify-center bg-brand-green text-lg font-bold tabular-nums text-white">
         {s.index}
       </span>
       <span className="absolute inset-x-0 bottom-0 block p-6 text-white md:p-7">
         <span className="block font-display text-2xl font-700 uppercase leading-tight">{s.title}</span>
-        <span className="mt-3 block text-[15px] font-medium leading-[1.6]">{s.intro}</span>
+        <span className="mt-3 block text-[15px] font-medium leading-[1.6]">{opening(s)}</span>
         <span className="mt-5 inline-flex items-center gap-2 text-[15px] font-bold">
           View service
           <ArrowRight className="size-4 text-brand-green transition-transform duration-300 group-hover:translate-x-1" />
