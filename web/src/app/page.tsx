@@ -7,7 +7,6 @@ import { ClientMarquee } from "@/components/client-marquee";
 import { ProcessSteps } from "@/components/process-steps";
 import { ProjectsSection } from "@/components/projects-section";
 import { ServicesGrid } from "@/components/services-grid";
-import { SkidViewer } from "@/components/skid-viewer";
 import { StatsBand } from "@/components/stats-band";
 import { WorldMap } from "@/components/world-map";
 import { certifications, industries } from "@/lib/site";
@@ -22,8 +21,6 @@ export default function Home() {
       <StatsBand />
 
       <ServicesGrid />
-
-      <SkidViewer />
 
       <ProjectsSection />
 

@@ -2,10 +2,10 @@
 
 import Image from "next/image";
 import { useEffect, useRef, useState } from "react";
-import { Building2, Globe2, Layers, Users } from "lucide-react";
+import { Globe2, Layers } from "lucide-react";
 import { stats } from "@/lib/site";
 
-const ICONS = [Users, Layers, Building2, Globe2];
+const ICONS = [Layers, Globe2];
 const DURATION = 1600;
 
 function useCountUp(target: number, start: boolean) {
@@ -120,7 +120,7 @@ export function StatsBand() {
           </p>
         </div>
 
-        <div className="mt-12 grid gap-px bg-white/10 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-12 grid gap-px bg-white/10 sm:grid-cols-2">
           {stats.map((s, i) => (
             <Stat
               key={s.label}
