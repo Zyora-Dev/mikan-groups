@@ -11,7 +11,8 @@ import { Label } from "@/components/ui/label";
 import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
 } from "@/components/ui/select";
-import { ApiError, type EmailSettings as Settings, api } from "@/lib/api";
+import { EmailCompose } from "@/components/email-compose";
+import { ApiError, type EmailLogEntry, type EmailSettings as Settings, api } from "@/lib/api";
 import { formatDateTime } from "@/lib/project-ui";
 import { cn } from "@/lib/utils";
 
@@ -24,6 +25,12 @@ const REGIONS = [
 ];
 
 const EVENTS = [
+  { key: "notify_on_lead", label: "New enquiry or application",
+    hint: "The addresses above are told, with the CV attached" },
+  { key: "lead_autoreply", label: "Thank-you to the visitor",
+    hint: "A short confirmation that the form was received" },
+  { key: "notify_on_access", label: "New portal login or password reset",
+    hint: "The person gets a link to set their own password" },
   { key: "notify_on_submit", label: "Work submitted for review",
     hint: "The client is told when you issue something" },
   { key: "notify_on_verdict", label: "Client approves or requests changes",
@@ -45,8 +52,11 @@ export function EmailSettingsPanel() {
   const [key, setKey] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  const [log, setLog] = useState<EmailLogEntry[]>([]);
+  const loadLog = () => { api.email.log().then(setLog).catch(() => {}); };
 
   useEffect(() => {
+    loadLog();
     api.emailSettings.get()
       .then((row) => { setS(row); setTestTo(row.from_email ?? ""); })
       .catch(() => setError("Could not load the settings."))
@@ -94,6 +104,7 @@ export function EmailSettingsPanel() {
       setError(err instanceof ApiError ? err.message : "Could not send the test.");
     } finally {
       setTesting(false);
+      loadLog();
     }
   }
 
@@ -114,8 +125,8 @@ export function EmailSettingsPanel() {
             Email
           </h1>
           <p className="mt-2.5 text-sm font-medium text-white/55">
-            Notifications are sent through Zoho ZeptoMail. Credentials are
-            stored here, not in the deployment.
+            Everything the website and portal send goes through Zoho ZeptoMail.
+            Credentials are stored here, not in the deployment.
           </p>
         </div>
 
@@ -245,6 +256,42 @@ export function EmailSettingsPanel() {
         </div>
       </form>
 
+      {/* ---- who is told about website forms ---- */}
+      <form
+        onSubmit={(e) => {
+          e.preventDefault();
+          const fd = new FormData(e.currentTarget);
+          void save({
+            enquiry_recipients: String(fd.get("enquiry_recipients") ?? ""),
+            career_recipients: String(fd.get("career_recipients") ?? ""),
+          }, "Recipients saved.");
+        }}
+        className="space-y-5 rounded-xl border border-white/10 bg-neutral-900 p-6">
+        <div className="flex items-center gap-2.5">
+          <Mail className="size-4 text-brand-green" />
+          <h2 className="text-sm font-bold text-white">Who receives website forms</h2>
+        </div>
+        <div className="grid gap-5 sm:grid-cols-2">
+          {([
+            ["enquiry_recipients", "Quotes and contact enquiries", s.enquiry_recipients],
+            ["career_recipients", "Job applications", s.career_recipients],
+          ] as const).map(([id, label, value]) => (
+            <div key={id} className="space-y-2">
+              <Label htmlFor={id} className="text-xs font-bold uppercase tracking-wide text-white/70">{label}</Label>
+              <Input id={id} name={id} defaultValue={value} required
+                className="h-11 rounded-lg border-white/15 bg-neutral-950 text-sm font-medium text-white" />
+            </div>
+          ))}
+        </div>
+        <div className="flex flex-wrap items-center gap-4 border-t border-white/[0.07] pt-5">
+          <Button type="submit" disabled={busy}
+            className="h-11 rounded-lg bg-brand-green px-6 font-semibold text-white hover:bg-brand-green/90">
+            Save recipients
+          </Button>
+          <p className="text-xs font-medium text-white/50">Separate several addresses with commas.</p>
+        </div>
+      </form>
+
       {/* ---- test ---- */}
       <div className="rounded-xl border border-white/10 bg-neutral-900 p-6">
         <div className="flex items-center gap-2.5">
@@ -321,8 +368,43 @@ export function EmailSettingsPanel() {
         </ul>
         <p className="border-t border-white/[0.07] px-6 py-3 text-xs font-medium text-white/40">
           In-app notifications are always created. These switches only
-          control email.
+          control email. Forgotten-password links always send while email is on.
         </p>
+      </div>
+
+      {/* ---- write an email ---- */}
+      <div className="rounded-xl border border-white/10 bg-neutral-900 p-6">
+        <div className="flex items-center gap-2.5">
+          <Send className="size-4 text-brand-green" />
+          <h2 className="text-sm font-bold text-white">Write an email</h2>
+        </div>
+        <EmailCompose disabled={!s.enabled} onDone={loadLog}
+          send={(to, subject, message) => api.email.send(to, subject, message)} />
+      </div>
+
+      {/* ---- log ---- */}
+      <div className="overflow-hidden rounded-xl border border-white/10 bg-neutral-900">
+        <h2 className="px-6 py-4 text-sm font-bold text-white">Recent emails</h2>
+        {log.length === 0 ? (
+          <p className="border-t border-white/[0.07] px-6 py-8 text-sm font-medium text-white/50">Nothing has been sent yet.</p>
+        ) : (
+          <ul className="max-h-[28rem] divide-y divide-white/[0.07] overflow-y-auto border-t border-white/[0.07]">
+            {log.map((m) => (
+              <li key={m.id} className="flex items-start gap-3.5 px-6 py-3.5">
+                {m.ok ? <CheckCircle2 className="mt-0.5 size-4 shrink-0 text-brand-green" />
+                      : <AlertCircle className="mt-0.5 size-4 shrink-0 text-brand-ember" />}
+                <div className="min-w-0 flex-1">
+                  <p className="break-words text-sm font-bold text-white">{m.subject}</p>
+                  <p className="mt-0.5 break-words text-xs font-medium text-white/55">
+                    To {m.to_email}{m.sent_by && `, by ${m.sent_by}`}
+                  </p>
+                  {m.error && <p className="mt-1 break-words text-xs font-semibold text-brand-ember">{m.error}</p>}
+                </div>
+                <span className="shrink-0 text-xs font-medium text-white/45">{formatDateTime(m.created_at)}</span>
+              </li>
+            ))}
+          </ul>
+        )}
       </div>
     </div>
   );

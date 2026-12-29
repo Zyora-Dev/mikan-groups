@@ -51,6 +51,15 @@ def save(org_id: UUID, task_id: UUID, filename: str, data: bytes) -> str:
     return str(target.relative_to(STORAGE_ROOT))
 
 
+def save_cv(lead_id: UUID, filename: str, data: bytes) -> str:
+    """A job applicant's CV, kept apart from every client's files."""
+    folder = STORAGE_ROOT / "applications" / str(lead_id)
+    folder.mkdir(parents=True, exist_ok=True)
+    target = folder / safe_name(filename)
+    target.write_bytes(data)
+    return str(target.relative_to(STORAGE_ROOT))
+
+
 def resolve(stored_path: str) -> Path | None:
     """Absolute path for a stored file, or None if it escapes the root."""
     candidate = (STORAGE_ROOT / stored_path).resolve()

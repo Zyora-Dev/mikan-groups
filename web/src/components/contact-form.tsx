@@ -3,14 +3,15 @@
 import { Suspense, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
+import { FormTrap } from "@/components/form-trap";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { site } from "@/lib/site";
+import { ApiError, submitLead } from "@/lib/api";
 
 type Status = "idle" | "sending" | "sent";
-type Errors = Partial<Record<"name" | "email" | "message", string>>;
+type Errors = Partial<Record<"name" | "email" | "message" | "form", string>>;
 
 /** Arriving from a project page fills in the service and project. */
 export function ContactForm() {
@@ -31,7 +32,7 @@ function EnquiryForm({ service = "", project = "" }: { service?: string; project
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Errors>({});
 
-  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const fd = new FormData(e.currentTarget);
     const name = String(fd.get("name") ?? "").trim();
@@ -47,25 +48,14 @@ function EnquiryForm({ service = "", project = "" }: { service?: string; project
     setErrors(next);
     if (Object.keys(next).length) return;
 
-    // No backend yet — hand off to the user's mail client.
     setStatus("sending");
-    const subject = `${fd.get("project") ? `Enquiry: ${fd.get("project")}` : "Enquiry"} — ${fd.get("company") || name}`;
-    const body = [
-      `Name: ${name}`,
-      `Company: ${fd.get("company") || "—"}`,
-      `Email: ${email}`,
-      `Phone: ${fd.get("phone") || "—"}`,
-      `Service: ${fd.get("service") || "—"}`,
-      `Project reference: ${fd.get("project") || "—"}`,
-      "",
-      message,
-    ].join("\n");
-
-    window.setTimeout(() => {
-      window.location.href =
-        `mailto:${site.salesEmail}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    try {
+      await submitLead("contact", fd);
       setStatus("sent");
-    }, 450);
+    } catch (e) {
+      setErrors({ form: e instanceof ApiError ? e.message : "We couldn't send this. Please try again." });
+      setStatus("idle");
+    }
   }
 
   if (status === "sent") {
@@ -73,13 +63,9 @@ function EnquiryForm({ service = "", project = "" }: { service?: string; project
       <div className="flex flex-col items-start gap-5 border border-brand-green/30 bg-brand-green/5 p-9">
         <CheckCircle2 className="size-10 text-brand-green" />
         <div>
-          <h3 className="font-display text-2xl font-700 uppercase">Your email is ready</h3>
-          <p className="mt-3 text-lg leading-relaxed text-foreground/85">
-            We&apos;ve opened a pre-filled message in your mail app. If nothing
-            happened, write to us directly at{" "}
-            <a href={`mailto:${site.salesEmail}`} className="font-semibold text-brand-green underline underline-offset-4">
-              {site.salesEmail}
-            </a>.
+          <h3 className="font-display text-2xl font-700 uppercase">Thank you, we received it</h3>
+          <p className="mt-3 text-base font-medium leading-relaxed text-foreground">
+            Our engineers will review your enquiry and reply to you by email.
           </p>
         </div>
         <Button
@@ -95,6 +81,7 @@ function EnquiryForm({ service = "", project = "" }: { service?: string; project
 
   return (
     <form onSubmit={onSubmit} noValidate className="space-y-6">
+      <FormTrap />
       <div className="grid gap-6 sm:grid-cols-2">
         <Field id="name" label="Name" required error={errors.name}>
           <Input id="name" name="name"
@@ -134,6 +121,8 @@ function EnquiryForm({ service = "", project = "" }: { service?: string; project
         />
       </Field>
 
+      {errors.form && <p role="alert" className="text-sm font-semibold text-destructive">{errors.form}</p>}
+
       <div className="flex flex-wrap items-center gap-5 pt-2">
         <Button
           type="submit"
@@ -141,7 +130,7 @@ function EnquiryForm({ service = "", project = "" }: { service?: string; project
           className="group h-14 rounded-none bg-brand-green px-8 text-base font-semibold text-white hover:bg-brand-green/90 disabled:opacity-70"
         >
           {status === "sending" ? (
-            <>Preparing <Loader2 className="ml-3 size-4 animate-spin" /></>
+            <>Sending <Loader2 className="ml-3 size-4 animate-spin" /></>
           ) : (
             <>Send enquiry <ArrowRight className="ml-3 size-4 transition-transform duration-300 group-hover:translate-x-1" /></>
           )}

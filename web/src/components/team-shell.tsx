@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import {
-  Building2, FolderKanban, History, LayoutDashboard, Mail, Menu, Users, X,
+  Building2, FolderKanban, History, Inbox, LayoutDashboard, Mail, Menu, Users, X,
 } from "lucide-react";
 import { AccountMenu } from "@/components/account-menu";
 import { NotificationBell } from "@/components/notification-bell";
@@ -13,9 +13,10 @@ import { type Session, api } from "@/lib/api";
 import { cn } from "@/lib/utils";
 
 const MAIN = [
-  { href: "/internal/erp/team", label: "Dashboard", Icon: LayoutDashboard },
-  { href: "/internal/erp/team/clients", label: "Clients", Icon: Building2 },
-  { href: "/internal/erp/team/projects", label: "Projects", Icon: FolderKanban },
+  { href: "/internal/erp/team", label: "Dashboard", Icon: LayoutDashboard, adminOnly: false },
+  { href: "/internal/erp/team/leads", label: "Leads", Icon: Inbox, adminOnly: true },
+  { href: "/internal/erp/team/clients", label: "Clients", Icon: Building2, adminOnly: false },
+  { href: "/internal/erp/team/projects", label: "Projects", Icon: FolderKanban, adminOnly: false },
 ];
 
 const MANAGE = [
@@ -75,7 +76,8 @@ export function TeamShell({ children }: { children: React.ReactNode }) {
   if (!session) return null;
 
   const isAdmin = session.user.role === "admin";
-  const visible = MANAGE.filter((n) => !n.adminOnly || isAdmin);
+  const allowed = (n: { adminOnly: boolean }) => !n.adminOnly || isAdmin;
+  const visible = MANAGE.filter(allowed);
 
   const nav = (
     <nav className="flex h-full flex-col" aria-label="Internal">
@@ -89,7 +91,7 @@ export function TeamShell({ children }: { children: React.ReactNode }) {
         </span>
       </Link>
 
-      <Section label="Main" items={MAIN} pathname={pathname} />
+      <Section label="Main" items={MAIN.filter(allowed)} pathname={pathname} />
       {visible.length > 0 && (
         <Section label="Management" items={visible} pathname={pathname} />
       )}

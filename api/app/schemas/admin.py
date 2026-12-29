@@ -1,7 +1,7 @@
 from datetime import datetime
 from uuid import UUID
 
-from pydantic import BaseModel, ConfigDict, EmailStr, Field
+from pydantic import BaseModel, ConfigDict, EmailStr, Field, TypeAdapter, field_validator
 
 from app.models.audit import AuditAction
 
@@ -22,6 +22,11 @@ class EmailSettingsOut(BaseModel):
     notify_on_comment: bool
     notify_on_assignment: bool
     notify_on_task_created: bool
+    enquiry_recipients: str
+    career_recipients: str
+    notify_on_lead: bool
+    lead_autoreply: bool
+    notify_on_access: bool
     last_tested_at: datetime | None
     last_test_ok: bool | None
     last_error: str | None
@@ -40,6 +45,23 @@ class EmailSettingsUpdate(BaseModel):
     notify_on_comment: bool | None = None
     notify_on_assignment: bool | None = None
     notify_on_task_created: bool | None = None
+    enquiry_recipients: str | None = Field(default=None, max_length=500)
+    career_recipients: str | None = Field(default=None, max_length=500)
+    notify_on_lead: bool | None = None
+    lead_autoreply: bool | None = None
+    notify_on_access: bool | None = None
+
+    @field_validator("enquiry_recipients", "career_recipients")
+    @classmethod
+    def _addresses(cls, value: str | None) -> str | None:
+        """Every address must be real, or alerts quietly go nowhere."""
+        if value is None:
+            return None
+        check = TypeAdapter(EmailStr)
+        parts = [p.strip() for p in value.split(",") if p.strip()]
+        if not parts:
+            raise ValueError("Enter at least one address")
+        return ", ".join(str(check.validate_python(p)) for p in parts)
 
 
 class EmailTest(BaseModel):

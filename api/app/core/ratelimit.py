@@ -43,6 +43,15 @@ def client_ip(request: Request) -> str:
     return request.client.host if request.client else "unknown"
 
 
+def last_hop_ip(request: Request) -> str:
+    """The address our own proxy saw. Unlike `client_ip`, a caller cannot
+    choose it by sending the header themselves, so it suits open routes."""
+    forwarded = request.headers.get("x-forwarded-for")
+    if forwarded:
+        return forwarded.split(",")[-1].strip()
+    return request.client.host if request.client else "unknown"
+
+
 def _sweep(now: float, window: int) -> None:
     for key, (started, _) in list(_HITS.items()):
         if now - started > window:

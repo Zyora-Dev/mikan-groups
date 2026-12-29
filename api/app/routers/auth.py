@@ -1,4 +1,3 @@
-import hashlib
 import secrets
 from datetime import datetime, timedelta, timezone
 from typing import Annotated
@@ -35,6 +34,7 @@ from app.schemas.auth import (
 )
 from app.services import audit as audit_service
 from app.services import email as email_service
+from app.services.access import hash_token as _hash_token
 
 router = APIRouter(prefix="/auth", tags=["auth"])
 settings = get_settings()
@@ -248,10 +248,6 @@ RESET_SENT = {
 }
 
 
-def _hash_token(raw: str) -> str:
-    return hashlib.sha256(raw.encode()).hexdigest()
-
-
 @router.post("/forgot-password")
 def forgot_password(
     body: ForgotPasswordRequest,
@@ -305,8 +301,8 @@ def forgot_password(
     link = f"{settings.web_base_url}{path}?token={raw}"
 
     config = email_service.get_settings_row(session)
-    email_service.send(
-        config,
+    email_service.deliver(
+        session, config, kind="password",
         to_email=user.email,
         to_name=user.full_name,
         subject="Reset your Mikan password",

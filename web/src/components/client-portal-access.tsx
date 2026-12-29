@@ -262,8 +262,9 @@ export function ClientPortalAccess({
               Grant portal access
             </DialogTitle>
             <DialogDescription className="text-sm font-medium text-white/65">
-              Send them the email and password below. They will be asked to
-              change it when they first sign in.
+              If email is switched on, they get a link to set their own
+              password. If not, send them the email and password below. They
+              will be asked to change it when they first sign in.
             </DialogDescription>
           </DialogHeader>
 

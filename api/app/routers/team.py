@@ -8,7 +8,7 @@ from datetime import date, datetime, timezone
 from typing import Annotated
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, status
 from sqlmodel import Session, func, select
 
 from app.core.db import get_session
@@ -27,6 +27,8 @@ from app.schemas.user import (
     UserCreate,
     UserUpdate,
 )
+from app.services.access import send_access_link
+
 
 router = APIRouter(prefix="/team/members", tags=["team"])
 
@@ -101,6 +103,7 @@ def create_member(
     body: UserCreate,
     admin: AdminUser,
     session: Annotated[Session, Depends(get_session)],
+    background: BackgroundTasks,
 ) -> User:
     email = body.email.lower()
 
@@ -123,6 +126,7 @@ def create_member(
     session.add(member)
     session.commit()
     session.refresh(member)
+    background.add_task(send_access_link, member.id, new_account=True)
     return member
 
 
@@ -172,6 +176,7 @@ def reset_password(
     body: PasswordReset,
     admin: AdminUser,
     session: Annotated[Session, Depends(get_session)],
+    background: BackgroundTasks,
 ) -> None:
     member = _get_member(session, admin, member_id)
     member.hashed_password = hash_password(body.new_password)
@@ -181,6 +186,7 @@ def reset_password(
     member.updated_at = datetime.now(timezone.utc)
     session.add(member)
     session.commit()
+    background.add_task(send_access_link, member.id, new_account=False)
 
 
 @router.post("/{member_id}/unlock", status_code=status.HTTP_204_NO_CONTENT)

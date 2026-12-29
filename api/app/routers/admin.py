@@ -96,11 +96,14 @@ def test_email(
             "Add a token and sender address first",
         )
 
-    result = email_service.send(
+    result = email_service.deliver(
+        session,
         # Test regardless of the on/off switch, so it can be proven first.
         row.model_copy(update={"enabled": True}),
+        kind="test",
         to_email=body.to_email,
         to_name="Mikan test",
+        sent_by=admin.full_name,
         subject="Mikan portal — test message",
         html=email_service.render(
             "Email is working",

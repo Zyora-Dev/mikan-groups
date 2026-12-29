@@ -9,7 +9,7 @@ from datetime import date, datetime, timezone
 from typing import Annotated
 from uuid import UUID
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Query, status
 from sqlmodel import Session, func, select
 
 from app.core.db import get_session
@@ -29,6 +29,8 @@ from app.schemas.client_user import (
     ClientUserOut,
     ClientUserUpdate,
 )
+from app.services.access import send_access_link
+
 
 router = APIRouter(prefix="/clients", tags=["clients"])
 
@@ -231,6 +233,7 @@ def create_client_user(
     body: ClientUserCreate,
     admin: AdminUser,
     session: Annotated[Session, Depends(get_session)],
+    background: BackgroundTasks,
 ) -> User:
     org = _get_client(session, client_id)
     email = body.email.lower()
@@ -261,6 +264,7 @@ def create_client_user(
 
     session.commit()
     session.refresh(member)
+    background.add_task(send_access_link, member.id, new_account=True)
     return member
 
 
@@ -292,6 +296,7 @@ def reset_client_user_password(
     body: PasswordReset,
     admin: AdminUser,
     session: Annotated[Session, Depends(get_session)],
+    background: BackgroundTasks,
 ) -> None:
     member = _get_client_user(session, client_id, user_id)
     member.hashed_password = hash_password(body.new_password)
@@ -301,6 +306,7 @@ def reset_client_user_password(
     member.updated_at = datetime.now(timezone.utc)
     session.add(member)
     session.commit()
+    background.add_task(send_access_link, member.id, new_account=False)
 
 
 @router.delete(

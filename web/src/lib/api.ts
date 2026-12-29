@@ -489,10 +489,103 @@ export interface EmailSettings {
   notify_on_comment: boolean;
   notify_on_assignment: boolean;
   notify_on_task_created: boolean;
+  enquiry_recipients: string;
+  career_recipients: string;
+  notify_on_lead: boolean;
+  lead_autoreply: boolean;
+  notify_on_access: boolean;
   last_tested_at: string | null;
   last_test_ok: boolean | null;
   last_error: string | null;
   updated_at: string;
+}
+
+// --------------------------------------------------------- website leads
+
+export type LeadKind = "quote" | "contact" | "career";
+
+export interface LeadSummary {
+  id: string;
+  kind: LeadKind;
+  status: string;
+  name: string;
+  email: string;
+  phone: string | null;
+  company: string | null;
+  service: string | null;
+  project_ref: string | null;
+  role: string | null;
+  assigned_to_id: string | null;
+  alerted_at: string | null;
+  alert_error: string | null;
+  created_at: string;
+}
+
+export interface LeadList {
+  items: LeadSummary[];
+  total: number;
+  counts: Record<string, number>;
+  new_enquiries: number;
+  new_applications: number;
+}
+
+export interface LeadDetail extends LeadSummary {
+  message: string | null;
+  experience: string | null;
+  notice_period: string | null;
+  cv_filename: string | null;
+  cv_size: number | null;
+  page: string | null;
+  notes: {
+    id: string; kind: "note" | "status" | "email";
+    body: string; author_name: string; created_at: string;
+  }[];
+}
+
+export interface LeadFilter {
+  careers: boolean;
+  status?: string;
+  search?: string;
+  offset?: number;
+}
+
+export interface EmailLogEntry {
+  id: string;
+  kind: string;
+  to_email: string;
+  subject: string;
+  body: string | null;
+  ok: boolean;
+  error: string | null;
+  sent_by: string | null;
+  created_at: string;
+}
+
+const leadQuery = (f: LeadFilter) => {
+  const q = new URLSearchParams({ careers: String(f.careers) });
+  if (f.status) q.set("status", f.status);
+  if (f.search?.trim()) q.set("search", f.search.trim());
+  if (f.offset) q.set("offset", String(f.offset));
+  return q.toString();
+};
+
+/** Send a website form. Open to visitors, so no session is involved.
+ *  Throws an ApiError whose message can be shown as it is. */
+export async function submitLead(kind: LeadKind, form: FormData): Promise<void> {
+  form.set("kind", kind);
+  form.set("page", window.location.pathname);
+  let res: Response;
+  try {
+    res = await fetch(`${API_BASE}/public/leads`, { method: "POST", body: form });
+  } catch {
+    throw new ApiError("We couldn't send this. Please check your connection and try again.", 0);
+  }
+  if (res.ok) return;
+  const detail = await res.json().then((b) => b.detail).catch(() => null);
+  throw new ApiError(
+    typeof detail === "string" ? detail : "We couldn't send this. Please try again.",
+    res.status,
+  );
 }
 
 export interface AppNotification {
@@ -612,6 +705,27 @@ export const api = {
     if (params?.limit) q.set("limit", String(params.limit));
     const qs = q.toString();
     return request<AuditEntry[]>(`/audit${qs ? `?${qs}` : ""}`);
+  },
+
+  leads: {
+    list: (f: LeadFilter) => request<LeadList>(`/leads?${leadQuery(f)}`),
+    get: (id: string) => request<LeadDetail>(`/leads/${id}`),
+    update: (id: string, body: { status?: string; assigned_to_id?: string | null }) =>
+      request<LeadDetail>(`/leads/${id}`, { method: "PATCH", body: JSON.stringify(body) }),
+    note: (id: string, body: string) =>
+      request<LeadDetail>(`/leads/${id}/notes`, { method: "POST", body: JSON.stringify({ body }) }),
+    reply: (id: string, subject: string, message: string) =>
+      request<LeadDetail>(`/leads/${id}/reply`, { method: "POST", body: JSON.stringify({ subject, message }) }),
+    remove: (id: string) => request<void>(`/leads/${id}`, { method: "DELETE" }),
+    /** Plain links: the browser sends the session cookie with them. */
+    cvUrl: (id: string) => `${API_BASE}/leads/${id}/cv`,
+    exportUrl: (f: LeadFilter) => `${API_BASE}/leads/export?${leadQuery(f)}`,
+  },
+
+  email: {
+    send: (to_email: string, subject: string, message: string) =>
+      request<void>("/email/send", { method: "POST", body: JSON.stringify({ to_email, subject, message }) }),
+    log: () => request<EmailLogEntry[]>("/email/log"),
   },
 
   emailSettings: {

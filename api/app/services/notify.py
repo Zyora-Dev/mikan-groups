@@ -107,8 +107,8 @@ def dispatch(
         )
 
         if config and config.enabled and person.email:
-            result = email_service.send(
-                config,
+            result = email_service.deliver(
+                session, config, kind="portal",
                 to_email=person.email,
                 to_name=person.full_name,
                 subject=title,

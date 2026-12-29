@@ -39,6 +39,15 @@ class EmailSettings(SQLModel, table=True):
     notify_on_assignment: bool = Field(default=True)
     notify_on_task_created: bool = Field(default=False)
 
+    # Website forms. Several addresses are separated by commas.
+    enquiry_recipients: str = Field(
+        default="sales@mikan-groups.com, eugine@mikan-groups.com", max_length=500
+    )
+    career_recipients: str = Field(default="hrd@mikan-groups.com", max_length=500)
+    notify_on_lead: bool = Field(default=True)
+    lead_autoreply: bool = Field(default=True)
+    notify_on_access: bool = Field(default=True)
+
     last_tested_at: datetime | None = Field(default=None)
     last_test_ok: bool | None = Field(default=None)
     last_error: str | None = Field(default=None, max_length=500)

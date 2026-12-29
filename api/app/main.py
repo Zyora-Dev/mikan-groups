@@ -11,6 +11,7 @@ from app.routers import (
     auth,
     clients,
     dashboard,
+    leads,
     portal,
     projects,
     team,
@@ -54,6 +55,7 @@ app.include_router(projects.router, prefix="/api/v1")
 app.include_router(dashboard.router, prefix="/api/v1")
 app.include_router(admin.router, prefix="/api/v1")
 app.include_router(portal.router, prefix="/api/v1")
+app.include_router(leads.router, prefix="/api/v1")
 
 
 @app.get("/health", tags=["meta"])

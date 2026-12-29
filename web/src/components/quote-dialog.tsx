@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
+import { FormTrap } from "@/components/form-trap";
 import { Button } from "@/components/ui/button";
 import {
   Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger,
@@ -9,6 +10,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
+import { ApiError, submitLead } from "@/lib/api";
 import { site } from "@/lib/site";
 
 const FIELD = "h-12 rounded-none border-foreground/40 text-base font-medium";
@@ -25,33 +27,24 @@ export function QuoteDialog({ children }: { children: React.ReactNode }) {
     setErr(null);
   }
 
-  function submit(e: React.FormEvent<HTMLFormElement>) {
+  async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const fd = new FormData(e.currentTarget);
     const get = (k: string) => String(fd.get(k) ?? "").trim();
-    const name = get("name"), email = get("email");
-    if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    if (!get("name") || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(get("email"))) {
       setErr("Please add your name and a valid email address.");
       return;
     }
     setErr(null);
     setSending(true);
-    const body = [
-      `Company name: ${get("company") || "—"}`,
-      `Name: ${name}`,
-      `Mobile number: ${get("phone") || "—"}`,
-      `Email address: ${email}`,
-      "",
-      "Requirements:",
-      get("requirements") || "—",
-    ].join("\n");
-    // Handed to the visitor's own mail app, as before.
-    window.setTimeout(() => {
-      window.location.href =
-        `mailto:${site.salesEmail}?subject=${encodeURIComponent(`Quote request — ${name}`)}&body=${encodeURIComponent(body)}`;
-      setSending(false);
+    try {
+      await submitLead("quote", fd);
       setDone(true);
-    }, 500);
+    } catch (e) {
+      setErr(e instanceof ApiError ? e.message : "We couldn't send this. Please try again.");
+    } finally {
+      setSending(false);
+    }
   }
 
   return (
@@ -62,9 +55,9 @@ export function QuoteDialog({ children }: { children: React.ReactNode }) {
         {done ? (
           <div className="flex flex-col items-center gap-5 py-6 text-center">
             <CheckCircle2 className="size-14 animate-pop text-brand-green" />
-            <DialogTitle className="text-2xl font-bold leading-tight tracking-normal">Your request is ready</DialogTitle>
+            <DialogTitle className="text-2xl font-bold leading-tight tracking-normal">Thank you, we received it</DialogTitle>
             <DialogDescription className="max-w-md text-base font-medium leading-relaxed text-foreground">
-              We&apos;ve opened a pre-filled email to <span className="font-bold">{site.salesEmail}</span>. Please send it from your mail app.
+              Our engineers will review your enquiry and reply to you by email.
             </DialogDescription>
             <Button className="mt-2 h-12 rounded-none bg-brand-green px-8 font-semibold text-white hover:bg-brand-green/90" onClick={() => setOpen(false)}>
               Close
@@ -77,6 +70,7 @@ export function QuoteDialog({ children }: { children: React.ReactNode }) {
             <DialogDescription className="sr-only">Send Mikan an enquiry</DialogDescription>
 
             <form onSubmit={submit} noValidate className="mt-6 grid gap-5 sm:grid-cols-2">
+              <FormTrap />
               <Row id="quote-company" label="Company name">
                 <Input id="quote-company" name="company" autoComplete="organization" className={FIELD} />
               </Row>
@@ -91,7 +85,7 @@ export function QuoteDialog({ children }: { children: React.ReactNode }) {
               </Row>
               <div className="sm:col-span-2">
                 <Row id="quote-requirements" label="Your requirements">
-                  <Textarea id="quote-requirements" name="requirements" rows={4} placeholder="Briefly tell us what you need."
+                  <Textarea id="quote-requirements" name="message" rows={4} placeholder="Briefly tell us what you need."
                     className="resize-none rounded-none border-foreground/40 text-base font-medium" />
                 </Row>
               </div>
