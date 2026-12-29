@@ -54,8 +54,8 @@ export function Hero() {
               {slide.kicker}
             </span>
             <span className="hidden h-3 w-px bg-white/25 sm:block" />
-            <span className="flex items-center gap-2.5 text-sm font-bold uppercase tracking-[0.14em] text-white/80">
-              {["India", "Singapore", "Ireland"].map((c, i) => (
+            <span className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm font-bold uppercase tracking-[0.14em] text-white/80">
+              {["Ireland", "Singapore", "UAE", "India"].map((c, i) => (
                 <span key={c} className="flex items-center gap-2.5">
                   {i > 0 && <span className="size-1 rounded-full bg-brand-green/70" />}
                   {c}
@@ -104,8 +104,8 @@ export function Hero() {
       <div className="absolute inset-x-0 bottom-0 z-10 border-t border-white/10 bg-neutral-950/45 backdrop-blur-sm">
         <div className="container flex flex-wrap items-center justify-between gap-x-10 gap-y-3 py-4">
           <div className="flex flex-wrap items-center gap-x-8 gap-y-2">
-            {["ISO 9001", "ISO 14001"].map((t) => (
-              <span key={t} className="text-sm font-bold uppercase tracking-wide text-white/75">{t}</span>
+            {["ISO 9001", "ISO 14001", "bizSAFE Level 4"].map((t) => (
+              <span key={t} className="text-sm font-bold tracking-wide text-white/75">{t}</span>
             ))}
           </div>
 

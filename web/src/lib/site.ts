@@ -78,6 +78,7 @@ export const process = [
 export const certifications = [
   { code: "ISO 9001", name: "Quality Management", image: "/mikan/certificates/iso9001.jpeg" },
   { code: "ISO 14001", name: "Environmental Management", image: "/mikan/certificates/iso14001.jpeg" },
+  { code: "bizSAFE Level 4", name: "Workplace Safety & Health, Singapore", image: "/certificates/bizsafe-level-4.png" },
 ] as const;
 
 /** The certificates themselves, for /certificates. Every field is
@@ -101,19 +102,19 @@ export const certificates = [
     verify: { label: "Check it on UKAS CertCheck", href: "https://certcheck.ukas.com/" },
   },
   {
-    id: "bizsafe-level-3",
-    title: "bizSAFE Level 3",
+    id: "bizsafe-level-4",
+    title: "bizSAFE Level 4",
     subject: "Workplace safety and health, Singapore",
     summary:
       "Awarded to our Singapore company by the Workplace Safety and Health Council.",
-    image: "/certificates/bizsafe-level-3.png",
-    width: 1413, height: 2000,
+    image: "/certificates/bizsafe-level-4.png",
+    width: 1413, height: 1999,
     facts: [
       { label: "Issued by", value: "Workplace Safety and Health Council" },
       { label: "Held by", value: "Mikan Engineering & Construction Pte. Ltd., Singapore" },
       { label: "Certificate no.", value: "E46327" },
-      { label: "Issued", value: "1 November 2024" },
-      { label: "Valid until", value: "31 October 2027" },
+      { label: "Issued", value: "31 July 2025" },
+      { label: "Valid until", value: "30 July 2028" },
     ],
     verify: null,
   },

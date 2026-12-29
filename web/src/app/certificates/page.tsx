@@ -5,7 +5,7 @@ import { PageHero } from "@/components/page-hero";
 export const metadata: Metadata = {
   title: "Certificates",
   description:
-    "Mikan Engineering's certificates: ISO 9001 and ISO 14001 from Bureau Veritas, bizSAFE Level 3 in Singapore, the WASH workplace assessment in India, and Engineers Ireland Corporate Partner membership.",
+    "Mikan Engineering's certificates: ISO 9001 and ISO 14001 from Bureau Veritas, bizSAFE Level 4 in Singapore, the WASH workplace assessment in India, and Engineers Ireland Corporate Partner membership.",
 };
 
 export default function CertificatesPage() {

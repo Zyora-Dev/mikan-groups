@@ -81,7 +81,7 @@ export default function Home() {
                     <Image src={c.image} alt="" fill sizes="64px" className="object-contain" />
                   </div>
                   <div>
-                    <p className="font-display text-lg font-600 uppercase">{c.code}</p>
+                    <p className="font-display text-lg font-600">{c.code}</p>
                     <p className="text-xs text-muted-foreground">{c.name}</p>
                   </div>
                 </div>
