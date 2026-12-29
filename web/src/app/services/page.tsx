@@ -18,7 +18,7 @@ import { seo } from "@/lib/seo";
 export const metadata = seo({
   title: "Structural, Piping, BIM, FEA & CFD Services",
   description:
-    "16 engineering services: structural design, steel detailing, BIM, piping and pipe stress, skids, FEA, CFD, HVAC, fire protection, temporary works and supply.",
+    "17 engineering services: structural design, steel detailing, BIM, piping and pipe stress, skids, FEA, CFD, HVAC, fire protection, lifting and temporary works.",
   path: "/services", image: "services",
 });
 
@@ -169,7 +169,7 @@ export default function ServicesPage() {
         </div>
       </section>
 
-      {/* ================= 15 and 16 ================= */}
+      {/* ================= 15 to 17 ================= */}
       <div className="container space-y-16 py-16 md:space-y-24 md:py-24">
         {afterSpecialist.map((s, i) => <ServiceArticle key={s.id} s={s} flip={i % 2 === 1} />)}
       </div>
@@ -207,12 +207,14 @@ function ServiceArticle({ s, flip = false }: { s: Service; flip?: boolean }) {
           <div className="flex flex-col border border-border bg-background p-7 md:p-10 lg:col-span-7 lg:p-12">
             <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b-2 border-foreground pb-5">
               <h3 className="font-display text-2xl font-700 uppercase leading-none text-foreground">Our expertise</h3>
-              {s.link && (
+              {s.link ? (
                 <a href={s.link.href === "mailto:" ? mail(s.title) : s.link.href}
                   className="group inline-flex items-center gap-2 text-[15px] font-bold text-brand-green underline-offset-4 hover:underline">
                   {s.link.label}
                   <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
                 </a>
+              ) : (
+                <Work s={s} className="text-brand-green underline-offset-4 hover:underline" />
               )}
             </div>
             <dl className="grid flex-1 gap-x-10 sm:grid-cols-2">
@@ -223,7 +225,7 @@ function ServiceArticle({ s, flip = false }: { s: Service; flip?: boolean }) {
                 </div>
               ))}
             </dl>
-            <Work s={s} className="mt-8 border-t border-border pt-6 text-foreground hover:text-brand-green" />
+            {s.link && <Work s={s} className="mt-8 border-t border-border pt-6 text-foreground hover:text-brand-green" />}
           </div>
         </div>
       </Reveal>

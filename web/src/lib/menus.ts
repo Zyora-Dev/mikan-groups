@@ -16,7 +16,7 @@ export const menus: Menus = {
   "/services": {
     all: "All services",
     items: services.map((s) => ({
-      href: `/services#${s.id}`, title: s.title, note: opening(s), photo: { src: s.wide, focus: "object-center" },
+      href: `/services#${s.id}`, title: s.short ?? s.title, note: opening(s), photo: { src: s.wide, focus: "object-center" },
     })),
   },
   "/projects": {

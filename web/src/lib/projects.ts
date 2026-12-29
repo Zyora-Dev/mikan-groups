@@ -1,6 +1,6 @@
 /** Project portfolio, word for word from the client's
  *  "Website Project Portfolio" PDF, "Projects.pptx" and "Project Portfolio
- *  with Installation Videos.pptx". Images: public/projects. */
+ *  with Installation Videos.pptx" and "Lifting & Rigging Engineering.pptx". Images: public/projects. */
 
 export type ProjectImage = {
   src: string; w: number; h: number;
@@ -258,6 +258,20 @@ export const categories: ProjectCategory[] = [
       full: true
     },
     video: "/projects/video/installation-highlights.mp4"
+  },
+  {
+    slug: "lifting-rigging-and-transportation",
+    title: "Lifting, Rigging & Transportation",
+    canDo: "We plan the transport route, unloading sequence and lift to the final supports. Where a crane cannot reach inside a building, we check the openings, overhead supports and space needed to turn and position the load.",
+    delivered: "We checked roof beams for a silo lift and planned how to turn a firewater tank upright. We also designed a lifting A-frame, mapped sling paths around skid pipework and detailed spreader beams.",
+    question: "Planning a lift or equipment move?",
+    ask: "Send the equipment drawing, weight and site layout. Mark the collection point and the final equipment position.",
+    image: {
+      src: "/projects/lift-a-frame.webp",
+      w: 1554,
+      h: 1094,
+      card: "/projects/lift-a-frame-card.webp"
+    }
   }
 ];
 
@@ -2822,6 +2836,210 @@ export const projects: Project[] = [
     poster: "/projects/video/mast-and-ring-assembly.webp",
     video: "/projects/video/mast-and-ring-assembly.mp4",
     duration: "0:46"
+  },
+  {
+    slug: "silo-lifting-frame-design",
+    category: "lifting-rigging-and-transportation",
+    title: "Silo Lifting Frame Design",
+    industry: "Bulk storage",
+    location: "Indoor lifting",
+    description: "The lifting frame had to fit between the silo and the roof beams. We calculated the load at each lifting point and checked the reinforced concrete (RCC) roof beams for the forces from the chain blocks.",
+    scope: {
+      title: "Engineering scope",
+      items: [
+        "Lifting frame and beam calculations",
+        "RCC beam checks at lifting points",
+        "Chain block and shackle positions",
+        "Loads at the silo lifting lugs",
+        "Headroom beneath the roof beams",
+        "Assembly and installation drawings"
+      ]
+    },
+    caption: "The full assembly shows the lifting frame between the silo and roof beams.",
+    images: [
+      {
+        src: "/projects/lift-silo-frame.webp",
+        w: 2200,
+        h: 1535
+      },
+      {
+        src: "/projects/lift-silo-elevation.webp",
+        w: 1456,
+        h: 927,
+        card: "/projects/lift-silo-elevation-card.webp",
+        caption: "Silo lifting elevation"
+      },
+      {
+        src: "/projects/lift-silo-end-view.webp",
+        w: 1128,
+        h: 1894,
+        card: "/projects/lift-silo-end-view-card.webp",
+        caption: "Silo end view"
+      }
+    ]
+  },
+  {
+    slug: "a-frame-design",
+    category: "lifting-rigging-and-transportation",
+    title: "A-Frame Design",
+    industry: "Lifting A-frame",
+    description: "The A-frame had to carry both a vertical load and a swinging load. We detailed the central lifting lug, tubular crossbar and braced supports to show how the load reaches the base beams.",
+    scope: {
+      title: "Engineering scope",
+      items: [
+        "Vertical and pendulum load cases",
+        "Central lifting lug and sleeve",
+        "Crossbar and end supports",
+        "Tubular bracing and uprights",
+        "Base beams and connection plates",
+        "Steel sections and plate thicknesses"
+      ]
+    },
+    caption: "The central lug hangs beneath the crossbar between the two supports.",
+    images: [
+      {
+        src: "/projects/lift-a-frame.webp",
+        w: 1554,
+        h: 1094,
+        card: "/projects/lift-a-frame-card.webp"
+      }
+    ]
+  },
+  {
+    slug: "skid-lifting-arrangement",
+    category: "lifting-rigging-and-transportation",
+    title: "Skid Lifting Arrangement",
+    industry: "Skid handling",
+    description: "The lifting points sat below a dense run of pipework. We plotted the sling paths in side and end views so the installation team could check clearances around the vessels, pipework and control panel.",
+    scope: {
+      title: "Engineering scope",
+      items: [
+        "Skid lifting points and centre of gravity",
+        "Spreader beam and end lug details",
+        "Upper and lower sling specifications",
+        "Sling angles in side and end views",
+        "Shackle sizes at the beam and skid",
+        "Clearance around vessels and pipework"
+      ]
+    },
+    caption: "Side and end views show the sling paths around the equipment.",
+    images: [
+      {
+        src: "/projects/lift-skid-elevation.webp",
+        w: 2176,
+        h: 2379,
+        card: "/projects/lift-skid-elevation-card.webp"
+      },
+      {
+        src: "/projects/lift-skid-end-view.webp",
+        w: 1951,
+        h: 2418,
+        card: "/projects/lift-skid-end-view-card.webp"
+      },
+      {
+        src: "/projects/lift-skid-spreader-beam.webp",
+        w: 2200,
+        h: 448,
+        card: "/projects/lift-skid-spreader-beam-card.webp",
+        caption: "Skid spreader beam"
+      }
+    ]
+  },
+  {
+    slug: "heavy-lift-plan-for-a-firewater-tank",
+    category: "lifting-rigging-and-transportation",
+    title: "Heavy Lift Plan for a Firewater Tank",
+    industry: "Firewater storage",
+    location: "Tank installation",
+    description: "The tank had to turn upright while its base stayed clear of the ground. Our lift plan showed how the main and tailing cranes would share the load and where each crane would stand.",
+    scope: {
+      title: "Engineering scope",
+      items: [
+        "Main and tailing crane positions",
+        "Working radii and boom lengths",
+        "Crane capacity and load checks",
+        "Spreader beam and rigging layout",
+        "Ground pressure beneath the outriggers",
+        "Ground clearance during rotation"
+      ]
+    },
+    notes: [
+      {
+        title: "Lifting General Arrangement (GA) Drawing",
+        text: "Drawing extracts for illustration only."
+      }
+    ],
+    caption: "The main and tailing cranes support opposite ends of the horizontal tank.",
+    images: [
+      {
+        src: "/projects/lift-tank-elevation.webp",
+        w: 1800,
+        h: 1214,
+        card: "/projects/lift-tank-elevation-card.webp"
+      },
+      {
+        src: "/projects/lift-tank-plan.webp",
+        w: 1965,
+        h: 1974,
+        card: "/projects/lift-tank-plan-card.webp",
+        caption: "The plan shows where the cranes stand relative to the delivery vehicle and the tank foundations."
+      },
+      {
+        src: "/projects/lift-tank-rigging.webp",
+        w: 1269,
+        h: 1131,
+        card: "/projects/lift-tank-rigging-card.webp",
+        caption: "The main crane connects to the tank through a spreader beam. The tailing crane supports the opposite end."
+      }
+    ]
+  },
+  {
+    slug: "spreader-beam-arrangements",
+    category: "lifting-rigging-and-transportation",
+    title: "Spreader Beam Arrangements",
+    industry: "Lifting equipment",
+    location: "Connection design",
+    description: "The distance between lifting points varies from one load to another. We gave the fabricator separate drawings for a steel H-section and a tubular beam. Each drawing sets out the lug positions, hole spacing and welds.",
+    scope: {
+      title: "Engineering scope",
+      items: [
+        "Beam sections and overall dimensions",
+        "Upper lifting lug positions",
+        "Spacing of lower sling connections",
+        "Headroom above and below the beam",
+        "Lug profiles and hole diameters",
+        "Weld details and material schedules"
+      ]
+    },
+    caption: "The preliminary 2,950 mm tubular beam has two lower holes at each end.",
+    images: [
+      {
+        src: "/projects/lift-h-section-beam.webp",
+        w: 1062,
+        h: 456,
+        card: "/projects/lift-h-section-beam-card.webp",
+        caption: "The 5-tonne H-section beam offers several attachment positions."
+      },
+      {
+        src: "/projects/lift-tubular-beam.webp",
+        w: 806,
+        h: 596,
+        card: "/projects/lift-tubular-beam-card.webp"
+      },
+      {
+        src: "/projects/lift-tubular-beam-elevations.webp",
+        w: 1658,
+        h: 638,
+        card: "/projects/lift-tubular-beam-elevations-card.webp"
+      },
+      {
+        src: "/projects/lift-h-section-details.webp",
+        w: 592,
+        h: 1518,
+        card: "/projects/lift-h-section-details-card.webp",
+        caption: "Steel beam connection details"
+      }
+    ]
   }
 ];
 

@@ -1,9 +1,12 @@
 /** Services content, word for word from the client's "service-comments.pptx" and
- *  "Mikan - Engineering Services - 16 Services.pptx".
+ *  "Mikan - Engineering Services - 16 Services.pptx" and
+ *  "Lifting & Rigging Engineering.pptx".
  *  The page, the header menu, the home carousel and the footer all read it. */
 
 export type Service = {
   id: string; index: string; title: string;
+  /** Shorter name for the menus. */
+  short?: string;
   /** Tall picture for cards with text over the lower half. */
   image: string;
   /** Landscape picture with the subject whole. */
@@ -523,6 +526,37 @@ export const services: Service[] = [
       {
         title: "Tenders and site briefings",
         body: "Use the full sequence to explain your proposed method during a tender review. For a crew briefing, we can focus on one operation, label the components and pause where the next trade takes over."
+      }
+    ]
+  },
+  {
+    id: "lifting-rigging-transportation",
+    index: "17",
+    title: "Lifting, rigging & transportation engineering",
+    short: "Lifting, rigging & transportation",
+    image: "/services/lifting-rigging-transportation.webp",
+    wide: "/services/lifting-rigging-transportation-wide.webp",
+    intro: "Mikan plans onshore and offshore transport and lifting operations. We work with your contractor to move skids, modules and heavy steel structures from the delivery point to their final position on a foundation, frame or deck.",
+    work: {
+      label: "View lifting projects",
+      href: "/projects/lifting-rigging-and-transportation"
+    },
+    expertise: [
+      {
+        title: "Heavy and critical lift planning",
+        body: "Our pre-lift studies cover weight, centre of gravity and loads at each lifting point. For critical lifts, we prepare calculations and general arrangement (GA) drawings showing crane positions, the load path and clearances."
+      },
+      {
+        title: "Crane and rigging selection",
+        body: "We compare crane load charts at the required working radii. We check hook height, sling angles and tensions, then help your contractor select slings, shackles and other lifting accessories."
+      },
+      {
+        title: "Spreader beams and lifting frames",
+        body: "We design spreader beams, lifting beams, lifting frames and A-frames. We check the loads on lugs, welds and supporting structures, then detail the connections and reinforcement for fabrication."
+      },
+      {
+        title: "Transportation and positioning",
+        body: "We check turning space, openings and overhead clearances on the transport route. Inside buildings, we model how to move equipment under pipe racks and align it with its supports."
       }
     ]
   }
