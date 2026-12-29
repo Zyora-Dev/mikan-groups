@@ -104,19 +104,19 @@ export function ApplicationForm({ defaultRole }: { defaultRole?: string }) {
     <form onSubmit={onSubmit} noValidate className="space-y-6">
       <div className="grid gap-6 sm:grid-cols-2">
         <Field id="name" label="Full name" required error={errors.name}>
-          <Input id="name" name="name" placeholder="Your full name"
+          <Input id="name" name="name"
             className="h-14 rounded-none border-foreground/40 bg-background text-base font-medium" />
         </Field>
         <Field id="email" label="Email" required error={errors.email}>
-          <Input id="email" name="email" type="email" placeholder="you@email.com"
+          <Input id="email" name="email" type="email"
             className="h-14 rounded-none border-foreground/40 bg-background text-base font-medium" />
         </Field>
         <Field id="phone" label="Phone" required error={errors.phone}>
-          <Input id="phone" name="phone" type="tel" placeholder="+91 00000 00000"
+          <Input id="phone" name="phone" type="tel"
             className="h-14 rounded-none border-foreground/40 bg-background text-base font-medium" />
         </Field>
         <Field id="experience" label="Years of experience">
-          <Input id="experience" name="experience" placeholder="e.g. 2 years, or fresher"
+          <Input id="experience" name="experience"
             className="h-14 rounded-none border-foreground/40 bg-background text-base font-medium" />
         </Field>
       </div>
@@ -136,7 +136,7 @@ export function ApplicationForm({ defaultRole }: { defaultRole?: string }) {
           </Select>
         </Field>
         <Field id="notice" label="Notice period">
-          <Input id="notice" name="notice" placeholder="e.g. Immediate, 30 days"
+          <Input id="notice" name="notice"
             className="h-14 rounded-none border-foreground/40 bg-background text-base font-medium" />
         </Field>
       </div>
@@ -187,9 +187,8 @@ export function ApplicationForm({ defaultRole }: { defaultRole?: string }) {
         </div>
       </Field>
 
-      <Field id="message" label="Anything else?">
+      <Field id="message" label="Cover Page / Letter">
         <Textarea id="message" name="message" rows={5}
-          placeholder="Software you use, standards you've worked to, or anything you'd like us to know."
           className="resize-none rounded-none border-foreground/40 bg-background text-base font-medium" />
       </Field>
 
