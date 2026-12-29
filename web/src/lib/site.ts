@@ -78,7 +78,6 @@ export const process = [
 export const certifications = [
   { code: "ISO 9001", name: "Quality Management", image: "/mikan/certificates/iso9001.jpeg" },
   { code: "ISO 14001", name: "Environmental Management", image: "/mikan/certificates/iso14001.jpeg" },
-  { code: "ISO 45001", name: "Occupational Health & Safety", image: "/mikan/certificates/iso45001.png" },
 ] as const;
 
 /** The certificates themselves, for /certificates. Every field is

@@ -104,7 +104,7 @@ export function Hero() {
       <div className="absolute inset-x-0 bottom-0 z-10 border-t border-white/10 bg-neutral-950/45 backdrop-blur-sm">
         <div className="container flex flex-wrap items-center justify-between gap-x-10 gap-y-3 py-4">
           <div className="flex flex-wrap items-center gap-x-8 gap-y-2">
-            {["ISO 9001", "ISO 14001", "ISO 45001"].map((t) => (
+            {["ISO 9001", "ISO 14001"].map((t) => (
               <span key={t} className="text-sm font-bold uppercase tracking-wide text-white/75">{t}</span>
             ))}
           </div>
