@@ -65,25 +65,25 @@ export function ServicesNav() {
         <button type="button" onClick={() => setOpen((o) => !o)}
           aria-expanded={open} aria-controls="services-menu"
           className={cn(
-            "flex shrink-0 items-center gap-1.5 px-3 sm:gap-2.5 text-sm sm:text-[15px] font-bold text-white sm:px-5 transition-colors",
+            "flex shrink-0 items-center gap-1.5 px-3 sm:gap-2.5 text-sm max-[379px]:text-[13px] sm:text-[15px] font-bold text-white sm:px-5 transition-colors",
             open || inServices ? "bg-brand-green" : "bg-foreground hover:bg-brand-green"
           )}>
           All services
-          <ChevronDown className={cn("size-4 transition-transform duration-300", open && "rotate-180")} />
+          <ChevronDown className={cn("size-4 max-[379px]:hidden transition-transform duration-300", open && "rotate-180")} />
         </button>
 
         <div className="flex min-w-0 flex-1 items-stretch gap-3 overflow-x-auto pl-3 sm:gap-6 sm:pl-6 [scrollbar-width:none] lg:gap-9 lg:pl-9 [&::-webkit-scrollbar]:hidden">
           {LINKS.map((l) => (
             <a key={l.id} href={`#${l.id}`} aria-current={active === l.id || undefined}
               className={cn(
-                "flex shrink-0 items-center border-b-[3px] border-t-[3px] border-t-transparent text-sm sm:text-[15px] font-semibold text-foreground transition-colors hover:text-brand-green",
+                "flex shrink-0 items-center border-b-[3px] border-t-[3px] border-t-transparent text-sm max-[379px]:text-[13px] sm:text-[15px] font-semibold text-foreground transition-colors hover:text-brand-green",
                 active === l.id ? "border-b-brand-green" : "border-b-transparent"
               )}>
               {l.label}
             </a>
           ))}
           <QuoteDialog>
-            <button type="button" className="group ml-auto flex shrink-0 items-center gap-2 sm:pr-1 text-sm sm:text-[15px] font-semibold text-foreground transition-colors hover:text-brand-green">
+            <button type="button" className="group ml-auto flex shrink-0 items-center gap-2 sm:pr-1 text-sm max-[379px]:text-[13px] sm:text-[15px] font-semibold text-foreground transition-colors hover:text-brand-green">
               Get a quote
               <ArrowRight className="hidden size-4 sm:block text-brand-green transition-transform duration-300 group-hover:translate-x-1" />
             </button>
