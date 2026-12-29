@@ -4,6 +4,7 @@ import { Suspense, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
 import { FormTrap } from "@/components/form-trap";
+import { PrivacyNotice } from "@/components/privacy-notice";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -151,6 +152,8 @@ function EnquiryForm({ service = "", project = "" }: { service?: string; project
           We reply within one business day.<br />Your details are never shared.
         </p>
       </div>
+
+      <PrivacyNotice />
     </form>
   );
 }

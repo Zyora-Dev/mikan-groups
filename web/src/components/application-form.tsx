@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { ArrowRight, CheckCircle2, FileText, Loader2, Upload, X } from "lucide-react";
 import { FormTrap } from "@/components/form-trap";
+import { PrivacyNotice } from "@/components/privacy-notice";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -197,6 +198,8 @@ export function ApplicationForm({ defaultRole }: { defaultRole?: string }) {
           We review every application.<br />Shortlisted candidates hear back within a week.
         </p>
       </div>
+
+      <PrivacyNotice />
     </form>
   );
 }

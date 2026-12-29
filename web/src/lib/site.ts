@@ -52,6 +52,20 @@ export const site = {
   ],
 } as const;
 
+/** PLACEHOLDER: the client is sending the full text. Replace it here only. */
+export const privacyNotice =
+  "Our full privacy notice will be published here soon. For any question about your details, email info@mikan-groups.com.";
+
+/** The client's consultation offer, in the popup and on the Services page. */
+export const consultation = {
+  title: "Looking for engineering advice?",
+  offer: "Start with a free initial consultation.",
+  body: [
+    "Tell us what you’re planning and what you need to decide before you proceed. We’ll review your enquiry, identify any missing information and suggest the next steps.",
+    "We can reply by email or arrange a phone call or online meeting. If you’d like to talk, share your preferred date, time and time zone. We’ll confirm by email.",
+  ],
+};
+
 export const nav = [
   { label: "About", href: "/about", icon: "Users" },
   { label: "Services", href: "/services", icon: "Layers" },

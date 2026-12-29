@@ -7,7 +7,7 @@ import { seo } from "@/lib/seo";
 export const metadata = seo({
   title: "Contact: Ireland, Singapore, UAE & India",
   description:
-    "Contact Mikan for structural, piping, BIM and process engineering. Offices in Ireland, Singapore, the UAE and India. Send your scope and request a quote.",
+    "Contact Mikan for structural, piping, BIM and process engineering. Offices in Ireland, Singapore, the UAE and India. Send your scope and talk to us.",
   path: "/contact", image: "contact",
 });
 

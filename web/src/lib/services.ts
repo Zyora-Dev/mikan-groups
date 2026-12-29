@@ -70,7 +70,7 @@ export const clients = {
     body: "Our quality team checks calculations, models and drawings against your specifications and the applicable design codes."
   },
   quote: {
-    title: "Request a quotation",
+    title: "Talk to us",
     body: "Send your scope, available drawings and required delivery date."
   }
 };
@@ -209,7 +209,7 @@ export const services: Service[] = [
     intro: "Mikan can support your purchasing team or purchase and supply equipment and materials under an agreed contract. We coordinate supplier drawings, inspections and deliveries with your installation schedule.",
     work: { label: "View supply projects", href: "/projects/fabrication-and-supply" },
     link: {
-      label: "Request a quotation",
+      label: "Talk to us",
       href: "mailto:"
     },
     expertise: [

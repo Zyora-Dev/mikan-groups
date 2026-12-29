@@ -5,6 +5,7 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { PageHero } from "@/components/page-hero";
+import { QuoteDialog } from "@/components/quote-dialog";
 import { Reveal } from "@/components/reveal";
 import { ServiceIndex } from "@/components/service-index";
 import { LoopVideo } from "@/components/loop-video";
@@ -12,7 +13,7 @@ import { ServicesNav } from "@/components/services-nav";
 import {
   clients, equipment, services, servicesIntro, specialisms, type Service,
 } from "@/lib/services";
-import { site } from "@/lib/site";
+import { consultation, site } from "@/lib/site";
 import { seo } from "@/lib/seo";
 
 export const metadata = seo({
@@ -172,6 +173,25 @@ export default function ServicesPage() {
       {/* ================= 15 to 17 ================= */}
       <div className="container space-y-16 py-16 md:space-y-24 md:py-24">
         {afterSpecialist.map((s, i) => <ServiceArticle key={s.id} s={s} flip={i % 2 === 1} />)}
+
+        {/* The client's offer for visitors who have no scope to price yet */}
+        <Reveal>
+          <section aria-labelledby="advice" className="grid gap-8 bg-[#112632] p-7 text-white md:p-12 lg:grid-cols-[7fr_4fr] lg:items-center lg:gap-16">
+            <div>
+              <h2 id="advice" className={H2}>{consultation.title}</h2>
+              <p className="mt-4 text-lg font-bold leading-snug text-[#66eab0]">{consultation.offer}</p>
+              <div className="mt-5 space-y-3 text-base font-medium leading-[1.7]">
+                {consultation.body.map((p) => <p key={p}>{p}</p>)}
+              </div>
+            </div>
+            <div className="flex flex-col gap-3">
+              <a href={`mailto:${site.salesEmail}`} className="flex h-12 items-center justify-center bg-[#007e55] px-6 text-[15px] font-bold transition-colors hover:bg-[#00945f]">Email our team</a>
+              <QuoteDialog meeting>
+                <button type="button" className="flex h-12 items-center justify-center border border-[#a1c8c2] px-6 text-[15px] font-bold transition-colors hover:bg-white hover:text-[#112632]">Request a call or meeting</button>
+              </QuoteDialog>
+            </div>
+          </section>
+        </Reveal>
       </div>
     </>
   );
@@ -207,7 +227,14 @@ function ServiceArticle({ s, flip = false }: { s: Service; flip?: boolean }) {
           <div className="flex flex-col border border-border bg-background p-7 md:p-10 lg:col-span-7 lg:p-12">
             <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3 border-b-2 border-foreground pb-5">
               <h3 className="font-display text-2xl font-700 uppercase leading-none text-foreground">Our expertise</h3>
-              {s.link ? (
+              {s.link?.label === "Talk to us" ? (
+                <QuoteDialog>
+                  <button type="button" className="group inline-flex items-center gap-2 text-[15px] font-bold text-brand-green underline-offset-4 hover:underline">
+                    {s.link.label}
+                    <ArrowRight className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+                  </button>
+                </QuoteDialog>
+              ) : s.link ? (
                 <a href={s.link.href === "mailto:" ? mail(s.title) : s.link.href}
                   className="group inline-flex items-center gap-2 text-[15px] font-bold text-brand-green underline-offset-4 hover:underline">
                   {s.link.label}

@@ -123,7 +123,7 @@ export default async function ProjectPage({ params }: Props) {
 
           <Button asChild className="group mt-9 h-12 rounded-none bg-brand-green px-7 text-[15px] font-semibold text-white hover:bg-brand-green/90">
             <Link href={`/contact?${new URLSearchParams({ service: category.title, project: p.title })}#enquiry`}>
-              {p.supply ? "Request a quotation" : "Discuss a similar project"}
+              {p.supply ? "Talk to us" : "Discuss a similar project"}
               <ArrowRight className="ml-3 size-4 transition-transform duration-300 group-hover:translate-x-1" />
             </Link>
           </Button>
