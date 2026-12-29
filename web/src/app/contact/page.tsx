@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { Building2, Clock, Mail, MapPin, Phone } from "lucide-react";
 import { ContactForm } from "@/components/contact-form";
 import { PageHero } from "@/components/page-hero";
-import { certifications, site } from "@/lib/site";
+import { site } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -226,12 +226,12 @@ export default function ContactPage() {
                 Certified to
               </h3>
               <div className="mt-5 flex flex-wrap gap-2.5">
-                {certifications.map((c) => (
+                {["ISO 9001", "ISO 14001", "ISO 19650", "bizSAFE Level 4"].map((code) => (
                   <span
-                    key={c.code}
+                    key={code}
                     className="border border-background/25 px-4 py-2 text-sm font-bold tracking-wide text-background"
                   >
-                    {c.code}
+                    {code}
                   </span>
                 ))}
               </div>

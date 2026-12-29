@@ -197,7 +197,7 @@ export function SiteFooter() {
       <div className="relative border-t border-background/10">
         <div className="container flex flex-col gap-3 py-6 sm:flex-row sm:items-center sm:justify-between">
           <p className="text-xs text-background/60">
-            © {new Date().getFullYear()} {site.name}. All rights reserved.
+            © {new Date().getFullYear()} Mikan Groups. All rights reserved.
           </p>
           <p className="text-sm font-bold uppercase tracking-[0.14em] text-brand-green">
             {site.tagline}
