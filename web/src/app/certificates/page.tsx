@@ -15,7 +15,6 @@ export default function CertificatesPage() {
         breadcrumb="Certificates"
         eyebrow="Our certificates"
         title={<>Independently<br />assessed</>}
-        intro="Quality, environment and workplace safety, checked by outside bodies in India and Singapore. Select any certificate to read it in full."
         image="/media/team-review.jpg"
       />
 
