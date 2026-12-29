@@ -7,7 +7,7 @@ import {
 import { PageHero } from "@/components/page-hero";
 import { Reveal } from "@/components/reveal";
 import { ServiceIndex } from "@/components/service-index";
-import { ServiceVideo } from "@/components/service-video";
+import { LoopVideo } from "@/components/loop-video";
 import { ServicesNav } from "@/components/services-nav";
 import {
   clients, equipment, services, servicesIntro, specialisms, type Service,
@@ -184,7 +184,7 @@ function ServiceArticle({ s, flip = false }: { s: Service; flip?: boolean }) {
           <div className={`group flex flex-col border border-foreground bg-foreground text-white lg:col-span-5 ${flip ? "lg:order-2" : ""}`}>
             {s.video ? (
               <div className="relative aspect-[800/714] w-full overflow-hidden bg-white">
-                <ServiceVideo src={s.video} poster={s.video.replace(".mp4", "-poster.webp")}
+                <LoopVideo src={s.video} poster={s.video.replace(".mp4", "-poster.webp")}
                   label="3D stages of a tank access platform, mast base ring and temporary steel tower" />
               </div>
             ) : (

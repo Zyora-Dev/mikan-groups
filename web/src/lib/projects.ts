@@ -1,5 +1,6 @@
 /** Project portfolio, word for word from the client's
- *  "Website Project Portfolio" PDF. Images: public/projects. */
+ *  "Website Project Portfolio" PDF, "Projects.pptx" and "Project Portfolio
+ *  with Installation Videos.pptx". Images: public/projects. */
 
 export type ProjectImage = {
   src: string; w: number; h: number;
@@ -18,14 +19,22 @@ export type Project = {
   notes?: { title: string; text: string }[];
   caption?: string;
   images: ProjectImage[];
-  seeAlso: { category: string; slug: string; label: string };
+  seeAlso?: { category: string; slug: string; label: string };
+  /** Installation video, shown instead of the picture. */
+  video?: string;
+  poster?: string;
+  duration?: string;
   /** Supply work asks for a quotation instead of a discussion. */
   supply?: boolean;
 };
 
 export type ProjectCategory = {
   slug: string; title: string; canDo: string; delivered: string;
-  question: string; ask: string; industries: string[]; cover: string;
+  question: string; ask: string; 
+  /** The project whose picture stands for the category, unless `image` is set. */
+  cover?: string;
+  image?: ProjectImage;
+  video?: string;
 };
 
 export const projectHref = (p: { category: string; slug: string }) =>
@@ -34,9 +43,9 @@ export const projectHref = (p: { category: string; slug: string }) =>
 export const projectsIn = (category: string) =>
   projects.filter((p) => p.category === category);
 
-/** The project shown on a category's tile and banner. */
-export const coverOf = (c: ProjectCategory) =>
-  projects.find((p) => p.category === c.slug && p.slug === c.cover)!;
+/** The picture on a category's tile and banner. */
+export const coverOf = (c: ProjectCategory): ProjectImage =>
+  c.image ?? projects.find((p) => p.category === c.slug && p.slug === c.cover)!.images[0];
 
 export const engineeringProcurement = {
   intro: "You have one point of contact for engineering and procurement. Our in-house team coordinates with your consultants, suppliers and fabricators. Your appointed contractors handle construction and installation.",
@@ -69,19 +78,6 @@ export const categories: ProjectCategory[] = [
     delivered: "We’ve modelled piping, tanks, equipment, instrumentation, electrical systems and steelwork for access platforms and crossovers at refineries, chemical plants and offshore facilities. We’ve delivered process calculations, civil drawings, piping isometrics, pipe stress analyses and steel fabrication drawings.",
     question: "Connecting new equipment to a live plant?",
     ask: "Send a process flow diagram (PFD), a P&ID or a site survey. We’ll review tie-ins, supplier drawings and shutdown needs.",
-    industries: [
-      "Oil & Gas",
-      "Offshore Modules",
-      "Refineries",
-      "Pharmaceuticals",
-      "Semiconductors",
-      "Data Centres",
-      "Water & Wastewater",
-      "Chemicals",
-      "Heavy Industry",
-      "Storage Terminals",
-      "Renewable Energy"
-    ],
     cover: "terminal-firewater-system"
   },
   {
@@ -91,15 +87,6 @@ export const categories: ProjectCategory[] = [
     delivered: "We’ve designed offshore process skids for electrolysis, water treatment and acid handling. We’ve also designed food processing packages. Our work includes complete drawing sets, piping isometrics, stress checks, lift plans and spreader beam calculations.",
     question: "Will the skid fit the site and delivery route?",
     ask: "Send the equipment list, package boundaries, tie-in points and transport limits. We’ll check clearances, foundation loads and the proposed lift.",
-    industries: [
-      "Oil & Gas",
-      "Offshore",
-      "Pharmaceuticals",
-      "Water & Wastewater",
-      "Chemicals",
-      "Food Processing",
-      "Data Centres"
-    ],
     cover: "offshore-water-treatment-skid"
   },
   {
@@ -109,18 +96,6 @@ export const categories: ProjectCategory[] = [
     delivered: "We’ve designed equipment platforms and access steelwork for refineries, offshore sites and other oil and gas facilities. Our work in Singapore, India, the US, the EU and Africa includes pipe racks, semiconductor platforms and a covered walkway.",
     question: "Can your structure take the new loads?",
     ask: "Send the framing plans and equipment loads. We’ll identify the members, connections and foundations to check.",
-    industries: [
-      "Oil & Gas",
-      "Refineries",
-      "Offshore",
-      "Semiconductors",
-      "Water & Wastewater",
-      "Storage Terminals",
-      "Transport Infrastructure",
-      "Industrial Buildings",
-      "Data Centres",
-      "Renewable Energy"
-    ],
     cover: "arched-storage-shed"
   },
   {
@@ -130,13 +105,6 @@ export const categories: ProjectCategory[] = [
     delivered: "We’ve assessed steelwork during lifting, analysed tank shells during jacking and checked temporary openings. Our stress plots show where loads concentrate in working platforms and fibreglass duct branches.",
     question: "Planning a lift, repair or modification?",
     ask: "Send the geometry, material and proposed load cases. We’ll agree which restraints, acceptance criteria and design options to assess.",
-    industries: [
-      "Oil & Gas",
-      "Bulk Storage",
-      "Chemicals",
-      "Temporary Works",
-      "Industrial Ductwork"
-    ],
     cover: "storage-tank-jacking"
   },
   {
@@ -146,13 +114,6 @@ export const categories: ProjectCategory[] = [
     delivered: "Our cooling and flow studies show how temperature varies with depth in thermal storage tanks. We’ve also mapped flow velocities around diffusers, walls and tank floors in mixing vessels and water treatment tanks.",
     question: "Where is flow or cooling uneven?",
     ask: "Send your requirements, a preliminary sketch and any available flow rates or temperatures. We’ll agree which operating conditions and design options to compare.",
-    industries: [
-      "Water & Wastewater",
-      "Chemicals",
-      "Data Centres",
-      "HVAC",
-      "Thermal Storage"
-    ],
     cover: "flocculation-tank-mixing"
   },
   {
@@ -162,14 +123,6 @@ export const categories: ProjectCategory[] = [
     delivered: "We’ve modelled piping for UAE refineries, Singapore oil and gas facilities, offshore skids and pharmaceutical plants. For water and wastewater systems, we’ve prepared stress models, support details, layouts and fabrication isometrics.",
     question: "Changing a route or equipment connection?",
     ask: "Share the line list, design conditions and available drawings. We’ll check the affected tie-ins, supports and equipment limits.",
-    industries: [
-      "Oil & Gas",
-      "Pharmaceuticals",
-      "Semiconductors",
-      "Water & Wastewater",
-      "Chemicals",
-      "Offshore"
-    ],
     cover: "skid-piping-stress-model"
   },
   {
@@ -179,12 +132,6 @@ export const categories: ProjectCategory[] = [
     delivered: "We’ve detailed an eight-arm inlet, a six-arm outlet and a perforated plate. Our fabrication drawings set out elbow connections, arm positions, hole spacing and radial dimensions so the workshop can assemble the internals.",
     question: "Replacing internals in an existing tank?",
     ask: "Send the vessel drawings, flow range and available openings. We’ll check the fit, connection details and space for assembly.",
-    industries: [
-      "Water & Wastewater",
-      "Chemicals",
-      "Thermal Storage",
-      "Process Equipment"
-    ],
     cover: "tank-inlet-diffuser"
   },
   {
@@ -194,13 +141,6 @@ export const categories: ProjectCategory[] = [
     delivered: "We’ve produced vessel calculations, nozzle details, saddle layouts and lifting lug drawings. For storage tanks, we’ve detailed the shell, roof and bottom plates, access stairs, anchors and jacking arrangements.",
     question: "Ready to issue an equipment enquiry?",
     ask: "Share your design conditions and nozzle requirements. We’ll define the data sheets, drawings and inspection records for quotation.",
-    industries: [
-      "Oil & Gas",
-      "Chemicals",
-      "Water & Wastewater",
-      "Bulk Storage",
-      "Process Equipment"
-    ],
     cover: "horizontal-pressure-vessel"
   },
   {
@@ -210,11 +150,6 @@ export const categories: ProjectCategory[] = [
     delivered: "We’ve detailed circular and rectangular silos, their supporting frames and access platforms. Our multi-silo layouts show how hopper outlets connect to weighing stations and conveying equipment at different floor levels.",
     question: "Coordinating the silo with a conveyor?",
     ask: "Send the material, capacity and equipment layout. We’ll review discharge levels, supports and maintenance access.",
-    industries: [
-      "Bulk Storage",
-      "Chemicals",
-      "Bulk Material Handling"
-    ],
     cover: "elevated-rectangular-silo"
   },
   {
@@ -224,12 +159,6 @@ export const categories: ProjectCategory[] = [
     delivered: "For a four-tank facility, we designed the containment bund and routed the piping around the tanks. We modelled the stairs, landings and connecting walkways so operators could review access to every roof before fabrication.",
     question: "Adding storage or changing the transfer rate?",
     ask: "Send your plot plan, tank data and required flow. We’ll identify changes to the lines, pumps, supports and access routes.",
-    industries: [
-      "Storage Terminals",
-      "Oil & Gas",
-      "Chemicals",
-      "Bulk Liquid Storage"
-    ],
     cover: "four-tank-storage-facility"
   },
   {
@@ -239,12 +168,6 @@ export const categories: ProjectCategory[] = [
     delivered: "We’ve detailed an access platform around a floor opening, designed temporary scaffold supports for a working platform and calculated loads on tank roof scaffolding. Our drawings cover ladders, guardrails, connections and anchorage.",
     question: "Planning a shutdown, lift or excavation?",
     ask: "Share the method statement, site dimensions and loads. We’ll define the temporary support calculations and drawings for each stage.",
-    industries: [
-      "Industrial Construction",
-      "Water & Wastewater",
-      "Storage Terminals",
-      "Plant Maintenance"
-    ],
     cover: "temporary-access-platform"
   },
   {
@@ -254,12 +177,6 @@ export const categories: ProjectCategory[] = [
     delivered: "We’ve delivered energy studies, steel fabrication drawings and inverter earthing layouts for solar installations in Singapore. On a high-rise building, we traced rooftop cable routes to the extension panel.",
     question: "Evaluating a rooftop solar proposal?",
     ask: "Send the roof drawings, module data and connection point. We’ll review the support loads, access routes and electrical layout.",
-    industries: [
-      "Solar Energy",
-      "Industrial Rooftops",
-      "High-Rise Buildings",
-      "Electrical Infrastructure"
-    ],
     cover: "south-solar-array-supports"
   },
   {
@@ -269,12 +186,6 @@ export const categories: ProjectCategory[] = [
     delivered: "We’ve assessed a vessel under external pressure, calculated the laminate at a tank nozzle and mapped stresses at a fibreglass duct junction. Our checks distinguish the load-bearing laminate from the corrosion barrier.",
     question: "Adding a nozzle or changing the duty?",
     ask: "Share the laminate schedule, fluid properties and design loads. We’ll identify which shell and reinforcement checks apply.",
-    industries: [
-      "Water & Wastewater",
-      "Chemicals",
-      "Process Equipment",
-      "Industrial Ductwork"
-    ],
     cover: "composite-duct-junction"
   },
   {
@@ -284,12 +195,6 @@ export const categories: ProjectCategory[] = [
     delivered: "We’ve detailed screw conveyor transfers and their flanged connections. For an inclined belt conveyor, we calculated frame loads and issued fabrication drawings for the supports and a guarded maintenance platform.",
     question: "Connecting equipment at different levels?",
     ask: "Send the material, throughput and transfer heights. We’ll review the conveyor route, support loads and access needs.",
-    industries: [
-      "Chemicals",
-      "Bulk Material Handling",
-      "Conveying Systems",
-      "Bulk Storage"
-    ],
     cover: "screw-conveyor-assembly"
   },
   {
@@ -299,32 +204,58 @@ export const categories: ProjectCategory[] = [
     delivered: "We’ve sized lines for terminal firewater and process skids, selected equipment for pharmaceutical piping and modelled hydraulic networks. The calculations show the pressure available at each outlet as flow divides across branches.",
     question: "Changing production capacity or pump duty?",
     ask: "Send the P&IDs, operating cases and pump curves. We’ll check the duty, line sizes and information required for a supplier enquiry.",
-    industries: [
-      "Oil & Gas",
-      "Water & Wastewater",
-      "Chemicals",
-      "Pharmaceuticals",
-      "Food Processing",
-      "Semiconductors",
-      "Storage Terminals"
-    ],
     cover: "piping-network-hydraulics"
   },
   {
     slug: "fabrication-and-supply",
     title: "Fabrication & Supply",
-    canDo: "We prepare purchase specifications, compare technical offers and flag deviations. Under the agreed contract, Mikan places orders, supplies equipment and materials, checks supplier drawings and tracks inspection records and deliveries.",
-    delivered: "We’ve supplied duplex strainer baskets and exported a tank cleaning spray ball and flanged vent assemblies to a pharmaceutical site in Singapore. Our supply range also covers PTFE-lined pipe spools, elbows, tees and valves.",
+    canDo: "We prepare purchase specifications and compare supplier offers. Before you place an order, we flag any differences in materials, performance or scope. Under the agreed contract, Mikan purchases and supplies equipment and materials. We review supplier drawings and inspection records and track deliveries.",
+    delivered: "For projects in the pharmaceutical, offshore, and oil and gas sectors, we’ve supplied duplex strainer baskets and exported a tank-cleaning spray ball and flanged vent assemblies. Our range includes PTFE-lined pipe spools, elbows, tees and valves. We also design and supply storage tanks, piping, access platforms and pressure vessels to suit your process and site layout.",
     question: "Request a quotation for your package",
     ask: "Send the material list, service conditions and delivery date. Tell us which certificates, inspection reports and handover records you need.",
-    industries: [
-      "Pharmaceuticals",
-      "Offshore",
-      "Oil & Gas",
-      "Water & Wastewater",
-      "Chemicals"
-    ],
     cover: "duplex-strainer-baskets"
+  },
+  {
+    slug: "hvac-design-and-coordination",
+    title: "HVAC Design & Coordination",
+    canDo: "We calculate heating and cooling loads and fresh air requirements for each space. We coordinate ducts and pipework with beams, ceilings and other services, then check access for equipment maintenance.",
+    delivered: "For a shopping centre, a tower and an office building, we calculated heat loads and ventilation rates. Our shop drawings show installers where ducts run, where outlets sit and how much air each outlet supplies.",
+    question: "Planning a new HVAC system or an upgrade?",
+    ask: "Send your floor plans, room uses and occupancy figures. We’ll review airflow needs and the space available for ducts.",
+    image: {
+      src: "/projects/hvac-coordination-plan.webp",
+      w: 1800,
+      h: 1012,
+      full: true
+    }
+  },
+  {
+    slug: "fire-protection-systems",
+    title: "Fire Protection Systems",
+    canDo: "We size firewater mains and coordinate pump rooms, hydrants and monitors with site roads and underground services. For buildings, we check sprinkler positions against ceilings, beams, lights and ducts.",
+    delivered: "We sized firewater lines for a storage terminal, detailed hydrant and foam monitor connections for a tank farm and mapped the changes needed to connect upgraded jetty pumps to an existing fire main.",
+    question: "Adding fire protection to an existing site?",
+    ask: "Share the site plan, pump data and fire protection requirements. We’ll review the routes and connection points.",
+    image: {
+      src: "/projects/fire-terminal-model.webp",
+      w: 1800,
+      h: 1273
+    }
+  },
+  {
+    slug: "3d-installation-animation",
+    title: "3D Installation Animation",
+    canDo: "We turn drawings, 3D models and method statements into installation videos. Your team can review access, lifting space and the order of work with fabricators and installers before work starts.",
+    delivered: "Our sequences show how a temporary steel tower rises around a shaft, how a platform fits beside a storage tank and how individual pins connect the frame of a mast. Each video pairs the model with short descriptions of the work.",
+    question: "Planning an installation?",
+    ask: "Send the latest drawings or model and tell us which stages your team needs to review.",
+    image: {
+      src: "/projects/video/installation-highlights.webp",
+      w: 1416,
+      h: 1080,
+      full: true
+    },
+    video: "/projects/video/installation-highlights.mp4"
   }
 ];
 
@@ -2532,7 +2463,6 @@ export const projects: Project[] = [
     category: "fabrication-and-supply",
     title: "Pharmaceutical Tank Fittings",
     industry: "Pharmaceuticals",
-    location: "Singapore",
     description: "We supplied a spray ball for internal tank cleaning and flanged vent assemblies for a pharmaceutical project. The package included export of the fittings to Singapore.",
     scope: {
       title: "Supply scope",
@@ -2607,10 +2537,292 @@ export const projects: Project[] = [
       label: "Acid handling skid"
     },
     supply: true
+  },
+  {
+    slug: "shopping-centre-hvac-design",
+    category: "hvac-design-and-coordination",
+    title: "Shopping Centre HVAC Design",
+    industry: "Retail buildings",
+    location: "Air handling systems",
+    description: "We calculated how much cooling and fresh air the shopping centre needed. The 3D model shows where the ducts connect to the air handling units and how they pass through the steel frame alongside the pipework.",
+    scope: {
+      title: "Engineering scope",
+      items: [
+        "Cooling load calculations",
+        "Fresh air requirements by space",
+        "Air handling unit connections",
+        "Duct routing through the steel frame",
+        "Pipework layout at the air handling units",
+        "HVAC shop drawings"
+      ]
+    },
+    caption: "Air handling units, supply ducts and pipework within the steel frame",
+    images: [
+      {
+        src: "/projects/hvac-shopping-centre.webp",
+        w: 1800,
+        h: 1114,
+        full: true
+      }
+    ],
+    seeAlso: {
+      category: "hvac-design-and-coordination",
+      slug: "office-air-distribution-and-ventilation",
+      label: "Office air distribution"
+    }
+  },
+  {
+    slug: "tower-hvac-layout-for-floors-3-to-11",
+    category: "hvac-design-and-coordination",
+    title: "Tower HVAC Layout for Floors 3 to 11",
+    industry: "High-rise buildings",
+    location: "Typical floor layout",
+    description: "Floors 3 to 11 share one layout. We prepared a typical shop drawing showing which fan coil unit serves each room on either side of the central core. It lists duct sizes and the airflow at each outlet.",
+    scope: {
+      title: "Engineering scope",
+      items: [
+        "Heat load and ventilation calculations",
+        "Fan coil unit locations",
+        "Supply and return air routes",
+        "Diffuser and grille locations",
+        "Duct dimensions and outlet airflow rates",
+        "Typical floor shop drawing"
+      ]
+    },
+    caption: "Typical floor plan with fan coil units and air distribution routes",
+    images: [
+      {
+        src: "/projects/hvac-tower-typical-floor.webp",
+        w: 1969,
+        h: 1661,
+        card: "/projects/hvac-tower-typical-floor-card.webp"
+      }
+    ]
+  },
+  {
+    slug: "office-air-distribution-and-ventilation",
+    category: "hvac-design-and-coordination",
+    title: "Office Air Distribution and Ventilation",
+    industry: "Offices",
+    location: "Workspaces and meeting rooms",
+    description: "The two office wings combine open workspaces and enclosed meeting rooms. We calculated ventilation needs for each space and matched the outlets on the floor plan to schedules of diffuser sizes, quantities and airflow rates.",
+    scope: {
+      title: "Engineering scope",
+      items: [
+        "Heat load and ventilation calculations",
+        "Air distribution plans for both wings",
+        "Supply and return air outlet locations",
+        "Meeting room airflow schedules",
+        "Variable air volume unit schedules",
+        "Ceiling sections and shop drawings"
+      ]
+    },
+    caption: "Office floor plan showing air outlets in both wings",
+    images: [
+      {
+        src: "/projects/hvac-office-air-distribution.webp",
+        w: 2400,
+        h: 1315,
+        card: "/projects/hvac-office-air-distribution-card.webp"
+      }
+    ],
+    seeAlso: {
+      category: "hvac-design-and-coordination",
+      slug: "shopping-centre-hvac-design",
+      label: "Shopping centre HVAC"
+    }
+  },
+  {
+    slug: "terminal-firewater-system",
+    category: "fire-protection-systems",
+    title: "Terminal Firewater System",
+    industry: "Storage terminals",
+    location: "Pump house and fire mains",
+    description: "We sized the terminal’s firewater lines and selected equipment. We checked the pipe routes against steelwork and reinforced concrete, then showed each change in elevation on the fabrication isometrics.",
+    scope: {
+      title: "Engineering scope",
+      items: [
+        "P&ID review and hydraulic calculations",
+        "Firewater line sizing and equipment data sheets",
+        "3D routing, clash checks and stress analysis",
+        "Piping layouts and fabrication isometrics",
+        "Reinforced concrete layout coordination",
+        "Steel design and fabrication details"
+      ]
+    },
+    caption: "Firewater pump house and discharge piping in 3D and elevation",
+    images: [
+      {
+        src: "/projects/fire-terminal-model.webp",
+        w: 1800,
+        h: 1273
+      },
+      {
+        src: "/projects/fire-terminal-elevation.webp",
+        w: 1800,
+        h: 732
+      }
+    ]
+  },
+  {
+    slug: "tank-farm-hydrants-and-foam-monitors",
+    category: "fire-protection-systems",
+    title: "Tank Farm Hydrants and Foam Monitors",
+    industry: "Tank farms",
+    location: "Firewater distribution",
+    description: "We helped coordinate buried mains with the hydrants and foam monitors above ground. The sections show where the pipes rise and how the firewater and foam lines reach the monitor platform beside the bund wall.",
+    scope: {
+      title: "Engineering scope",
+      items: [
+        "Fire main routing and underground services",
+        "Wet barrel hydrant connection details",
+        "Hose cabinet and protective bollard positions",
+        "Firewater and foam supply connections",
+        "Monitor platform and bund wall clearances",
+        "Installation sections and connection details"
+      ]
+    },
+    caption: "Hydrant connection and elevated foam monitor at the bund wall",
+    images: [
+      {
+        src: "/projects/fire-foam-monitor.webp",
+        w: 1800,
+        h: 1142,
+        card: "/projects/fire-foam-monitor-card.webp"
+      },
+      {
+        src: "/projects/fire-wet-barrel-hydrant.webp",
+        w: 1800,
+        h: 1012,
+        card: "/projects/fire-wet-barrel-hydrant-card.webp"
+      }
+    ]
+  },
+  {
+    slug: "jetty-fire-pump-upgrade",
+    category: "fire-protection-systems",
+    title: "Jetty Fire Pump Upgrade",
+    industry: "Marine terminals",
+    location: "Existing pump house",
+    description: "The terminal planned to reconfigure its existing jetty fire pumps. We mapped the proposed pump connections and traced the fire main from the jetty to the storage tanks, showing how the changes fit the existing network.",
+    scope: {
+      title: "Engineering scope",
+      items: [
+        "Existing pump house layout",
+        "Proposed fire pump connections",
+        "Fire main route from jetty to terminal",
+        "Hydrant and monitor locations",
+        "Firewater demand for the design fire scenario",
+        "Site layout drawing for the proposed works"
+      ]
+    },
+    caption: "Illustrative section through a jetty pump house and fire main",
+    images: [
+      {
+        src: "/projects/fire-jetty-pump-house.webp",
+        w: 1800,
+        h: 1014
+      }
+    ],
+    seeAlso: {
+      category: "fire-protection-systems",
+      slug: "terminal-firewater-system",
+      label: "Terminal firewater system"
+    }
+  },
+  {
+    slug: "temporary-steel-tower",
+    category: "3d-installation-animation",
+    title: "Temporary Steel Tower",
+    industry: "Structural steel",
+    location: "Temporary works",
+    description: "The upper frame had to rise around an existing shaft. We showed how the steel sections fit together at the base and how lifting the frame creates space for the next section.",
+    scope: {
+      title: "What the video shows",
+      items: [
+        "Jack positions around the shaft",
+        "First frame section at the base",
+        "Assembly of the cantilevered frame",
+        "Clearance for the next section",
+        "Successive stages of the tower lift"
+      ]
+    },
+    caption: "Jacking sequence for the steel frame around the central shaft",
+    images: [
+      {
+        src: "/projects/video/temporary-steel-tower-model.webp",
+        w: 1200,
+        h: 915,
+        full: true
+      }
+    ],
+    poster: "/projects/video/temporary-steel-tower.webp",
+    video: "/projects/video/temporary-steel-tower.mp4",
+    duration: "0:17"
+  },
+  {
+    slug: "storage-tank-access-platform",
+    category: "3d-installation-animation",
+    title: "Storage Tank Access Platform",
+    industry: "Water infrastructure",
+    location: "Steel access",
+    description: "How do the stairs and landings fit beside the tank? We followed the steelwork from trailer delivery to the completed platform, showing how three stair flights connect the levels.",
+    scope: {
+      title: "What the video shows",
+      items: [
+        "Delivery of prefabricated steelwork",
+        "Support frames beside the tank",
+        "Platform sections with handrails",
+        "Columns and intermediate landings",
+        "Three stair flights and final handrails"
+      ]
+    },
+    caption: "Platform sections, stair flights and handrails beside the tank",
+    images: [
+      {
+        src: "/projects/video/storage-tank-access-platform-model.webp",
+        w: 1200,
+        h: 915,
+        full: true
+      }
+    ],
+    poster: "/projects/video/storage-tank-access-platform.webp",
+    video: "/projects/video/storage-tank-access-platform.mp4",
+    duration: "0:26"
+  },
+  {
+    slug: "mast-and-ring-assembly",
+    category: "3d-installation-animation",
+    title: "Mast and Ring Assembly",
+    industry: "Structural steel",
+    location: "Connection details",
+    description: "We combined full views of the mast with close-ups of the connections. The sequence shows how the base ring fits together and where the vertical members connect to the upper frame.",
+    scope: {
+      title: "What the video shows",
+      items: [
+        "Base ring and mounting points",
+        "Assembly of the upper radial frame",
+        "Temporary access at each level",
+        "Intermediate rings and supports",
+        "Upper and lower pin connections"
+      ]
+    },
+    caption: "Ring segments and pin connections around the mast",
+    images: [
+      {
+        src: "/projects/video/mast-and-ring-assembly-model.webp",
+        w: 1200,
+        h: 915,
+        full: true
+      }
+    ],
+    poster: "/projects/video/mast-and-ring-assembly.webp",
+    video: "/projects/video/mast-and-ring-assembly.mp4",
+    duration: "0:46"
   }
 ];
 
 /** Just what the category menu needs, so the browser does not load it all. */
 export const categoryMenu = categories.map((c) => ({
-  slug: c.slug, title: c.title, count: projectsIn(c.slug).length,
+  slug: c.slug, title: c.title,
 }));

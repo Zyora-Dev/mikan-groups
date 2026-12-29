@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, Play } from "lucide-react";
 import { ProjectPicture } from "@/components/project-image";
 import { projectHref, type Project } from "@/lib/projects";
 import { cn } from "@/lib/utils";
@@ -18,6 +18,12 @@ export function ProjectCard({ p, wide = false, tag }: { p: Project; wide?: boole
         <ProjectPicture image={p.images[0]} alt={p.caption ?? p.title} zoom
           small={!wide}
           sizes={wide ? "(max-width:1024px) 100vw, 60vw" : "(max-width:768px) 100vw, (max-width:1024px) 50vw, 40vw"} />
+        {p.video && (
+          <span className="absolute bottom-0 left-0 flex items-center gap-2.5 bg-brand-green py-3 pl-3.5 pr-4 text-[15px] font-bold tabular-nums leading-none text-white">
+            <Play className="size-4 fill-current" />
+            {p.duration}
+          </span>
+        )}
       </span>
 
       <span className={cn("flex flex-1 flex-col p-6 md:p-7", wide && "lg:justify-center lg:p-12")}>

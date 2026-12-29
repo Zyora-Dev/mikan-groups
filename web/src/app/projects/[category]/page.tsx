@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowDown, ArrowLeft, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { LoopVideo } from "@/components/loop-video";
 import { ProjectBreadcrumb } from "@/components/project-breadcrumb";
 import { ProjectCard } from "@/components/project-card";
 import { ProjectPicture } from "@/components/project-image";
@@ -42,23 +43,21 @@ export default async function CategoryPage({ params }: Props) {
     <>
       {/* ================= Banner ================= */}
       <section className="bg-foreground text-white">
-        <div className="grid lg:min-h-[31rem] lg:grid-cols-2">
+        <div className="grid lg:min-h-[27rem] lg:grid-cols-2">
           <div className="relative flex flex-col justify-center overflow-hidden px-5 py-14 md:py-20 lg:pl-[max(2rem,calc((100vw-1360px)/2+2rem))] lg:pr-14">
             <div className="absolute inset-0 bg-grid opacity-[0.06]" aria-hidden="true" />
             <div className="relative">
               <ProjectBreadcrumb trail={[{ label: "Projects", href: "/projects" }]} current={c.title} />
               <h1 className="mt-8 text-balance font-display text-4xl font-700 uppercase leading-[1.02] md:text-6xl">{c.title}</h1>
               <span className="mt-6 block h-1 w-14 bg-brand-green" />
-              <h2 className="mt-8 text-[15px] font-bold">Industries and applications</h2>
-              <ul className="mt-4 flex flex-wrap gap-2">
-                {c.industries.map((i) => (
-                  <li key={i} className="border border-white/30 px-3 py-1.5 text-[15px] font-medium leading-snug">{i}</li>
-                ))}
-              </ul>
             </div>
           </div>
           <div className="relative min-h-[17rem] sm:min-h-[24rem]">
-            <ProjectPicture image={coverOf(c).images[0]} alt="" small={false} priority sizes="(max-width:1024px) 100vw, 50vw" />
+            {c.video ? (
+              <LoopVideo src={c.video} poster={coverOf(c).src} label={`${c.title}: highlights from three installation videos`} />
+            ) : (
+              <ProjectPicture image={coverOf(c)} alt="" small={false} priority sizes="(max-width:1024px) 100vw, 50vw" />
+            )}
           </div>
         </div>
       </section>
@@ -81,7 +80,7 @@ export default async function CategoryPage({ params }: Props) {
         <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5 lg:col-span-2 lg:-mt-4">
           <Button asChild className="h-12 rounded-none bg-brand-green px-7 text-[15px] font-semibold text-white hover:bg-brand-green/90">
             <a href="#projects">
-              {supply ? "View supply range" : list.length === 1 ? "View project" : "Explore projects"}
+              {supply ? "View supply range" : list.length === 1 ? "View project" : c.video ? "Watch the project videos" : "Explore projects"}
               <ArrowDown className="ml-3 size-4" />
             </a>
           </Button>

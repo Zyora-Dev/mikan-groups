@@ -59,3 +59,7 @@ api/**/__pycache__/
 
 # client originals, 175 MB
 /Services Images/
+
+# client originals
+/Projects-Additional/
+/Mikan - Short installation videos/

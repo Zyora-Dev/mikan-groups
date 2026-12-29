@@ -15,7 +15,7 @@ export const site = {
     {
       country: "Singapore",
       role: "Client & commercial office",
-      lines: ["35 Selegie Road, #09-02", "Parklane Shopping Mall", "Singapore 188307"],
+      lines: ["2 Kallang Avenue, #08-16", "CT Hub", "Singapore 339407"],
       phone: "+65 90625963",
       uen: "UEN 202230417W",
     },

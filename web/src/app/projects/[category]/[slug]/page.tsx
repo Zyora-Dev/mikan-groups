@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button";
 import { ProjectBreadcrumb } from "@/components/project-breadcrumb";
 import { ProjectGallery } from "@/components/project-gallery";
 import { ProjectPicture } from "@/components/project-image";
+import { ProjectVideo } from "@/components/project-video";
 import { ProjectsNav } from "@/components/projects-nav";
 import { Reveal } from "@/components/reveal";
 import { categories, categoryMenu, projectHref, projects } from "@/lib/projects";
@@ -32,7 +33,7 @@ export default async function ProjectPage({ params }: Props) {
   const category = categories.find((c) => c.slug === p.category)!;
   const prev = projects[at - 1];
   const next = projects[at + 1];
-  const related = projects[find(p.seeAlso)];
+  const related = p.seeAlso && projects[find(p.seeAlso)];
 
   return (
     <>
@@ -55,7 +56,11 @@ export default async function ProjectPage({ params }: Props) {
 
       {/* ================= Project ================= */}
       <section className="container grid gap-10 py-12 md:py-20 lg:grid-cols-[minmax(0,1.75fr)_minmax(0,1fr)] lg:gap-14">
-        <ProjectGallery images={p.images} title={p.title} caption={p.caption} />
+        {p.video ? (
+          <ProjectVideo src={p.video} poster={p.poster ?? p.images[0].src} title={p.title} duration={p.duration} caption={p.caption} />
+        ) : (
+          <ProjectGallery images={p.images} title={p.title} caption={p.caption} />
+        )}
 
         <div>
           <p className="text-base font-medium leading-[1.75] text-foreground">{p.description}</p>
@@ -92,25 +97,27 @@ export default async function ProjectPage({ params }: Props) {
       {/* ================= See also, previous, next ================= */}
       <section className="border-t border-border bg-secondary/50">
         <div className="container py-14 md:py-20">
-          <Reveal>
-            <Link href={projectHref(related)}
-              className="group grid border border-border bg-background transition-shadow duration-500 hover:shadow-[0_24px_50px_-28px_rgba(21,30,40,0.45)] md:grid-cols-[5fr_7fr]">
-              <span className="relative block aspect-[16/10] overflow-hidden md:aspect-auto md:min-h-[17rem]">
-                <ProjectPicture image={related.images[0]} alt="" zoom sizes="(max-width:768px) 100vw, 40vw" />
-              </span>
-              <span className="flex flex-col justify-center p-7 md:p-11">
-                <span className="text-[15px] font-bold text-brand-green">See also</span>
-                <span className="mt-3 flex items-center justify-between gap-6">
-                  <span className="text-balance font-display text-2xl font-700 uppercase leading-[1.1] text-foreground transition-colors group-hover:text-brand-green md:text-3xl">
-                    {p.seeAlso.label}
-                  </span>
-                  <ArrowRight className="size-6 shrink-0 text-brand-green transition-transform duration-300 group-hover:translate-x-1.5" />
+          {related && (
+            <Reveal>
+              <Link href={projectHref(related)}
+                className="group grid border border-border bg-background transition-shadow duration-500 hover:shadow-[0_24px_50px_-28px_rgba(21,30,40,0.45)] md:grid-cols-[5fr_7fr]">
+                <span className="relative block aspect-[16/10] overflow-hidden md:aspect-auto md:min-h-[17rem]">
+                  <ProjectPicture image={related.images[0]} alt="" zoom sizes="(max-width:768px) 100vw, 40vw" />
                 </span>
-              </span>
-            </Link>
-          </Reveal>
+                <span className="flex flex-col justify-center p-7 md:p-11">
+                  <span className="text-[15px] font-bold text-brand-green">See also</span>
+                  <span className="mt-3 flex items-center justify-between gap-6">
+                    <span className="text-balance font-display text-2xl font-700 uppercase leading-[1.1] text-foreground transition-colors group-hover:text-brand-green md:text-3xl">
+                      {p.seeAlso?.label}
+                    </span>
+                    <ArrowRight className="size-6 shrink-0 text-brand-green transition-transform duration-300 group-hover:translate-x-1.5" />
+                  </span>
+                </span>
+              </Link>
+            </Reveal>
+          )}
 
-          <nav aria-label="More projects" className="mt-10 grid border-y border-border sm:grid-cols-2">
+          <nav aria-label="More projects" className={`grid border-y border-border sm:grid-cols-2 ${related ? "mt-10" : ""}`}>
             {prev ? (
               <Link href={projectHref(prev)} className="group flex items-center gap-4 border-b border-border py-6 pr-6 text-foreground sm:border-b-0 sm:border-r">
                 <ArrowLeft className="size-5 shrink-0 text-brand-green transition-transform duration-300 group-hover:-translate-x-1" />

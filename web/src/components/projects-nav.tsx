@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 
-type Item = { slug: string; title: string; count: number };
+type Item = { slug: string; title: string };
 
 /** Sticky menu of the project categories, on the index and every category.
  *  `expanded` starts with the full list open, as part of the page. */
@@ -67,7 +67,6 @@ export function ProjectsNav({ items, current, expanded = false }: {
           current === c.slug ? "text-brand-green" : "text-foreground"
         )}>
         {c.title}
-        <span className="font-bold tabular-nums text-brand-green">{c.count}</span>
       </Link>
     </li>
   ));
@@ -106,7 +105,7 @@ export function ProjectsNav({ items, current, expanded = false }: {
 
       <div id="projects-menu" hidden={!open}
         className="absolute inset-x-0 top-full max-h-[calc(100dvh-11rem)] overflow-y-auto border-b border-border bg-background shadow-2xl shadow-foreground/15">
-        <ul className="container grid gap-x-12 py-6 sm:grid-cols-2 lg:grid-flow-col lg:grid-cols-3 lg:grid-rows-6">
+        <ul className="container grid gap-x-12 py-6 sm:grid-cols-2 lg:grid-flow-col lg:grid-cols-3 lg:grid-rows-7">
           {links}
         </ul>
       </div>
@@ -114,7 +113,7 @@ export function ProjectsNav({ items, current, expanded = false }: {
 
     {inline && (
       <div ref={list} className="border-b border-border">
-        <ul className="container grid grid-cols-2 gap-x-6 py-8 md:gap-x-12 lg:grid-flow-col lg:grid-cols-4 lg:grid-rows-4">
+        <ul className="container grid grid-cols-2 gap-x-6 py-8 md:gap-x-12 lg:grid-flow-col lg:grid-cols-4 lg:grid-rows-5">
           {links}
         </ul>
       </div>

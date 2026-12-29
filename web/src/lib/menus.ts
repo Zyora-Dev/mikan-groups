@@ -22,7 +22,7 @@ export const menus: Menus = {
   "/projects": {
     all: "All projects",
     items: categories.map((c) => ({
-      href: `/projects/${c.slug}`, title: c.title, note: c.question, model: coverOf(c).images[0],
+      href: `/projects/${c.slug}`, title: c.title, note: c.question, model: coverOf(c),
     })),
   },
 };

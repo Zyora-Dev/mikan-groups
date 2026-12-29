@@ -5,7 +5,7 @@ import { Pause, Play } from "lucide-react";
 
 /** Silent looping clip. Plays only while on screen, can be paused, and waits
  *  for a click when the visitor prefers reduced motion. */
-export function ServiceVideo({ src, poster, label }: { src: string; poster: string; label: string }) {
+export function LoopVideo({ src, poster, label }: { src: string; poster: string; label: string }) {
   const ref = useRef<HTMLVideoElement>(null);
   const stopped = useRef(false);
   const [playing, setPlaying] = useState(false);
