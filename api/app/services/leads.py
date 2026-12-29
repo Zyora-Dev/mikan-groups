@@ -111,7 +111,8 @@ def _thank(session, config, lead: Lead) -> None:
     else:
         title = "We've received your enquiry"
         body = ("Thank you for contacting Mikan. Our engineers will review your enquiry "
-                "and reply to you. To add drawings or details, reply to this email.")
+                "and reply to you. If you have drawings or models to send, reply to this "
+                "email and we'll arrange a secure transfer.")
     office = split_addresses(
         config.career_recipients if lead.kind == LeadKind.CAREER else config.enquiry_recipients
     )

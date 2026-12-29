@@ -79,9 +79,25 @@ function EnquiryForm({ service = "", project = "" }: { service?: string; project
     );
   }
 
+  const about = (
+    <div className="grid gap-6 sm:grid-cols-2">
+      <Field id="service" label="Service required">
+        <Input id="service" name="service" defaultValue={service}
+          className="h-14 rounded-none border-foreground/70 bg-background text-base font-medium" />
+      </Field>
+      <Field id="project" label="Project reference">
+        <Input id="project" name="project" defaultValue={project}
+          className="h-14 rounded-none border-foreground/70 bg-background text-base font-medium" />
+      </Field>
+    </div>
+  );
+
   return (
     <form onSubmit={onSubmit} noValidate className="space-y-6">
       <FormTrap />
+      {/* From a project page these come first, so the choice is in view. */}
+      {project && about}
+
       <div className="grid gap-6 sm:grid-cols-2">
         <Field id="name" label="Name" required error={errors.name}>
           <Input id="name" name="name"
@@ -101,16 +117,7 @@ function EnquiryForm({ service = "", project = "" }: { service?: string; project
         </Field>
       </div>
 
-      <div className="grid gap-6 sm:grid-cols-2">
-        <Field id="service" label="Service required">
-          <Input id="service" name="service" defaultValue={service}
-            className="h-14 rounded-none border-foreground/70 bg-background text-base font-medium" />
-        </Field>
-        <Field id="project" label="Project reference">
-          <Input id="project" name="project" defaultValue={project}
-            className="h-14 rounded-none border-foreground/70 bg-background text-base font-medium" />
-        </Field>
-      </div>
+      {!project && about}
 
       <Field id="message" label="Project details" required error={errors.message}>
         <Textarea
@@ -120,6 +127,10 @@ function EnquiryForm({ service = "", project = "" }: { service?: string; project
           className="resize-none rounded-none border-foreground/70 bg-background text-base font-medium"
         />
       </Field>
+      <p className="text-[15px] font-medium leading-relaxed text-foreground">
+        Do you have drawings or models to send? Tell us here, and we&apos;ll
+        arrange a secure transfer after first contact.
+      </p>
 
       {errors.form && <p role="alert" className="text-sm font-semibold text-destructive">{errors.form}</p>}
 

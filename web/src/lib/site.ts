@@ -68,9 +68,9 @@ export const stats = [
 ] as const;
 
 export const process = [
-  { step: "01", title: "Enquiry & scope", body: "You send drawings, models or a scope note. We respond with a fixed-price or rate-based proposal, named lead engineer, and a delivery programme." },
+  { step: "01", title: "Enquiry & scope", body: "Tell us what you need, where the project is and when you need it. We’ll confirm the scope, identify any missing information and agree on a proposal with you." },
   { step: "02", title: "Model & detail", body: "Our team builds the model to your standard and connection design. Progress is visible to you throughout, not only at issue." },
-  { step: "03", title: "Independent check", body: "Every drawing is checked by a second engineer against the source model and the governing standard before it leaves us. Nothing issues unchecked." },
+  { step: "03", title: "Independent check", body: "Every drawing is checked by a second engineer against the source model and the governing standard before it leaves us." },
   { step: "04", title: "Issue & revise", body: "Drawings issue with a full register and revision history. Comments return into the same register, so approval status is never ambiguous." },
 ] as const;
 
