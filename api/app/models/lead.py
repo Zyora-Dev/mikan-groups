@@ -52,6 +52,7 @@ class Lead(SQLModel, table=True):
     role: str | None = Field(default=None, max_length=150)
     experience: str | None = Field(default=None, max_length=150)
     notice_period: str | None = Field(default=None, max_length=150)
+    # The one file sent with the form: a CV, or a quote's attachment.
     cv_path: str | None = Field(default=None, max_length=500)
     cv_filename: str | None = Field(default=None, max_length=250)
     cv_size: int | None = Field(default=None)

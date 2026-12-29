@@ -23,7 +23,7 @@ export const site = {
     {
       country: "United Arab Emirates",
       role: "Middle East branch office",
-      lines: [],
+      lines: ["Coming soon"],
       phone: "",
       uen: "",
     },
@@ -146,6 +146,22 @@ export const certificates = [
       { label: "Issued by", value: "Engineers Ireland" },
       { label: "Held by", value: "Mikan Engineering Limited, Ireland" },
       { label: "Membership year", value: "2026" },
+    ],
+    verify: null,
+  },
+  {
+    id: "bsi-bim-project-information",
+    title: "BIM Project Information Professional",
+    subject: "BSI qualification",
+    summary:
+      "Mikan’s engineering team includes a BSI-qualified BIM Project Information Professional. Our BIM services support ISO 19650 information management principles, including multidisciplinary model coordination, BIM execution planning, information exchange, revision control and coordinated project delivery.",
+    image: "/certificates/bsi-bim-project-information.jpg",
+    width: 2000, height: 1415,
+    facts: [
+      { label: "Awarded to", value: "Sahaya Eugine" },
+      { label: "Issued by", value: "BSI Training Academy" },
+      { label: "Certificate no.", value: "PQ-00287854" },
+      { label: "Issued", value: "18 July 2025" },
     ],
     verify: null,
   },

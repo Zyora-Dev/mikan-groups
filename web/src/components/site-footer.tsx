@@ -178,8 +178,8 @@ export function SiteFooter() {
                 {o.lines.map((l) => (
                   <span key={l} className="block">{l}</span>
                 ))}
-                {/* The UAE branch has no published address yet */}
-                {o.lines.length === 0 && [site.salesEmail, site.directEmail].map((m) => (
+                {/* The UAE branch has no published phone line yet */}
+                {!o.phone && [site.salesEmail, site.directEmail].map((m) => (
                   <a key={m} href={`mailto:${m}`} className="block w-fit break-words transition-colors hover:text-background">{m}</a>
                 ))}
               </address>

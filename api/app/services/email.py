@@ -21,6 +21,7 @@ from app.models.lead import EmailLog
 from app.models.settings import EmailSettings
 
 TIMEOUT = 12
+TIMEOUT_WITH_FILES = 60
 
 
 @dataclass
@@ -89,7 +90,9 @@ def send(
     )
 
     try:
-        with urllib.request.urlopen(request, timeout=TIMEOUT) as response:
+        with urllib.request.urlopen(
+            request, timeout=TIMEOUT_WITH_FILES if attachments else TIMEOUT
+        ) as response:
             if 200 <= response.status < 300:
                 return SendResult(True)
             return SendResult(False, f"Provider returned {response.status}")

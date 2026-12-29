@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
+import { ArrowRight, CheckCircle2, Loader2, Paperclip, X } from "lucide-react";
 import { FormTrap } from "@/components/form-trap";
 import { Button } from "@/components/ui/button";
 import {
@@ -15,16 +15,35 @@ import { site } from "@/lib/site";
 
 const FIELD = "h-12 rounded-none border-foreground/40 text-base font-medium";
 
+const MAX_MB = 10;
+const TYPES = [".pdf", ".doc", ".docx", ".xls", ".xlsx", ".jpg", ".jpeg", ".png", ".dwg", ".dxf", ".zip"];
+
 /** The one short enquiry form behind every "Request a quote" button. */
 export function QuoteDialog({ children }: { children: React.ReactNode }) {
   const [open, setOpen] = useState(false);
   const [sending, setSending] = useState(false);
   const [done, setDone] = useState(false);
   const [err, setErr] = useState<string | null>(null);
+  const [file, setFile] = useState<File | null>(null);
 
   function reset() {
     setDone(false);
     setErr(null);
+    setFile(null);
+  }
+
+  function pick(e: React.ChangeEvent<HTMLInputElement>) {
+    const f = e.target.files?.[0];
+    e.target.value = ""; // so the same file can be chosen again
+    if (!f) return;
+    if (!TYPES.some((t) => f.name.toLowerCase().endsWith(t))) {
+      setErr("Attach a PDF, Word, Excel, image, DWG, DXF or ZIP file.");
+    } else if (f.size > MAX_MB * 1024 * 1024) {
+      setErr(`The attachment must be under ${MAX_MB} MB.`);
+    } else {
+      setErr(null);
+      setFile(f);
+    }
   }
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
@@ -35,6 +54,7 @@ export function QuoteDialog({ children }: { children: React.ReactNode }) {
       setErr("Please add your name and a valid email address.");
       return;
     }
+    if (file) fd.set("attachment", file);
     setErr(null);
     setSending(true);
     try {
@@ -88,6 +108,26 @@ export function QuoteDialog({ children }: { children: React.ReactNode }) {
                   <Textarea id="quote-requirements" name="message" rows={4} placeholder="Briefly tell us what you need."
                     className="resize-none rounded-none border-foreground/40 text-base font-medium" />
                 </Row>
+              </div>
+
+              <div className="space-y-2 sm:col-span-2">
+                <p id="quote-file-label" className="text-[15px] font-bold leading-none text-foreground">Attachment</p>
+                <div className="relative flex min-h-12 items-center gap-3 border border-foreground/40 pl-3.5 focus-within:ring-2 focus-within:ring-brand-green">
+                  <Paperclip className="size-4 shrink-0 text-brand-green" />
+                  <label className="min-w-0 flex-1 cursor-pointer py-3 text-base font-medium leading-snug text-foreground">
+                    <span className={file ? "block truncate font-semibold" : "font-bold text-brand-green"}>{file ? file.name : "Choose a file"}</span>
+                    <input type="file" accept={TYPES.join(",")} onChange={pick} aria-labelledby="quote-file-label" aria-describedby="quote-file-hint" className="sr-only" />
+                  </label>
+                  {file && (
+                    <button type="button" onClick={() => setFile(null)} aria-label={`Remove ${file.name}`}
+                      className="flex size-12 shrink-0 items-center justify-center text-foreground transition-colors hover:text-destructive">
+                      <X className="size-4" />
+                    </button>
+                  )}
+                </div>
+                <p id="quote-file-hint" className="text-sm font-medium leading-snug text-foreground/80">
+                  PDF, Word, Excel, image, DWG, DXF or ZIP, up to {MAX_MB} MB
+                </p>
               </div>
 
               {err && <p role="alert" className="text-sm font-semibold text-destructive sm:col-span-2">{err}</p>}

@@ -74,19 +74,28 @@ def _alert(session, config, lead: Lead, subject: str, link: str) -> None:
     files = None
     path = storage.resolve(lead.cv_path) if lead.cv_path else None
     if path:
-        files = [(lead.cv_filename or "cv", "application/octet-stream", path.read_bytes())]
+        files = [(lead.cv_filename or "file", "application/octet-stream", path.read_bytes())]
 
-    result = email_service.deliver(
-        session, config, kind="application" if career else "enquiry",
-        to_email=to, to_name="Mikan", subject=subject,
-        html=email_service.render(
-            subject, "Reply to this email to answer them directly.",
-            f"{get_settings().web_base_url}{link}", action="Open in the portal",
-            details=[(k, v) for k, v in details if v],
-            footer="Sent by the forms on the Mikan website.",
-        ),
-        reply_to=lead.email, attachments=files,
-    )
+    def alert(intro: str, attachments):
+        return email_service.deliver(
+            session, config, kind="application" if career else "enquiry",
+            to_email=to, to_name="Mikan", subject=subject,
+            html=email_service.render(
+                subject, intro, f"{get_settings().web_base_url}{link}",
+                action="Open in the portal", details=[(k, v) for k, v in details if v],
+                footer="Sent by the forms on the Mikan website.",
+            ),
+            reply_to=lead.email, attachments=attachments,
+        )
+
+    intro = "Reply to this email to answer them directly."
+    result = alert(intro, files)
+    if not result.ok and files and config.enabled:
+        # The provider may refuse a file type or size. The enquiry matters more.
+        result = alert(
+            f"{intro} They sent a file, {lead.cv_filename}, which could not be "
+            "attached here. Open the lead in the portal to download it.", None,
+        )
     lead.alerted_at = datetime.now(timezone.utc) if result.ok else None
     lead.alert_error = (result.error or "")[:500] or None
     session.add(lead)

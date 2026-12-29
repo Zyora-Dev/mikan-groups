@@ -13,7 +13,8 @@ import { ApiError, submitLead } from "@/lib/api";
 type Status = "idle" | "sending" | "sent";
 type Errors = Partial<Record<"name" | "email" | "message" | "form", string>>;
 
-/** Arriving from a project page fills in the service and project. */
+/** Arriving from a project fills in the service and project, and from a
+ *  project category the service alone. */
 export function ContactForm() {
   return (
     <Suspense fallback={<EnquiryForm />}>
@@ -95,8 +96,8 @@ function EnquiryForm({ service = "", project = "" }: { service?: string; project
   return (
     <form onSubmit={onSubmit} noValidate className="space-y-6">
       <FormTrap />
-      {/* From a project page these come first, so the choice is in view. */}
-      {project && about}
+      {/* From a project or category page these come first, so the choice is in view. */}
+      {(project || service) && about}
 
       <div className="grid gap-6 sm:grid-cols-2">
         <Field id="name" label="Name" required error={errors.name}>
@@ -117,7 +118,7 @@ function EnquiryForm({ service = "", project = "" }: { service?: string; project
         </Field>
       </div>
 
-      {!project && about}
+      {!project && !service && about}
 
       <Field id="message" label="Project details" required error={errors.message}>
         <Textarea

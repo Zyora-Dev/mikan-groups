@@ -44,6 +44,20 @@ CV_TYPES = {".pdf": b"%PDF", ".docx": b"PK\x03\x04", ".doc": b"\xd0\xcf\x11\xe0"
 _EMAIL = TypeAdapter(EmailStr)
 
 
+FILE_MAX = 10 * 1024 * 1024
+_ZIP, _OLE, _JPG = b"PK\x03\x04", b"\xd0\xcf\x11\xe0", b"\xff\xd8\xff"
+FILE_TYPES = {
+    ".pdf": b"%PDF", ".docx": _ZIP, ".xlsx": _ZIP, ".zip": _ZIP, ".doc": _OLE,
+    ".xls": _OLE, ".jpg": _JPG, ".jpeg": _JPG, ".png": b"\x89PNG", ".dwg": b"AC10",
+}
+
+
+def _is_attachment(suffix: str, data: bytes) -> bool:
+    if suffix == ".dxf":  # plain text, or a binary form with its own header
+        return data.startswith(b"AutoCAD Binary DXF") or b"SECTION" in data[:8192]
+    return suffix in FILE_TYPES and data.startswith(FILE_TYPES[suffix])
+
+
 def _line(value: str | None, limit: int) -> str | None:
     """One trimmed line, or None."""
     return (" ".join((value or "").split()))[:limit] or None
@@ -72,6 +86,7 @@ def submit(
     # Hidden from people; only a script fills it in.
     confirm_ref: Annotated[str | None, Form(max_length=400)] = None,
     cv: Annotated[UploadFile | None, File()] = None,
+    attachment: Annotated[UploadFile | None, File()] = None,
 ) -> dict[str, bool]:
     if not hit(f"lead:{last_hop_ip(request)}", limit=8, window=600):
         raise HTTPException(
@@ -114,8 +129,23 @@ def submit(
             raise HTTPException(
                 status.HTTP_415_UNSUPPORTED_MEDIA_TYPE, "Upload your CV as a PDF or Word document."
             )
-        lead.cv_path = storage.save_cv(lead.id, cv.filename, data)
+        lead.cv_path = storage.save_lead_file("applications", lead.id, cv.filename, data)
         lead.cv_filename, lead.cv_size = storage.safe_name(cv.filename), len(data)
+
+    if kind is LeadKind.QUOTE and attachment and attachment.filename:
+        suffix = f".{attachment.filename.rsplit('.', 1)[-1].lower()}"
+        data = attachment.file.read(FILE_MAX + 1)
+        if len(data) > FILE_MAX:
+            raise HTTPException(
+                status.HTTP_413_REQUEST_ENTITY_TOO_LARGE, "The attachment must be under 10 MB."
+            )
+        if not _is_attachment(suffix, data):
+            raise HTTPException(
+                status.HTTP_415_UNSUPPORTED_MEDIA_TYPE,
+                "Attach a PDF, Word, Excel, image, DWG, DXF or ZIP file.",
+            )
+        lead.cv_path = storage.save_lead_file("enquiries", lead.id, attachment.filename, data)
+        lead.cv_filename, lead.cv_size = storage.safe_name(attachment.filename), len(data)
 
     session.add(lead)
     session.commit()
@@ -335,9 +365,9 @@ def download_cv(
     lead = _get(session, lead_id)
     path = storage.resolve(lead.cv_path) if lead.cv_path else None
     if not path:
-        raise HTTPException(status.HTTP_404_NOT_FOUND, "No CV on this lead")
+        raise HTTPException(status.HTTP_404_NOT_FOUND, "No file on this lead")
     return FileResponse(
-        path, filename=lead.cv_filename or "cv", media_type="application/octet-stream"
+        path, filename=lead.cv_filename or "file", media_type="application/octet-stream"
     )
 
 

@@ -121,7 +121,7 @@ export default async function CategoryPage({ params }: Props) {
               <p className="mt-4 text-base font-medium leading-[1.7] text-foreground">{c.ask}</p>
             </div>
             <Button asChild className="group h-12 w-fit rounded-none bg-brand-green px-7 text-[15px] font-semibold text-white hover:bg-brand-green/90">
-              <Link href="/contact">
+              <Link href={`/contact?${new URLSearchParams({ service: c.title })}#enquiry`}>
                 {supply ? "Request a quote" : "Send an enquiry"}
                 <ArrowRight className="ml-3 size-4 transition-transform duration-300 group-hover:translate-x-1" />
               </Link>

@@ -317,7 +317,7 @@ function Detail({ id, people, onChange, onDeleted }: {
       <footer className="border-t border-white/10 pt-5">
         {sure ? (
           <div className="flex flex-wrap items-center gap-3">
-            <p className="text-sm font-semibold text-white">Delete this lead{l.cv_filename && " and the CV"} for good?</p>
+            <p className="text-sm font-semibold text-white">Delete this lead{l.cv_filename && (career ? " and the CV" : " and the attachment")} for good?</p>
             <Button disabled={busy} onClick={() => run(async () => { await api.leads.remove(l.id); onDeleted(); })} className="h-10 rounded-lg bg-brand-ember font-semibold text-white hover:bg-brand-ember/90">Delete</Button>
             <Button variant="ghost" onClick={() => setSure(false)} className="h-10 rounded-lg font-semibold text-white hover:bg-white/10 hover:text-white">Keep</Button>
           </div>

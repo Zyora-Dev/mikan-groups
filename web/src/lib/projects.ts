@@ -17,6 +17,8 @@ export type Project = {
   description: string;
   scope?: { title: string; items: string[] };
   notes?: { title: string; text: string }[];
+  /** A note under the gallery, and a link back to it beside the enquiry. */
+  drawings?: { link: string; note: string };
   caption?: string;
   images: ProjectImage[];
   seeAlso?: { category: string; slug: string; label: string };
@@ -2963,12 +2965,10 @@ export const projects: Project[] = [
         "Ground clearance during rotation"
       ]
     },
-    notes: [
-      {
-        title: "Lifting General Arrangement (GA) Drawing",
-        text: "Drawing extracts for illustration only."
-      }
-    ],
+    drawings: {
+      link: "View the lifting plan, crane elevation and rigging detail.",
+      note: "Drawing extracts are for illustration only."
+    },
     caption: "The main and tailing cranes support opposite ends of the horizontal tank.",
     images: [
       {

@@ -92,7 +92,10 @@ export default function ContactPage() {
                   Monday – Saturday
                 </p>
                 <p className="text-lg font-semibold tabular-nums text-foreground">
-                  08:00 – 20:00 IST
+                  08:00 – 20:00
+                </p>
+                <p className="text-base font-semibold text-foreground">
+                  India Standard Time (IST)
                 </p>
                 <p className="text-base font-medium text-foreground/80">
                   Overlapping SGT, CET and GST business hours

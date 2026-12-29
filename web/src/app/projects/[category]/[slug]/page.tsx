@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight, Check } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUp, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ProjectBreadcrumb } from "@/components/project-breadcrumb";
 import { ProjectGallery } from "@/components/project-gallery";
@@ -82,11 +82,14 @@ export default async function ProjectPage({ params }: Props) {
 
       {/* ================= Project ================= */}
       <section className="container grid gap-10 py-12 md:py-20 lg:grid-cols-[minmax(0,1.75fr)_minmax(0,1fr)] lg:gap-14">
-        {p.video ? (
-          <ProjectVideo src={p.video} poster={p.poster ?? p.images[0].src} title={p.title} duration={p.duration} caption={p.caption} />
-        ) : (
-          <ProjectGallery images={p.images} title={p.title} caption={p.caption} />
-        )}
+        <div id="drawings" className="min-w-0 scroll-mt-[173px] lg:scroll-mt-[226px]">
+          {p.video ? (
+            <ProjectVideo src={p.video} poster={p.poster ?? p.images[0].src} title={p.title} duration={p.duration} caption={p.caption} />
+          ) : (
+            <ProjectGallery images={p.images} title={p.title} caption={p.caption} />
+          )}
+          {p.drawings && <p className="mt-4 text-[15px] font-medium text-foreground">{p.drawings.note}</p>}
+        </div>
 
         <div>
           <p className="text-base font-medium leading-[1.75] text-foreground">{p.description}</p>
@@ -110,6 +113,13 @@ export default async function ProjectPage({ params }: Props) {
               <p className="mt-3.5 text-[15px] font-medium leading-[1.7] text-foreground">{n.text}</p>
             </div>
           ))}
+
+          {p.drawings && (
+            <a href="#drawings" className="mt-8 flex items-start gap-2.5 text-[15px] font-bold leading-snug text-brand-green underline-offset-4 hover:underline">
+              <ArrowUp className="mt-0.5 size-4 shrink-0" />
+              {p.drawings.link}
+            </a>
+          )}
 
           <Button asChild className="group mt-9 h-12 rounded-none bg-brand-green px-7 text-[15px] font-semibold text-white hover:bg-brand-green/90">
             <Link href={`/contact?${new URLSearchParams({ service: category.title, project: p.title })}#enquiry`}>

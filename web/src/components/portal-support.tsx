@@ -126,10 +126,12 @@ export function PortalSupport() {
                 <address className="mt-2.5 space-y-0.5 text-xs font-medium not-italic leading-relaxed text-white/55">
                   {o.lines.map((l) => <span key={l} className="block">{l}</span>)}
                 </address>
-                <a href={`tel:${o.phone.replace(/\s/g, "")}`}
-                  className="mt-2.5 inline-block text-xs font-bold text-white transition-colors hover:text-brand-green">
-                  {o.phone}
-                </a>
+                {o.phone && (
+                  <a href={`tel:${o.phone.replace(/\s/g, "")}`}
+                    className="mt-2.5 inline-block text-xs font-bold text-white transition-colors hover:text-brand-green">
+                    {o.phone}
+                  </a>
+                )}
               </div>
             ))}
           </div>
