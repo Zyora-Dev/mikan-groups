@@ -21,18 +21,18 @@ export const site = {
       uen: "UEN 202230417W",
     },
     {
-      country: "India",
-      role: "Engineering delivery centre",
-      lines: ["Door No. 2/165/B, Mikan Complex", "Thenkaiprai Road, Chithanthopu", "Tamil Nadu 629 810"],
-      phone: "+91 8344390703",
-      uen: "CIN U31909TN2020PTC139123",
-    },
-    {
       country: "United Arab Emirates",
       role: "Middle East branch office",
       lines: [],
       phone: "",
       uen: "",
+    },
+    {
+      country: "India",
+      role: "Engineering delivery centre",
+      lines: ["Door No. 2/165/B, Mikan Complex", "Thenkaiprai Road, Chithanthopu", "Tamil Nadu 629 810"],
+      phone: "+91 8344390703",
+      uen: "CIN U31909TN2020PTC139123",
     },
   ],
   email: "info@mikan-groups.com",
@@ -40,15 +40,15 @@ export const site = {
   directEmail: "eugine@mikan-groups.com",
   hrEmail: "hrd@mikan-groups.com",
   phone: "+91 4652 207603",
-  // Order set by the client: Ireland, Singapore, India, then UAE.
+  // Order set by the client everywhere: Ireland, Singapore, UAE, India.
   phones: [
     { country: "Ireland", number: "+353 896047510" },
     { country: "Singapore", number: "+65 90625963" },
-    { country: "India", number: "+91 4652 207603" },
-    { country: "India", number: "+91 8344390703" },
     // No published line for the UAE branch yet, so the enquiry address
     // stands in rather than a number that does not exist.
     { country: "UAE", number: "", email: true },
+    { country: "India", number: "+91 4652 207603" },
+    { country: "India", number: "+91 8344390703" },
   ],
 } as const;
 
@@ -64,7 +64,7 @@ export const nav = [
 
 export const stats = [
   { value: 200, suffix: "+", label: "Projects", note: "Delivered across seven disciplines" },
-  { value: 10, suffix: "+", label: "Countries served", note: "From offices in Ireland, Singapore, India and the UAE" },
+  { value: 10, suffix: "+", label: "Countries served", note: "From offices in Ireland, Singapore, the UAE and India" },
 ] as const;
 
 export const process = [

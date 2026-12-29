@@ -66,7 +66,7 @@ export function SiteFooter() {
             </div>
             <p className="mt-6 max-w-sm leading-relaxed text-background/75">
               Engineering consultation, BIM, structural design, fabrication and
-              offshore services — delivered from India, Singapore and Ireland.
+              offshore services — delivered from Ireland, Singapore, the UAE and India.
             </p>
 
             {/* ISO strip */}
