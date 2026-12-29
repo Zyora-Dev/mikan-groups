@@ -47,17 +47,6 @@ export default function ContactPage() {
                   className="block text-lg font-semibold text-foreground transition-colors hover:text-brand-green">
                   {site.directEmail}
                 </a>
-                <div className="flex items-baseline gap-3 border-t border-border pt-4">
-                  <span className="w-12 shrink-0 text-sm font-bold uppercase tracking-wide text-brand-green">UAE</span>
-                  <span className="min-w-0 space-y-1">
-                    {[site.email, site.directEmail].map((m) => (
-                      <a key={m} href={`mailto:${m}`}
-                        className="block break-words text-base font-semibold text-foreground transition-colors hover:text-brand-green">
-                        {m}
-                      </a>
-                    ))}
-                  </span>
-                </div>
               </div>
               <p className="mt-auto pt-6 text-base text-foreground/70">
                 General enquiries and quotations.
