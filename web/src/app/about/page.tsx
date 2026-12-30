@@ -168,7 +168,7 @@ export default function AboutPage() {
             </h2>
             <p className="mt-7 max-w-2xl text-base font-medium leading-[1.65]">
               Our teams in Ireland, Singapore, the UAE and India support projects
-              across Asia, Europe and the Middle East.
+              across Asia, Europe, the USA, the Middle East and Africa.
             </p>
             <p className="mt-8 border-l-4 border-brand-green pl-5 text-base font-bold">{site.tagline}</p>
           </Reveal>

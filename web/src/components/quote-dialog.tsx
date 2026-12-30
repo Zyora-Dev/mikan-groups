@@ -187,9 +187,6 @@ export function QuoteDialog({ children, meeting = false }: { children: React.Rea
                       ))}
                     </ul>
                   )}
-                  <p className="mt-2 text-[13px] font-medium leading-snug text-[#4c616e]">
-                    For CAD files, 3D models or confidential documents, ask us for a secure transfer link.
-                  </p>
                 </div>
 
                 {err && <p role="alert" className="text-sm font-semibold text-destructive sm:col-span-2">{err}</p>}

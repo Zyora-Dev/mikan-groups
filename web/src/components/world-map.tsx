@@ -45,7 +45,7 @@ export function WorldMap() {
           <div>
             <p className="border-l-2 border-brand-green pl-6 text-base font-medium leading-[1.7]">
               Our teams in Ireland, Singapore, the UAE and India support projects
-              across Asia, Europe and the Middle East.
+              across Asia, Europe, the USA, the Middle East and Africa.
             </p>
             <ul className="mt-6 flex flex-wrap gap-x-8 gap-y-3 text-[15px] font-semibold">
               <li className="flex items-center gap-2.5"><span className="size-3.5 bg-brand-green" />Our offices</li>

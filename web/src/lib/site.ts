@@ -39,7 +39,7 @@ export const site = {
   salesEmail: "sales@mikan-groups.com",
   directEmail: "eugine@mikan-groups.com",
   hrEmail: "hrd@mikan-groups.com",
-  phone: "+91 4652 207603",
+  phone: "+91 4651 207603",
   // Order set by the client everywhere: Ireland, Singapore, UAE, India.
   phones: [
     { country: "Ireland", number: "+353 896047510" },
@@ -47,7 +47,7 @@ export const site = {
     // No published line for the UAE branch yet, so the enquiry address
     // stands in rather than a number that does not exist.
     { country: "UAE", number: "", email: true },
-    { country: "India", number: "+91 4652 207603" },
+    { country: "India", number: "+91 4651 207603" },
     { country: "India", number: "+91 8344390703" },
   ],
 } as const;
