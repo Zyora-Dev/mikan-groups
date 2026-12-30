@@ -82,6 +82,9 @@ export const nav = [
   { label: "Certificates", href: "/certificates", icon: "Award" },
 ] as const;
 
+/** The blog is a separate site, linked from the footer only. */
+export const blogUrl = "https://blog.mikan-groups.com";
+
 export const stats = [
   { value: 200, suffix: "+", label: "Projects", note: "" },
   { value: 10, suffix: "+", label: "Countries served", note: "From offices in Ireland, Singapore, the UAE and India" },

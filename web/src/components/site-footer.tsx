@@ -4,7 +4,7 @@ import { ArrowRight, ArrowUpRight, Mail, MapPin, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { QuoteDialog } from "@/components/quote-dialog";
 import { services } from "@/lib/services";
-import { legalPages, nav, site, talkLabel } from "@/lib/site";
+import { blogUrl, legalPages, nav, site, talkLabel } from "@/lib/site";
 
 export function SiteFooter() {
   return (
@@ -104,6 +104,18 @@ export function SiteFooter() {
                   </Link>
                 </li>
               ))}
+              <li>
+                <a
+                  href={blogUrl}
+                  target="_blank"
+                  rel="noopener"
+                  className="group inline-flex items-center gap-1.5 text-sm text-background/80 transition-colors hover:text-background"
+                >
+                  Blog
+                  <span className="sr-only">(opens in a new tab)</span>
+                  <ArrowUpRight className="size-3 opacity-0 transition-opacity group-hover:opacity-100" />
+                </a>
+              </li>
             </ul>
           </div>
 
