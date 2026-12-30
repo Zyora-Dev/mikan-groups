@@ -58,7 +58,7 @@ function Stat({
       <p className="mt-5 font-mono text-xs font-semibold uppercase tracking-[0.22em] text-brand-green">
         {label}
       </p>
-      <p className="mt-3 text-sm leading-relaxed text-white/75">{note}</p>
+      {note && <p className="mt-3 text-sm leading-relaxed text-white/75">{note}</p>}
     </div>
   );
 }
@@ -110,7 +110,7 @@ export function StatsBand() {
               </span>
             </div>
             <h2 className="mt-5 text-balance font-display text-3xl font-700 uppercase leading-tight text-white md:text-4xl">
-              Built on delivery, not promises
+              Engineering projects worldwide
             </h2>
           </div>
 
