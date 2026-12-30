@@ -128,7 +128,7 @@ def submit(
 
     # Every file is checked before anything is stored.
     uploads: list[tuple[str, bytes]] = []
-    if kind is LeadKind.QUOTE:
+    if kind is not LeadKind.CAREER:
         room = FILES_MAX
         chosen = [f for f in attachments or [] if f.filename]
         if len(chosen) > FILES_COUNT:
